@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.134.4] - 2026-11-29
+
+### Fixed
+
+- A scheduled letter waits quietly until someone has signed up for the letters, instead of reporting a failure every morning
+
 ## [2.134.3] - 2026-11-27
 
 ### Fixed

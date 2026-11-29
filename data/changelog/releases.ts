@@ -10,6 +10,11 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.134.4",
+    date: "2026-11-29",
+    fixed: ["A scheduled letter waits quietly until someone has signed up for the letters, instead of reporting a failure every morning"],
+  },
+  {
     version: "v2.134.3",
     date: "2026-11-27",
     fixed: ["Activity notices wait and try again when the chat service asks them to slow down, instead of failing"],
