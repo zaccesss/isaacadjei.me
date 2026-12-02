@@ -10,6 +10,11 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.134.5",
+    date: "2026-12-02",
+    fixed: ["Updates to the open source page, the guestbook and the friends page show straight away instead of up to two hours later", "A new letter shows on the site as soon as it goes out at 8am"],
+  },
+  {
     version: "v2.134.4",
     date: "2026-11-29",
     fixed: ["A scheduled letter waits quietly until someone has signed up for the letters, instead of reporting a failure every morning"],

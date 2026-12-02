@@ -2,6 +2,13 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.134.5] - 2026-12-02
+
+### Fixed
+
+- Updates to the open source page, the guestbook and the friends page show straight away instead of up to two hours later
+- A new letter shows on the site as soon as it goes out at 8am
+
 ## [2.134.4] - 2026-11-29
 
 ### Fixed

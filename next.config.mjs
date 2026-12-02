@@ -1,5 +1,6 @@
 import { contentSecurityPolicy, permissionsPolicy } from "./lib/security/csp.mjs"
 import { newsletterRedirects } from "./data/newsletter/legacy-slugs.mjs"
+import { PUBLIC_CACHE_TAGS } from "./lib/ops/public-cache-tags.mjs"
 
 const isDev = process.env.NODE_ENV === "development"
 
@@ -80,14 +81,23 @@ const nextConfig = {
       })),
       // public pages on isaacadjei.me no longer pass through middleware (it is billed as Fluid Active CPU on every run), so
       // the two headers it used to add come from here. Cloudflare may hold a public page for two hours: deploys, the
-      // midnight refresh and maintenance switches purge the zone, so only a dashboard change to a public page (a guestbook
-      // approval, say) waits. The pattern leaves out the private and one-off pages, the API, Next's assets and any file
+      // midnight refresh, the 08:00 newsletter release and maintenance switches purge the zone. An open source, guestbook or
+      // friends change purges its own pages. The pattern leaves out the private and one-off pages, the API, Next's
+      // assets and any file
       ...[
         {
           source: "/((?!dashboard(?:/|$)|api/|_next/|maintenance(?:/|$)|cv(?:/|$)|newsletter/confirm)(?!.*\\.).*)",
           has: [{ type: "host", value: "isaacadjei.me" }],
           headers: [{ key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=7200, stale-while-revalidate=600" }],
         },
+        // the pages a dashboard change can alter carry a Cache-Tag (lib/ops/public-cache-tags.mjs), so the change empties
+        // every version Cloudflare holds of them, the RSC payloads included (refreshPublicPages in lib/ops/public-pages.ts).
+        // Cloudflare reads the header and never passes it on
+        ...Object.entries(PUBLIC_CACHE_TAGS).flatMap(([tag, paths]) => paths.map((source) => ({
+          source,
+          has: [{ type: "host", value: "isaacadjei.me" }],
+          headers: [{ key: "Cache-Tag", value: tag }],
+        }))),
         ...["/maintenance", "/cv", "/cv/:path*", "/newsletter/confirm", "/newsletter/confirmed"].map((source) => ({
           source,
           has: [{ type: "host", value: "isaacadjei.me" }],
