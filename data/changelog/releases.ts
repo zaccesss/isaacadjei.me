@@ -10,6 +10,13 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.134.6",
+    date: "2026-12-03",
+    fixed: [
+      "The downloadable CV is read correctly by more application systems, with no stray characters beside the contact details",
+    ],
+  },
+  {
     version: "v2.134.5",
     date: "2026-12-02",
     fixed: ["Updates to the open source page, the guestbook and the friends page show straight away instead of up to two hours later", "A new letter shows on the site as soon as it goes out at 8am"],

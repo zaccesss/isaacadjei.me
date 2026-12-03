@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.134.6] - 2026-12-03
+
+### Fixed
+
+- The downloadable CV is read correctly by more application systems, with no stray characters beside the contact details
+
 ## [2.134.5] - 2026-12-02
 
 ### Fixed
