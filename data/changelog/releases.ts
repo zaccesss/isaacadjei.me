@@ -10,6 +10,14 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.135.1",
+    date: "2026-12-05",
+    label: "Behind the scenes",
+    fixed: [
+      "A small fix behind the scenes",
+    ],
+  },
+  {
     version: "v2.135.0",
     date: "2026-12-03",
     label: "Behind the scenes",
