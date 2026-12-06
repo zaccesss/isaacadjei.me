@@ -45,7 +45,7 @@ export const ZACESS_THEMES: ZacessTheme[] = [
   {
     id: "high-contrast-light", short: "hc-light", name: "Zacess High Contrast Light", appearance: "light",
     bg: "#ffffff", fg: "#000000", surface: "#f7f7f7", border: "#262626", selection: "#00d3d0", muted: "#2e2e2e", line: "#c3e5fe",
-    ansi: ["#000000", "#ca0000", "#017424", "#875b00", "#005bdc", "#b400ac", "#006f6e", "#3d3d3d"],
+    ansi: ["#000000", "#960101", "#015518", "#634200", "#0142a4", "#84007e", "#035251", "#3d3d3d"],
   },
   {
     id: "deep-contrast-dark", short: "deep-dark", name: "Zacess Deep Contrast Dark", appearance: "dark",
@@ -55,7 +55,7 @@ export const ZACESS_THEMES: ZacessTheme[] = [
   {
     id: "deep-contrast-light", short: "deep-light", name: "Zacess Deep Contrast Light", appearance: "light",
     bg: "#ffffff", fg: "#000000", surface: "#ffffff", border: "#0f4a85", selection: "#ffbcfa", muted: "#4d4d4d", line: "#ffffff",
-    ansi: ["#000000", "#ca0000", "#00892e", "#ad6500", "#0040ff", "#cd01cd", "#016e78", "#595959"],
+    ansi: ["#000000", "#960101", "#005519", "#6d3d00", "#0030cf", "#840284", "#025058", "#595959"],
   },
   {
     id: "warm-dark", short: "warm-dark", name: "Zacess Warm Dark", appearance: "dark",
@@ -64,7 +64,7 @@ export const ZACESS_THEMES: ZacessTheme[] = [
   },
   {
     id: "warm-light", short: "warm-light", name: "Zacess Warm Light", appearance: "light",
-    bg: "#f4ead5", fg: "#342410", surface: "#ece1ca", border: "#7e6f5f", selection: "#a0d2fe", muted: "#483b2c", line: "#d0cec0",
+    bg: "#f4ead5", fg: "#342410", surface: "#ece1ca", border: "#7e6f5f", selection: "#9dcffb", muted: "#483b2c", line: "#d0cec0",
     ansi: ["#342410", "#8c1a16", "#275200", "#6a4603", "#014b79", "#742c60", "#05514d", "#574e44"],
   },
 ]

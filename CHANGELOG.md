@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.137.0] - 2026-12-06
+
+### Changed
+
+- The Zacess project page, its code samples and the lab terminal show the colours of Zacess Themes 1.2.0 and Zacess Profile 1.0.1
+
 ## [2.136.1] - 2026-12-06
 
 ### Changed

@@ -10,6 +10,13 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.137.0",
+    date: "2026-12-06",
+    changed: [
+      "The Zacess project page, its code samples and the lab terminal show the colours of Zacess Themes 1.2.0 and Zacess Profile 1.0.1",
+    ],
+  },
+  {
     version: "v2.136.1",
     date: "2026-12-06",
     changed: [
