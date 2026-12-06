@@ -1,1 +1,1 @@
-export const MAPLIBRE_VERSION = "6.19.0"
+export const MAPLIBRE_VERSION = "6.20.0"
