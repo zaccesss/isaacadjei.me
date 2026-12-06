@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { StatsPageHeader } from "@/components/stats/StatsPageHeader"
 import { ReleaseStats } from "@/components/stats/ResearchStats"
 import { releaseStats } from "@/lib/stats/research-stats"
@@ -14,6 +15,10 @@ export default function StatsReleasesPage() {
   return (
     <div className="container max-w-3xl py-24 space-y-8">
       <StatsPageHeader title="Releases" description="How this site has been released since its first commit, counted from its own changelog." />
+      <p className="text-muted-foreground">
+        For the releases of my other projects, see{" "}
+        <Link href="/releases" className="body-link inline-flex min-h-11 items-center">recent releases</Link>.
+      </p>
       <ReleaseStats releases={releaseStats()} />
     </div>
   )

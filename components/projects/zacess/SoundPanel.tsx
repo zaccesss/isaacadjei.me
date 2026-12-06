@@ -12,6 +12,8 @@ const words = (slug: string) => slug.charAt(0).toUpperCase() + slug.slice(1).rep
 export function SoundPanel({ kind, id }: { kind: SoundKind; id: string }) {
   const uid = useId()
   const [set, setSet] = useState("bells")
+  const [tone, setTone] = useState<string>(SOUND_EVENTS[0])
+  const [effect, setEffect] = useState<string>(SOUND_EFFECTS[0])
   const sound = useZacessSound(kind, id)
   if (!sound.supported) return null
   return (
@@ -45,16 +47,22 @@ export function SoundPanel({ kind, id }: { kind: SoundKind; id: string }) {
           <select id={`${uid}-set`} value={set} onChange={(e) => setSet(e.target.value)} className="min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             {SOUND_SETS.map((s) => <option key={s} value={s}>{words(s)}</option>)}
           </select>
-          <p id={`${uid}-tones`} className="mb-2 mt-3 text-sm font-semibold">Hear a tone</p>
-          <div role="group" aria-labelledby={`${uid}-tones`} className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
-            {SOUND_EVENTS.map((e) => <button key={e} type="button" className={BUTTON} onClick={() => sound.tone(set, e)}>{EVENT_LABEL[e] ?? words(e)}</button>)}
+          <label htmlFor={`${uid}-tone`} className="mb-2 mt-3 block text-sm font-semibold">Hear a tone</label>
+          <div className="flex items-center gap-2">
+            <select id={`${uid}-tone`} value={tone} onChange={(e) => setTone(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {SOUND_EVENTS.map((e) => <option key={e} value={e}>{EVENT_LABEL[e] ?? words(e)}</option>)}
+            </select>
+            <button type="button" className={BUTTON} onClick={() => sound.tone(set, tone as (typeof SOUND_EVENTS)[number])}>Play</button>
           </div>
         </div>
       ) : (
         <div className="mt-3">
-          <p id={`${uid}-effects`} className="mb-2 text-sm font-semibold">Hear an effect</p>
-          <div role="group" aria-labelledby={`${uid}-effects`} className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
-            {SOUND_EFFECTS.map((e) => <button key={e} type="button" className={BUTTON} onClick={() => sound.effect(e)}>{EFFECT_LABEL[e] ?? words(e)}</button>)}
+          <label htmlFor={`${uid}-effect`} className="mb-2 block text-sm font-semibold">Hear an effect</label>
+          <div className="flex items-center gap-2">
+            <select id={`${uid}-effect`} value={effect} onChange={(e) => setEffect(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {SOUND_EFFECTS.map((e) => <option key={e} value={e}>{EFFECT_LABEL[e] ?? words(e)}</option>)}
+            </select>
+            <button type="button" className={BUTTON} onClick={() => sound.effect(effect as (typeof SOUND_EFFECTS)[number])}>Play</button>
           </div>
         </div>
       )}

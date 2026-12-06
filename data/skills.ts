@@ -30,7 +30,9 @@ export const professionalSkillGroups: SkillGroup[] = [
     label: "Accessibility",
     skills: [
       "WCAG 2.2 AA",
+      "WAI-ARIA",
       "axe-core Checks",
+      "Lighthouse Audits",
       "High-Contrast Design",
       "Screen Reader Testing",
       "Keyboard Testing",
@@ -166,6 +168,7 @@ export const skillCategories: SkillCategory[] = [
     columns: 5,
     skills: [
       { name: "TensorFlow", url: "https://www.tensorflow.org/", icon: `${DEV}/tensorflow/tensorflow-original.svg` },
+      { name: "Keras", url: "https://keras.io/", icon: `${DEV}/keras/keras-original.svg` },
       { name: "PyTorch", url: "https://pytorch.org/", icon: `${DEV}/pytorch/pytorch-original.svg` },
       { name: "NumPy", url: "https://numpy.org/", icon: `${DEV}/numpy/numpy-original.svg` },
       { name: "Pandas", url: "https://pandas.pydata.org/", icon: `${DEV}/pandas/pandas-original.svg` },

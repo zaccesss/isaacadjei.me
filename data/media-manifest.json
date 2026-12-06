@@ -1429,6 +1429,12 @@
   "w": 1600,
   "ht": 1000
  },
+ "/images/projects/lidarsat/cover-terrain-flight.webp": {
+  "h": "f710a28978",
+  "t": "img",
+  "w": 1600,
+  "ht": 900
+ },
  "/images/projects/lidarsat/flight-dark.webp": {
   "h": "055b44b243",
   "t": "img",
@@ -1441,6 +1447,48 @@
   "w": 1600,
   "ht": 1000
  },
+ "/images/projects/lidarsat/map-crops.webp": {
+  "h": "1e98a02dde",
+  "t": "img",
+  "w": 900,
+  "ht": 900
+ },
+ "/images/projects/lidarsat/matcher-bench.webp": {
+  "h": "1b313f5907",
+  "t": "img",
+  "w": 1700,
+  "ht": 640
+ },
+ "/images/projects/lidarsat/measurement-grid.webp": {
+  "h": "2fa517a8fb",
+  "t": "img",
+  "w": 1600,
+  "ht": 620
+ },
+ "/images/projects/lidarsat/odometry-baseline.webp": {
+  "h": "8a4bf4bd25",
+  "t": "img",
+  "w": 880,
+  "ht": 550
+ },
+ "/images/projects/lidarsat/particle-filter.webp": {
+  "h": "27ec1e8875",
+  "t": "img",
+  "w": 1600,
+  "ht": 950
+ },
+ "/images/projects/lidarsat/simulator-level0.webp": {
+  "h": "6fb12924c2",
+  "t": "img",
+  "w": 880,
+  "ht": 990
+ },
+ "/images/projects/lidarsat/simulator-level1.webp": {
+  "h": "cc49ce96a9",
+  "t": "img",
+  "w": 880,
+  "ht": 1320
+ },
  "/images/projects/lidarsat/sitl-build.webp": {
   "h": "da5a20ef75",
   "t": "img",
@@ -1452,6 +1500,18 @@
   "t": "img",
   "w": 1920,
   "ht": 1206
+ },
+ "/images/projects/lidarsat/tercom-chilterns.webp": {
+  "h": "fdfb31839b",
+  "t": "img",
+  "w": 818,
+  "ht": 846
+ },
+ "/images/projects/lidarsat/three-grids-thirsk.webp": {
+  "h": "d11919ed91",
+  "t": "img",
+  "w": 1700,
+  "ht": 660
  },
  "/images/projects/melophos/cover-studio.webp": {
   "h": "3a391ee2ae",
@@ -1832,6 +1892,126 @@
   "t": "img",
   "w": 2400,
   "ht": 3000
+ },
+ "/models/hardware/melophos-at-the-piano.glb": {
+  "h": "126a519466",
+  "t": "file"
+ },
+ "/models/hardware/melophos-hub-case.glb": {
+  "h": "7128007c2e",
+  "t": "file"
+ },
+ "/models/hardware/melophos-hub-case.webp": {
+  "h": "29d3eeb82b",
+  "t": "img",
+  "w": 1280,
+  "ht": 800
+ },
+ "/models/hardware/melophos-hub.glb": {
+  "h": "0a64f80e00",
+  "t": "file"
+ },
+ "/models/hardware/melophos-hub.webp": {
+  "h": "e39e254bad",
+  "t": "img",
+  "w": 1280,
+  "ht": 803
+ },
+ "/models/hardware/melophos-light-bar-case.glb": {
+  "h": "095d26331d",
+  "t": "file"
+ },
+ "/models/hardware/melophos-octave-bar.glb": {
+  "h": "e040188868",
+  "t": "file"
+ },
+ "/models/hardware/melophos-octave-bar.webp": {
+  "h": "bf963e0e9c",
+  "t": "img",
+  "w": 1280,
+  "ht": 803
+ },
+ "/models/hardware/phaemos-beside-a-motor.glb": {
+  "h": "7106c4cc5c",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-esp32-node-case.glb": {
+  "h": "8bbf80381f",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-esp32-node.glb": {
+  "h": "cc35d28f86",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-esp32-node.webp": {
+  "h": "404272c63e",
+  "t": "img",
+  "w": 1280,
+  "ht": 803
+ },
+ "/models/hardware/phaemos-nano-node-case.glb": {
+  "h": "8faaebbd3b",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-nano-node-case.webp": {
+  "h": "2f00fdb293",
+  "t": "img",
+  "w": 1280,
+  "ht": 800
+ },
+ "/models/hardware/phaemos-nano-node.glb": {
+  "h": "6994430a8a",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-nano-node.webp": {
+  "h": "9f937daad2",
+  "t": "img",
+  "w": 1280,
+  "ht": 803
+ },
+ "/models/hardware/phaemos-pico-w-node-case.glb": {
+  "h": "ff3c7005a4",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-pico-w-node-case.webp": {
+  "h": "ae713be9fa",
+  "t": "img",
+  "w": 1280,
+  "ht": 800
+ },
+ "/models/hardware/phaemos-pico-w-node.glb": {
+  "h": "e64636e20f",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-pico-w-node.webp": {
+  "h": "257d136194",
+  "t": "img",
+  "w": 1280,
+  "ht": 803
+ },
+ "/models/hardware/phaemos-stm32-node-case.glb": {
+  "h": "2a3486d287",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-stm32-node-case.webp": {
+  "h": "291e8c7949",
+  "t": "img",
+  "w": 1280,
+  "ht": 800
+ },
+ "/models/hardware/phaemos-stm32-node.glb": {
+  "h": "2de877e330",
+  "t": "file"
+ },
+ "/models/hardware/phaemos-stm32-node.webp": {
+  "h": "deb939c849",
+  "t": "img",
+  "w": 1280,
+  "ht": 803
+ },
+ "/models/pcb-board.glb": {
+  "h": "06cbb8a3f0",
+  "t": "file"
  },
  "/videos/projects/astoncv/browse.mp4": {
   "h": "99e378696d",

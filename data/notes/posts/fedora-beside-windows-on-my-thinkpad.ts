@@ -14,7 +14,7 @@ const post: NotePost = {
     { type: "p", text: "I looked hard at Arch, Debian and Mint. Fedora won for a dual boot I need every day. It ships new kernels and KDE Plasma releases quickly, it works with Secure Boot out of the box and Red Hat Enterprise Linux is built from it, so what I learn carries straight over to the servers many companies run. Arch stays on my list, but it lives in WSL for now, where breaking it costs nothing." },
     { type: "h2", text: "The disk and the boot menu" },
     { type: "ul", items: [
-      "Fedora has 150 GB of its own on an encrypted Btrfs partition. It shares the existing EFI partition with Windows.",
+      "Fedora has its own encrypted Btrfs partition. It shares the existing EFI partition with Windows.",
       "Windows could not shrink its own partition far enough, so I shrank it from the Fedora live USB with KDE Partition Manager.",
       "Secure Boot stays on. The only firmware change was allowing the Microsoft third-party UEFI certificate, which Linux's boot loader is signed with.",
       "Windows starts from a normal restart and Fedora from the laptop's F12 boot menu. GRUB lists only Fedora and waits five seconds. Starting Windows through GRUB made BitLocker ask for its recovery key, so Windows stays out of that menu.",
@@ -26,7 +26,7 @@ const post: NotePost = {
     { type: "p", text: "Colour matters to me more than most, because I see with one eye. KDE runs my own high-contrast light and dark themes and switches between them by time of day. Kitty is the terminal, with Ctrl+C and Ctrl+V copying and pasting as they do on Windows. My OneDrive mounts as a folder and my wallpaper set changes every five minutes." },
     { type: "h2", text: "Everything is written down" },
     { type: "p", text: "None of this is clicked together by hand and forgotten. The themes, the taskbar, the shortcuts and the terminal are all saved as config files with a setup script. A written guide covers the install from start to finish. The next laptop should be an afternoon's work rather than a weekend's." },
-    { type: "p", text: "The live status card on my [now page](/now) shows which side is running as ZACCESS-LNV-WIN or ZACCESS-LNV-FED. When the laptop is off it falls back to plain ZACCESS-LNV." },
+    { type: "p", text: "The live status card on my [now page](/now) shows which side is running, Windows or Fedora. When the laptop is off it shows only the laptop." },
   ],
 }
 

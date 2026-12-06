@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
 import { countedOptions, useListQuery } from "@/components/shared/lists/useListQuery"
 import {
+  categoryOptions,
   filterContributions,
   groupByCategory,
   isFiltering,
@@ -22,7 +23,7 @@ function Item({ c, showProject = false }: { c: ListedContribution; showProject?:
       <p className="text-sm">{c.summary}</p>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
         <span className={c.state === "Open" ? undefined : "font-medium text-foreground"}>{c.state}</span>
-        {c.number != null && <span>· #{c.number}</span>}
+        {c.number != null && <span>· {c.mark}{c.number}</span>}
         {c.language && <span>· {c.language}</span>}
         <span>· {c.month}</span>
         {c.relation && !c.relation.url && <span>· {c.relation.text}</span>}
@@ -70,6 +71,7 @@ export default function OpenSourceList({ rows }: { rows: ListedContribution[] })
     projects: query.getAll("project"),
     state: query.get("state"),
     kind: query.get("kind"),
+    category: query.get("category"),
   }
   const filtering = isFiltering(filters)
   const matches = filtering ? filterContributions(rows, filters) : rows
@@ -78,6 +80,7 @@ export default function OpenSourceList({ rows }: { rows: ListedContribution[] })
     { key: "project", label: "Projects", kind: "multi", options: countedOptions(rows.map((c) => c.project)) },
     { key: "state", label: "State", kind: "single", options: stateOptions(rows) },
     { key: "kind", label: "Kind", kind: "single", options: kindOptions(rows) },
+    { key: "category", label: "Category", kind: "single", options: categoryOptions(rows) },
   ]
 
   return (

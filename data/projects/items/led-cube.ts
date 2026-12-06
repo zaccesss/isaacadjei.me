@@ -102,12 +102,6 @@ const _led_cube: Project = {
         type: "p",
         text: "With the four layers stacked and chained, the Arduino and breadboard went into the base of the wooden enclosure. I measured and cut the enclosure around the finished frame with clearance for heat and drilled the front panel for the power button, the mode button and a window for the LDR.",
       },
-      {
-        type: "image",
-        src: "/images/projects/led-cube/internals-1.webp",
-        alt: "Inside the enclosure: the Arduino Uno and breadboard wired to the buttons, buzzer and LDR",
-        caption: "The Uno and breadboard inside the enclosure base",
-      },
       { type: "h2", text: "Firmware" },
       {
         type: "p",

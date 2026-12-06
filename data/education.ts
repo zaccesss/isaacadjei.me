@@ -9,7 +9,7 @@ export interface Education {
   grade?: string
   modules?: string[]
   url?: string
-  links?: { label: string; href: string }[]
+  note?: string
 }
 
 export const education: Education[] = [
@@ -49,10 +49,7 @@ export const education: Education[] = [
     grade: "D*DD (Distinction*, Distinction, Distinction)",
     description:
       "Completed BTEC Engineering with strong practical training across design, microcontrollers, electronics and engineering maths.",
-    links: [
-      { label: "My alumni profile at Stanmore College", href: "https://stanmore.ac.uk/alumni/#:~:text=Zac%2C%20Engineering" },
-      { label: "Thank You, Stanmore", href: "/blog/thank-you-stanmore" },
-    ],
+    note: "My profile is on the college's [alumni page](https://stanmore.ac.uk/alumni/#:~:text=Zac%2C%20Engineering) and I wrote [Thank You, Stanmore](/blog/thank-you-stanmore) about my two years there.",
     modules: [
       "Microcontroller Systems",
       "Electronic Devices and Circuits",

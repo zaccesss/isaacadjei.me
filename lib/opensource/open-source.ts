@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache"
 import { supabase } from "@/lib/core/supabase"
 import { UNCATEGORISED, compareCategories } from "@/lib/opensource/open-source-categories"
-import { isMailedPatch } from "@/lib/opensource/open-source-list"
+import { isMailedPatch, isMergeRequest } from "@/lib/opensource/open-source-list"
 import { MAINLINE, currentCommit, type AppliedCommit } from "@/lib/opensource/mainline"
 
 export type PublicKind = "Pull request" | "Issue" | "Listing"
@@ -76,7 +76,7 @@ const commitOf = (url: string | null) => Object.entries(APPLIED_AS).find(([id]) 
 
 const KIND_LABEL: Record<Row["kind"], PublicKind> = { pr: "Pull request", issue: "Issue", other: "Listing" }
 
-const numberOf = (r: Row) => r.pr_number ?? (Number(r.pr_url?.match(/\/(?:pull|issues)\/(\d+)/)?.[1]) || null)
+const numberOf = (r: Row) => r.pr_number ?? (Number(r.pr_url?.match(/\/(?:pull|issues|merge_requests)\/(\d+)/)?.[1]) || null)
 
 const ref = (r: Row, from: Row) => {
   const n = numberOf(r)
@@ -112,7 +112,7 @@ async function compute(): Promise<OpenSourceStats> {
   }
   const contributions: PublicContribution[] = rows.map((r) => ({
     project: projectName(r.repo),
-    kind: isMailedPatch(r.pr_url) ? "Pull request" : KIND_LABEL[r.kind] ?? "Listing",
+    kind: isMailedPatch(r.pr_url) || isMergeRequest(r.pr_url) ? "Pull request" : KIND_LABEL[r.kind] ?? "Listing",
     number: numberOf(r),
     title: r.pr_title,
     summary: r.summary || r.pr_title,

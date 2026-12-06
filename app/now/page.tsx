@@ -62,10 +62,6 @@ export default function NowPage() {
             </>
           }
         >
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span className="inline-flex h-2 w-2 rounded-full bg-blue-500" aria-hidden="true" />
-            Updated live
-          </p>
         </PageHeader>
         <LiveStatusCards alwaysShowDiscord />
       </section>
@@ -78,9 +74,9 @@ export default function NowPage() {
           <h2 className="text-base font-semibold">Where I am</h2>
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Back in Birmingham for the autumn term at Aston University, where I study Electronic
-          Engineering and Computer Science and aim for a First. Weeks are split between lectures,
-          labs, running PAL sessions and society work, with London visits to family when I can.
+          At Aston, where I study Electronic Engineering and Computer Science and aim for a First.
+          The teaching weeks of the autumn term are nearly over, so the days go on revision and
+          project work. I will rest over the holidays and prepare for next term.
         </p>
       </section>
 
@@ -93,9 +89,13 @@ export default function NowPage() {
         </div>
         <div className="space-y-2 text-sm text-muted-foreground leading-relaxed">
           <p>
-            This term is embedded systems in C on AVR microcontrollers, object-oriented programming
-            and artificial intelligence. Digital design in VHDL on FPGAs comes next term, so I am
-            getting ahead on it now, building on the VHDL I started over the summer.
+            This term was embedded systems in C on AVR microcontrollers, object-oriented programming
+            with data structures and algorithms and artificial intelligence.
+          </p>
+          <p>
+            Next term brings analogue and power electronics, communications systems and control
+            systems with robotics. Digital design in VHDL on FPGAs and the team project come then
+            too, so I am getting ahead on the VHDL now, building on what I started over the summer.
           </p>
           <p>
             I lead weekly Peer Assisted Learning sessions in Python and electronics, serve as Treasurer
@@ -124,7 +124,7 @@ export default function NowPage() {
               </Link>
             </p>
             <p className="leading-relaxed">
-              GPS-denied drone navigation with a team of four: matching LiDAR height profiles from a drone against national terrain maps. This month is simulated flights in ArduPilot SITL and the first error measurements; I own the tooling, flight paths and the drone build.
+              GPS-denied drone navigation with a team of four: matching LiDAR height profiles from a drone against national terrain maps. This month is the first full simulated flight from take-off to landing, ahead of the project&apos;s first review gate; I own the tooling, flight paths and the drone build.
             </p>
           </div>
           <div className="space-y-1">
@@ -134,7 +134,7 @@ export default function NowPage() {
               </Link>
             </p>
             <p className="leading-relaxed">
-              Lights above the keys of any keyboard that show the next note, then score how it was played. The browser Studio already runs light-guided practice with a demo player; the first hub board and LED bars are next.
+              Lights above the keys of any keyboard that show the next note, then score how it was played. The browser Studio already runs light-guided practice with a demo player. The hub board and the light bars are designed and through the manufacturer&apos;s design review, so having them made and tested on the bench is next.
             </p>
           </div>
           <div className="space-y-1">
@@ -154,7 +154,7 @@ export default function NowPage() {
               </Link>
             </p>
             <p className="leading-relaxed">
-              Predictive maintenance for machines. The anomaly models now raise alerts and maintenance tickets on their own and the dashboard has been redesigned; wiring the four physical sensor nodes is the current phase.
+              Predictive maintenance for machines. The anomaly models now raise alerts and maintenance tickets on their own and the dashboard has been redesigned. The four sensor node boards are designed and through the manufacturer&apos;s design review, so having them made and tested on the bench is next.
             </p>
           </div>
           <div className="space-y-1">
@@ -187,6 +187,18 @@ export default function NowPage() {
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
+              <Link href="/open-source?category=accessibility" className="hover:text-primary transition-colors">
+                Accessibility fixes in open source
+              </Link>
+            </p>
+            <p className="leading-relaxed">
+              Small accessibility fixes sent to projects other people build on: the WCAG techniques, the
+              ARIA practices examples, axe-core, Lighthouse, GOV.UK Frontend, React Aria, MDN, VS Code
+              and WebKit. Most are open and waiting for review.
+            </p>
+          </div>
+          <div className="space-y-1">
+            <p className="font-medium text-foreground">
               <Link href="/projects/footprints" className="hover:text-primary transition-colors">
                 Footprints
               </Link>
@@ -200,21 +212,19 @@ export default function NowPage() {
           <div className="space-y-1">
             <p className="font-medium text-foreground">This site</p>
             <p className="leading-relaxed">
-              A new{" "}
-              <Link href="/experience" className="body-link">
-                Experience
+              The PHAEMOS, MELOPHOS and amplifier pages now show their boards and cases as{" "}
+              <Link href="/projects/phaemos#the-four-boards" className="body-link">
+                3D models
               </Link>{" "}
-              page in four sections, the newsletter now sent from the site itself and{" "}
-              <Link href="/stats" className="body-link">
-                /stats
+              that can be turned and zoomed. There is a{" "}
+              <Link href="/projects/map" className="body-link">
+                map
               </Link>{" "}
-              counting public work only. The{" "}
-              <Link href="/lab" className="body-link">
-                lab terminal
+              of every project and which one led to which. There is also a{" "}
+              <Link href="/releases" className="body-link">
+                Recent releases
               </Link>{" "}
-              now runs zsh, bash, PowerShell and cmd, switches between the ten Zacess themes and
-              plays all 65 Zacess scenes and recordings of every game in the theme you pick, with
-              three of the games playable in the browser.
+              page listing every release across the tools I publish.
             </p>
           </div>
         </div>
@@ -249,7 +259,19 @@ export default function NowPage() {
         <p className="text-sm text-muted-foreground leading-relaxed">
           Dipping in and out of technical papers on retinoblastoma and ocular prosthetics. It is a
           personal research interest that has shaped a lot of how I think about accessible and
-          bio-integrated technology.
+          bio-integrated technology. The three books in rotation are{" "}
+          <a href="https://openlibrary.org/works/OL39181496W" target="_blank" rel="noopener noreferrer" className="body-link">
+            The Let Them Theory<span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          by Mel Robbins,{" "}
+          <a href="https://openlibrary.org/works/OL17429337W" target="_blank" rel="noopener noreferrer" className="body-link">
+            The Concise Mastery<span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          by Robert Greene and{" "}
+          <a href="https://openlibrary.org/works/OL42346044W" target="_blank" rel="noopener noreferrer" className="body-link">
+            Don&apos;t Believe Everything You Think<span className="sr-only"> (opens in a new tab)</span>
+          </a>{" "}
+          by Joseph Nguyen.{" "}
           I keep a running log of books and content on the{" "}
           <Link href="/consumed" className="body-link">
             /consumed
@@ -307,7 +329,7 @@ export default function NowPage() {
           <h2 className="text-base font-semibold">Listening</h2>
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Whatever Spotify decides I need that day. Heavy rotation of Afrobeats and Afropop at the moment. You can see what I am playing right now in the live status section above.
+          Whatever Spotify decides I need that day. Heavy rotation of Afrobeats and Afropop, with more gospel and Santan Dave lately. Podcasts too. You can see what I am playing right now in the live status section above.
         </p>
       </section>
 

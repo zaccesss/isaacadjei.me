@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { education } from "@/data/education"
+import { renderInline } from "@/components/shared/markdown/ContentBlocks"
 import { societies, isSocietyRoleVisible } from "@/data/societies"
 import { Separator } from "@/components/ui/separator"
 import ApproachAnimation from "@/components/shared/motion/ApproachAnimation"
@@ -71,6 +72,10 @@ export default function AboutPage() {
     <div className="container max-w-4xl py-24 space-y-12">
       <PageHeader title="About">
         <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
+          <p className="text-base">
+            Introducing me or writing about my work? A bio and a headshot are on the{" "}
+            <Link href="/bio" className={LINK}>bio page</Link>.
+          </p>
           <p>
             I am Isaac Adjei. Most people know me as Zac. I am an Electronic Engineering and
             Computer Science student at Aston University, Birmingham, working towards a First Class
@@ -80,27 +85,21 @@ export default function AboutPage() {
             At Aston I lead weekly Peer Assisted Learning sessions in Python and electronics, serve
             as Treasurer of the{" "}
             <a href="https://www.astonsu.com/society/electronicssociety/" className={LINK} target="_blank" rel="noopener noreferrer">Computing and Electronics Society</a>{" "}
-            and represent my course as a Student Representative. Outside university I founded{" "}
-            <a href="https://phaemos.com" className={LINK} target="_blank" rel="noopener noreferrer">PHAEMOS</a> and{" "}
-            <a href="https://melophos.com" className={LINK} target="_blank" rel="noopener noreferrer">MELOPHOS</a>, build{" "}
-            <a href="https://zacess.com" className={LINK} target="_blank" rel="noopener noreferrer">Zacess</a>, run{" "}
-            <a href="https://vitafolio.isaacadjei.me" className={LINK} target="_blank" rel="noopener noreferrer">Vitafolio</a> and work on{" "}
-            <Link href="/projects/lidarsat" className={LINK}>LidarSAT</Link> with a research team. In 2026 I was shortlisted as a Top 40 Finalist for the Black
+            and represent my course as a Student Representative. In 2026 I was shortlisted as a Top 40 Finalist for the Black
             Heritage Undergraduate of the Year Award, run by TargetJobs and Sky to recognise
             high-achieving undergraduates across the UK.
           </p>
           <p>
             I have also gained experience in different sectors: internships at the
-            Ghana High Commission London as a Consular Intern and an Admin and Estates Intern,
-            virtual engineering programmes with British Airways and Yunex Traffic and between 2022
-            and 2025, while studying full-time, working as a Waiter and Food Runner at Casa do
-            Frango Piccadilly. Each role, with what I did and what came of it, is on the{" "}
+            Ghana High Commission London as a Consular Intern and an Admin and Estates Intern and
+            virtual engineering programmes with British Airways and Yunex Traffic. Between 2022 and
+            2025 I was studying full-time and working part-time. Each role, with what I did and what came of it, is on the{" "}
             <Link href="/experience" className={LINK}>Experience page</Link>.
           </p>
           <p>
             Technically I work across the full stack: bare-metal C and C++ on microcontrollers, PCB
             design in KiCad and Proteus, Rust at the edge, full-stack web with Next.js, TypeScript
-            and Laravel and Python-based machine learning with scikit-learn, TensorFlow and PyTorch.
+            and Laravel and Python-based machine learning with scikit-learn, TensorFlow, Keras and PyTorch.
             I am also expanding into Java, cloud computing, cyber security and game development. My
             projects include{" "}
             <Link href="/projects/zacess" className={LINK}>Zacess</Link>{" "}
@@ -111,17 +110,16 @@ export default function AboutPage() {
             <Link href="/projects/vitafolio" className={LINK}>Vitafolio</Link>{" "}
             (a live app for building and sharing every version of a CV),{" "}
             <Link href="/projects/phaemos" className={LINK}>PHAEMOS</Link>{" "}
-            (an open predictive maintenance platform with sensor nodes, a Rust gateway and per-machine
-            anomaly models),{" "}
+            (an open predictive maintenance platform I founded, with sensor nodes, a Rust gateway and
+            per-machine anomaly models),{" "}
             <Link href="/projects/melophos" className={LINK}>MELOPHOS</Link>{" "}
-            (light-guided instrument learning on any keyboard),{" "}
+            (which I also founded, for light-guided instrument learning on any keyboard),{" "}
             <Link href="/projects/lidarsat" className={LINK}>LidarSAT</Link>{" "}
             (team research on GPS-denied drone navigation), a two-stage audio amplifier PCB built from
             scratch, a 4x4x4 NeoPixel LED Cube, avr-zac (bare-metal C on an ATmega644P), this site
             itself and an open-source Git course with 182 structured topic files.
           </p>
         </div>
-        <ApproachAnimation />
       </PageHeader>
 
       <Separator />
@@ -137,13 +135,6 @@ export default function AboutPage() {
             motto &ldquo;Vel Primus, Vel Cum Primis&rdquo; (Either the first or with the first).
             I was an active member of the Scripture Union, PENSA and the Debate
             Society.
-          </p>
-          <p>
-            I lost sight in my right eye at age two due to retinoblastoma and have lived with
-            monocular vision my entire life. It is why I care about accessible technology. Reading lecture slides and textbook pages was often hard, so I built a
-            tool that turned them into large, high-contrast notes I could listen to. Another
-            visually impaired student told me it saved him hours every week. That tool grew into
-            Zacess.
           </p>
           <p>
             My late father was a mechanical and refrigeration engineer. During school vacations I
@@ -168,8 +159,28 @@ export default function AboutPage() {
             </Link>
             .
           </p>
+          <p>
+            I lost sight in my right eye at age two due to retinoblastoma and have lived with
+            monocular vision my entire life. To make my own reading easier, I built a tool that
+            turned lecture slides and textbook pages into large, high-contrast notes I could listen
+            to. Other students found it useful too and it grew into Zacess.
+          </p>
+          <p>
+            That is where my interest in accessibility started. It now reaches past sight.
+            Everything I build works with a keyboard and a screen reader and never relies on colour
+            or motion alone.
+          </p>
+          <p>
+            I also contribute to{" "}
+            <Link href="/open-source" className={LINK}>open source</Link>, from the Linux kernel and
+            drone software to developer tools. Much of that work is{" "}
+            <Link href="/open-source?category=accessibility" className={LINK}>accessibility fixes</Link>
+            , which reach more people than my own work can.
+          </p>
         </div>
       </section>
+
+      <ApproachAnimation />
 
       <Separator />
 
@@ -204,24 +215,7 @@ export default function AboutPage() {
                 </span>
               </div>
               {edu.description && <p className="text-muted-foreground">{edu.description}</p>}
-              {edu.links && edu.links.length > 0 && (
-                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base">
-                  {edu.links.map((item) => (
-                    <li key={item.href}>
-                      {item.href.startsWith("/") ? (
-                        <Link href={item.href} className={`inline-flex min-h-11 items-center ${LINK}`}>
-                          {item.label}
-                        </Link>
-                      ) : (
-                        <a href={item.href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${LINK}`}>
-                          {item.label}
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {edu.note && <p className="text-muted-foreground">{renderInline(edu.note)}</p>}
               {edu.modules && edu.modules.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {edu.modules.map((mod) => (

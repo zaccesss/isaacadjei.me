@@ -148,7 +148,7 @@ export const researchInterests: ResearchInterest[] = [
   {
     area: "Light-guided music learning",
     detail:
-      "MELOPHOS lights the next notes above a keyboard or along a fretboard and scores what is played, with practice data kept on your own server. It is early: the browser Studio runs melody practice and the first hub board is in design.",
+      "MELOPHOS lights the next notes above a keyboard or along a fretboard and scores what is played, with practice data kept on your own server. It is early: the browser Studio runs melody practice and the hub board and light bars are designed and waiting to be made.",
     links: [
       { label: "MELOPHOS", href: "/projects/melophos" },
       { label: "melophos.com", href: "https://melophos.com" },

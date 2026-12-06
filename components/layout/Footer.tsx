@@ -49,7 +49,7 @@ const COLUMNS: FooterGroup[][] = [
         { href: "/all-pages", label: "All pages" },
         { href: "/colophon", label: "Colophon" },
         { href: "/changelog", label: "Changelog" },
-        { href: "/feeds", label: "Feeds" },
+        { href: "/releases", label: "Releases" },
         { href: "https://status.isaacadjei.me", label: "Status", external: true },
       ],
     },

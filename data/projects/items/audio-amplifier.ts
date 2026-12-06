@@ -26,6 +26,7 @@ const _audio_amplifier: Project = {
       "/images/projects/audio-amplifier/scope-stage1.webp",
       "/images/projects/audio-amplifier/scope-stage2.webp",
       "/images/projects/audio-amplifier/pcb-layout-top.webp",
+      "/images/lab/pcb-bottom-layer.webp",
       "/images/projects/audio-amplifier/3d-model.webp",
       "/images/projects/audio-amplifier/schematic.webp",
     ],
@@ -125,6 +126,19 @@ const _audio_amplifier: Project = {
         src: "/images/projects/audio-amplifier/pcb-with-speaker.webp",
         alt: "The assembled purple PCB on an acrylic baseplate connected to an 8 ohm speaker",
         caption: "The finished board driving the speaker",
+      },
+      {
+        type: "models",
+        models: [
+          {
+            id: "model-amplifier-board",
+            kind: "board",
+            name: "Amplifier board",
+            description:
+              "The 65 mm by 40 mm board with its parts fitted: the audio jack on the left edge, the TL071 and the OPA551 in the middle and the speaker output on the right.",
+            src: "/models/pcb-board.glb",
+          },
+        ],
       },
       {
         type: "p",

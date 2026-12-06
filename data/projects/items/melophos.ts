@@ -1,12 +1,14 @@
 import type { Project } from "../index"
 
+const M = "/models/hardware"
+
 const _melophos: Project = {
     id: "melophos",
     title: "MELOPHOS: Light-Guided Instrument Learning",
     description:
       "An open instrument learning platform: a hub that lights the next notes above a keyboard or along a fretboard, scores what is played and keeps practice data on your own server. Early stage, with a working browser Studio for melody practice.",
     longDescription:
-      "MELOPHOS (pronounced MEL-oh-fos, from the Greek for song and light) is a light-guided practice system I am designing. A small hub reads notes from an instrument over USB-MIDI, Bluetooth MIDI, a MIDI jack or an audio input, lights the notes to play on LED bars sized to real key spacing and logs every note against a practice session. The tagline is song made visible.\n\nLight-up keyboards already exist, but the ones I found were locked to one brand's app, one instrument and a subscription. MELOPHOS is built around instrument profiles, so a 61, 76 or 88 key keyboard or a guitar is a configuration change rather than a rebuild. The server is self-hosted with one Docker Compose command, so practice history stays on hardware you own.\n\nIt is early. The monorepo scaffold is in place for every component and the browser Studio already runs melody practice, with a simulated player standing in for a real performer. The first hub board and LED bars are in design in KiCad, with a working piano version targeted for December 2026.",
+      "MELOPHOS (pronounced MEL-oh-fos, from the Greek for song and light) is a light-guided practice system I am designing. A small hub reads notes from an instrument over USB-MIDI, Bluetooth MIDI, a MIDI jack or an audio input, lights the notes to play on LED bars sized to real key spacing and logs every note against a practice session. The tagline is song made visible.\n\nLight-up keyboards already exist, but the ones I found were locked to one brand's app, one instrument and a subscription. MELOPHOS is built around instrument profiles, so a 61, 76 or 88 key keyboard or a guitar is a configuration change rather than a rebuild. The server is self-hosted with one Docker Compose command, so practice history stays on hardware you own.\n\nIt is early. The monorepo scaffold is in place for every component and the browser Studio already runs melody practice, with a simulated player standing in for a real performer. The hub board and the light bars are designed in KiCad and have passed the manufacturer's design review. Having them made and tested on the bench is next.",
     technologies: [
       "TypeScript",
       "Vite",
@@ -35,6 +37,8 @@ const _melophos: Project = {
       "/images/projects/melophos/social-preview.webp",
       "/images/projects/melophos/linkedin-cover.webp",
     ],
+    video: "/videos/projects/melophos/practice.mp4",
+    videoCaption: "Melody practice in the Studio, driven by the simulated player.",
     github: "https://github.com/melophos/melophos",
     website: "https://melophos.com",
     getInvolved: { discussions: true, roadmap: "https://github.com/orgs/melophos/projects/1" },
@@ -114,12 +118,6 @@ const _melophos: Project = {
         text: "The Studio is the first piece people can use. It is a static TypeScript app built with Vite that talks to a keyboard directly through the Web MIDI API, so plain practice needs no server at all. Pick a song and a light strip above the on-screen keyboard shows the next note in amber, with the two after it glowing dimly, the same way the hub's LEDs will. Each played note is checked for pitch and for how far from the beat it landed. A wrong note is marked while the light waits on the right one, as a teacher would.",
       },
       {
-        type: "image",
-        src: "/images/projects/melophos/studio-playing.webp",
-        alt: "The Studio mid-song on Ode to Joy at 100 beats a minute, showing E4 as the next note, note 12 of 30, with an amber key lit and the message D4 right, 88 ms late.",
-        caption: "Mid-song: the next note, progress through the piece and timing feedback on the last note.",
-      },
-      {
         type: "p",
         text: "I kept the practice logic pure, with no knowledge of where notes come from. The on-screen keyboard, the demo player and a real MIDI device all call the same play function with a note and a timestamp. That is what made the Play demo button cheap to build and honest to show: the simulated player goes through exactly the scoring a real performance would, including a deliberate slip now and then.",
       },
@@ -153,6 +151,67 @@ const _melophos: Project = {
         type: "p",
         text: "The Studio's live scoring follows one note at a time. For a whole stored performance I wrote a Rust crate that matches each expected note with the closest unused press of the same pitch inside a timing window, 150 ms by default, then counts what is left as misses and wrong notes. Wrong presses count against accuracy so mashing every key cannot score 100%. The plan is to compile this one crate to WebAssembly for the Studio and to a Python module through PyO3 for the server, so the same performance gets the same score in both places. Tempo tracking with dynamic time warping comes next, so a steady but slower performance is not scored as late.",
       },
+      { type: "h2", text: "The hub and the light bar" },
+      {
+        type: "p",
+        text: "The hub and the light bars are designed in KiCad and waiting to be made. Pick a board or a case below to turn it in 3D. The board models show the copper, the printed labels and the parts.",
+      },
+      {
+        type: "callout",
+        tone: "note",
+        text: "Both boards are revision one and have passed the manufacturer's design review. They are waiting to be made, with bench testing and the printed cases to follow, so small details may still change.",
+      },
+      {
+        type: "models",
+        models: [
+          {
+            id: "model-hub",
+            kind: "board",
+            name: "Hub board",
+            description:
+              "The board at the centre of MELOPHOS. It carries the ESP32-S3, the 5 V inlet, a USB host port for the keyboard, three outputs for the light bars, the MIDI jacks and the audio input.",
+            src: `${M}/melophos-hub.glb`,
+            still: `${M}/melophos-hub.webp`,
+            stillAlt: "A render of the MELOPHOS hub board at an angle: a rectangular board with the ESP32-S3 module, the MIDI jacks and the USB and power connectors along its edges.",
+          },
+          {
+            id: "model-octave-bar",
+            kind: "board",
+            name: "Octave light bar",
+            description:
+              "A long narrow board that sits above one octave of the keyboard, with one LED for each of its twelve keys. A connector at each end joins it to the next bar, so the bars chain along the keyboard.",
+            src: `${M}/melophos-octave-bar.glb`,
+            still: `${M}/melophos-octave-bar.webp`,
+            stillAlt: "A render of the octave light bar at an angle: a long narrow board with a row of twelve small LEDs and a connector at each end.",
+          },
+          {
+            id: "model-hub-case",
+            kind: "case",
+            name: "Hub case",
+            description:
+              "A two-part printed case for the hub, about 141 mm by 104 mm: a base with vents and openings for the jacks and a lid with the MELOPHOS name raised on it. The model shows the two parts side by side.",
+            src: `${M}/melophos-hub-case.glb`,
+            still: `${M}/melophos-hub-case.webp`,
+            stillAlt: "A render of the hub case: an open rectangular base with vents along its walls and round openings for the jacks, beside its lid with the word MELOPHOS raised on it.",
+          },
+          {
+            id: "model-light-bar-case",
+            kind: "case",
+            name: "Octave light bar housing",
+            description:
+              "The printed parts that hold one octave bar above the keys, each about 164 mm long: a frame, a retainer, the strip of diffuser tiles that spreads each LED's light and one of the clips that joins the bars. The model lays the four parts out one behind the other.",
+            src: `${M}/melophos-light-bar-case.glb`,
+          },
+          {
+            id: "model-bars-at-the-piano",
+            kind: "scene",
+            name: "Light bars and hub along 88 keys",
+            description:
+              "A sketch of MELOPHOS along a full 88 key piano: seven octave light bars and the two short end bars sit end to end on a rail behind the keys, so each light is over its own key, with the hub on the table at the right. The boards are the real models. The keys and the rail are plain blocks at roughly real size, there to show the scale and not a real piano. Zoom in to see a bar up close.",
+            src: `${M}/melophos-at-the-piano.glb`,
+          },
+        ],
+      },
       { type: "h2", text: "Where it stands" },
       {
         type: "table",
@@ -165,12 +224,6 @@ const _melophos: Project = {
           ["Hardware", "Hub board and octave LED bar rev A in design in KiCad 9, power budget and draft bill of materials", "First boards manufactured, enclosure and mounting rail"],
         ],
         caption: "Status from the project's architecture notes and roadmap.",
-      },
-      {
-        type: "image",
-        src: "/images/projects/melophos/social-preview.webp",
-        alt: "The MELOPHOS social preview card with the wordmark and the tagline song made visible.",
-        caption: "The MELOPHOS brand, named the same way as its sister project PHAEMOS.",
       },
     ],
     references: [

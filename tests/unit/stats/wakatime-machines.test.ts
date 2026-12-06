@@ -1,21 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { dependencyName, publicCodingDay, languageName, machineName, publicEditorName, publicProjectName } from "@/lib/integrations/wakatime-editors"
-
-describe("machineName", () => {
-  it("folds the MacBook's old hostnames into one", () => {
-    expect(machineName("ZACCESS-MBK.local")).toBe("ZACCESS-MBK")
-    expect(machineName("Mac.Home")).toBe("ZACCESS-MBK")
-    expect(machineName("Isaacs-MacBook-Air.local")).toBe("ZACCESS-MBK")
-    expect(machineName("mac.campus.aston.ac.uk")).toBe("ZACCESS-MBK")
-    expect(machineName("Mac.localdomain")).toBe("ZACCESS-MBK")
-    expect(machineName("ZACCESS-MBK")).toBe("ZACCESS-MBK")
-  })
-
-  it("leaves other machines alone", () => {
-    expect(machineName("ZACCESS-LNV")).toBe("ZACCESS-LNV")
-    expect(machineName("ZACCESS-GPC")).toBe("ZACCESS-GPC")
-  })
-})
+import { dependencyName, publicCodingDay, languageName, publicEditorName, publicProjectName } from "@/lib/integrations/wakatime-editors"
 
 describe("languageName", () => {
   it("relabels Text as Plain text and keeps real languages", () => {

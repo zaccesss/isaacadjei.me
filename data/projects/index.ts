@@ -2,7 +2,17 @@ import type { ContentBlock } from "@/data/blog"
 
 export type ProductCardBlock = { type: "product"; heading: string; text: string; href: string }
 export type StudioBlock = { type: "studio" }
-export type ProjectBlock = ContentBlock | ProductCardBlock | StudioBlock
+export type HardwareModel = {
+  id: string
+  kind: "board" | "case" | "scene"
+  name: string
+  description: string
+  src: string
+  still?: string
+  stillAlt?: string
+}
+export type ModelsBlock = { type: "models"; models: HardwareModel[] }
+export type ProjectBlock = ContentBlock | ProductCardBlock | StudioBlock | ModelsBlock
 
 export interface Project {
   id: string
@@ -17,6 +27,7 @@ export interface Project {
   website?: string
   videoCaption?: string
   videoCaptions?: string
+  clips?: { src: string; poster: string; alt: string; caption?: string; captions?: string }[]
   github?: string
   demo?: string
   date: string

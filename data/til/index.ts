@@ -123,6 +123,7 @@ import _84 from "./entries/led-pwm-gamma-correction"
 import _85 from "./entries/gh-api-any-endpoint"
 import _86 from "./entries/css-color-mix"
 import _87 from "./entries/mermaid-security-level-strict"
+import _88 from "./entries/flyback-diode-relay-coil"
 import _100 from "./entries/grub-windows-first-on-fedora"
 import _103 from "./entries/substack-compose-link"
 
@@ -214,6 +215,7 @@ export const tilEntries: TILEntry[] = [
   _85,
   _86,
   _87,
+  _88,
   _100,
   _103,
 ]

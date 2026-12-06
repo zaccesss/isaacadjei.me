@@ -20,32 +20,6 @@ import { TmuxView, type TmuxStart } from "./_terminal/tmux"
 import { RecordingView, SCENES, findRecording, sceneListLines, zacessThemeFor } from "./_terminal/scenes"
 import { GAMES, GAME_RECORDINGS, GamesView, findGame, gamesListLines } from "./_terminal/games"
 
-const PCBViewer = dynamic(() => import("@/components/lab/PCBViewer"), { ssr: false })
-
-function BoardWhenNear() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [near, setNear] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || near) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return
-        setNear(true)
-        io.disconnect()
-      },
-      { rootMargin: "600px 0px" },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [near])
-  return (
-    <div ref={ref}>
-      {near ? <PCBViewer /> : <div className="aspect-video w-full rounded-xl border border-border/50 bg-card/30" aria-hidden="true" />}
-    </div>
-  )
-}
-
 type WindowState = "normal" | "minimized" | "maximized" | "closed"
 
 const PROMPT_DIR = "isaacadjei.me/lab"
@@ -200,6 +174,7 @@ const CMDS_LINES: Line[] = [
   { type: "heading", text: "NAVIGATION" },
   { type: "pair", text: "  about / projects / experience / skills  open a page" },
   { type: "pair", text: "  blog / til / notes / respub  writing and research" },
+  { type: "pair", text: "  releases / install / opensource / map / bio  more pages" },
   { type: "pair", text: "  ls / pwd / pages  find your way round" },
   { type: "blank", text: "" },
   { type: "heading", text: "GIT" },
@@ -395,7 +370,7 @@ const NVIM_FILES: Record<string, { filetype: string; lines: string[] }> = {
       "",
       "- /projects  things I built",
       "- /blog      things I write",
-      "- /lab       this terminal and the PCB viewer",
+      "- /lab       this terminal",
       "- /contact   get in touch",
       "",
       "## Built with",
@@ -494,6 +469,11 @@ const NAV_COMMANDS: Record<string, string> = {
   consumed: "https://isaacadjei.me/consumed",
   tags: "https://isaacadjei.me/tags",
   search: "https://isaacadjei.me/search",
+  releases: "https://isaacadjei.me/releases",
+  install: "https://isaacadjei.me/install",
+  opensource: "https://isaacadjei.me/open-source",
+  map: "https://isaacadjei.me/projects/map",
+  bio: "https://isaacadjei.me/bio",
   pages: "https://isaacadjei.me/all-pages",
   github: "https://github.com/zaccesss",
   linkedin: "https://www.linkedin.com/in/isaacadjei",
@@ -531,6 +511,11 @@ const COMMANDS: Record<string, (data: LabData) => Line[]> = {
     { type: "cmd-list", text: "  consumed      -  books, videos, podcasts and more" },
     { type: "cmd-list", text: "  tags         -  browse all topics" },
     { type: "cmd-list", text: "  search       -  search across everything" },
+    { type: "cmd-list", text: "  releases     -  what I have released lately" },
+    { type: "cmd-list", text: "  install      -  every tool and where it installs from" },
+    { type: "cmd-list", text: "  opensource   -  contributions to other projects" },
+    { type: "cmd-list", text: "  map          -  how the projects led to each other" },
+    { type: "cmd-list", text: "  bio          -  a bio and a headshot to use" },
     { type: "cmd-list", text: "  pages        -  full directory of all public pages" },
     { type: "cmd-list", text: "  github       -  open GitHub profile" },
     { type: "cmd-list", text: "  linkedin     -  open LinkedIn profile" },
@@ -624,6 +609,10 @@ const COMMANDS: Record<string, (data: LabData) => Line[]> = {
     { type: "output", text: "  drwxr-xr-x  /consumed     books, videos, podcasts and more" },
     { type: "output", text: "  drwxr-xr-x  /tags         browse all topics" },
     { type: "output", text: "  drwxr-xr-x  /search       search across everything" },
+    { type: "output", text: "  drwxr-xr-x  /releases     what I have released" },
+    { type: "output", text: "  drwxr-xr-x  /install      tools and where to get them" },
+    { type: "output", text: "  drwxr-xr-x  /open-source  work on other projects" },
+    { type: "output", text: "  drwxr-xr-x  /bio          a bio and a headshot" },
     { type: "output", text: "  drwxr-xr-x  /all-pages    every public page" },
     { type: "blank", text: "" },
     { type: "output", text: "  files: README.md  about.md  tmux.conf  .zshrc  .bashrc" },
@@ -671,7 +660,7 @@ const COMMANDS: Record<string, (data: LabData) => Line[]> = {
     { type: "kv", text: "  Languages    C, C++, Python, JavaScript, TypeScript, Java" },
     { type: "kv", text: "  Embedded     AVR, Arduino, ESP32, STM32, ARM Cortex-M" },
     { type: "kv", text: "  Web          Next.js, React, FastAPI, PHP, MySQL" },
-    { type: "kv", text: "  ML           Python, TensorFlow, PyTorch, scikit-learn" },
+    { type: "kv", text: "  ML           Python, TensorFlow, Keras, PyTorch, scikit-learn" },
     { type: "kv", text: "  Tools        Git, Docker, Proteus, KiCad, MATLAB" },
     { type: "kv", text: "  Cloud        AWS (learning), Vercel, Railway" },
     { type: "kv", text: "  Learning     Rust, cyber security, cloud architecture" },
@@ -921,7 +910,7 @@ const COMMANDS: Record<string, (data: LabData) => Line[]> = {
     { type: "blank", text: "" },
     { type: "output", text: "  → full stack: C, TypeScript, Python, Next.js, embedded systems" },
     { type: "output", text: "  → hardware: KiCad PCB design, AVR, ARM Cortex-M, ESP32" },
-    { type: "output", text: "  → ML: TensorFlow, PyTorch, scikit-learn, anomaly detection" },
+    { type: "output", text: "  → ML: TensorFlow, Keras, PyTorch, scikit-learn, anomaly detection" },
     { type: "blank", text: "" },
     { type: "output", text: "  → builds: PHAEMOS, MELOPHOS, Vitafolio, LidarSAT, git-unlocked" },
     { type: "output", text: "  → seeking a year-long placement from 2027" },
@@ -1042,6 +1031,31 @@ const COMMANDS: Record<string, (data: LabData) => Line[]> = {
     { type: "info", text: "opening: isaacadjei.me/consumed" },
     { type: "output", text: "launching in new tab..." },
     { type: "output", text: "books, videos, podcasts, articles and resources" },
+  ],
+  releases: () => [
+    { type: "info", text: "opening: isaacadjei.me/releases" },
+    { type: "output", text: "launching in new tab..." },
+    { type: "output", text: "new versions of my tools and projects, newest first" },
+  ],
+  install: () => [
+    { type: "info", text: "opening: isaacadjei.me/install" },
+    { type: "output", text: "launching in new tab..." },
+    { type: "output", text: "every tool and each place it installs from" },
+  ],
+  opensource: () => [
+    { type: "info", text: "opening: isaacadjei.me/open-source" },
+    { type: "output", text: "launching in new tab..." },
+    { type: "output", text: "fixes and features in projects other people rely on" },
+  ],
+  map: () => [
+    { type: "info", text: "opening: isaacadjei.me/projects/map" },
+    { type: "output", text: "launching in new tab..." },
+    { type: "output", text: "every project and which one led to which" },
+  ],
+  bio: () => [
+    { type: "info", text: "opening: isaacadjei.me/bio" },
+    { type: "output", text: "launching in new tab..." },
+    { type: "output", text: "a short bio, a full one and a headshot" },
   ],
   pages: () => [
     { type: "info", text: "opening: isaacadjei.me/all-pages" },
@@ -2329,7 +2343,7 @@ export default function LabPage({ data }: { data: LabData }) {
               ⚠️ lab // work in progress ⚠️
             </p>
             <p className="font-mono text-xs text-muted-foreground">
-              terminal, PCB viewer and hardware · more experiments incoming
+              terminal and hardware · more experiments incoming
             </p>
           </div>
           <div className="flex justify-center motion-reduce:hidden">
@@ -2541,9 +2555,10 @@ export default function LabPage({ data }: { data: LabData }) {
       )}
 
       {!isMaximized && (
-        <div id="board" className="scroll-mt-24">
-          <BoardWhenNear />
-        </div>
+        <p id="board" className="scroll-mt-24 text-center text-sm text-muted-foreground">
+          The 3D model of my audio amplifier board has moved to{" "}
+          <Link href="/projects/audio-amplifier#model-amplifier-board" className="body-link inline-flex min-h-11 items-center">the amplifier project page</Link>.
+        </p>
       )}
 
       {!isMaximized && (

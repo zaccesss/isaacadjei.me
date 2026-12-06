@@ -10,6 +10,33 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.136.0",
+    date: "2026-12-06",
+    added: [
+      "A Recent releases page that lists every release across the tools and projects I publish, back to the first one, with a line from each release's notes, search and filters",
+      "A project map of every project and which one led to which: a graph that can be dragged and zoomed, with a plain list of the reason for each step",
+      "The PHAEMOS, MELOPHOS and audio amplifier project pages show their boards and printed cases as 3D models that can be turned and zoomed, each with its own link and its size marked beside it",
+      "3D sketches of the MELOPHOS light bars along an 88 key piano and the four PHAEMOS nodes around a motor",
+      "Every section heading is a link to itself, so one part of a post or project can be shared",
+      "A status filter on the projects page",
+      "The open source page has an Accessibility category and can list work on GitLab",
+      "A Bio and headshot page with wording and a photo for programmes, publications and introductions",
+    ],
+    changed: [
+      "Project write-ups keep one picture or clip a section, with the rest in the gallery",
+      "The amplifier's 3D board moved from the lab to its project page",
+      "The 3D boards show every part, with each plug-in module on its sockets. The viewer starts still",
+      "The About page says more about my accessibility work and the footer links the Recent releases page",
+      "The LidarSAT page shows the simulator on real terrain, the first results and the particle filter, with new pictures",
+      "The open source page can be filtered by category",
+      "The install page can be searched and filtered by the way of installing",
+      "The site search finds releases and the tools on the install page",
+      "The live status cards on the Now page name each device by what it is and show less exact detail",
+      "The Uses page describes each device more simply",
+      "The lab terminal has commands for the new pages",
+    ],
+  },
+  {
     version: "v2.135.1",
     date: "2026-12-05",
     label: "Behind the scenes",
@@ -814,7 +841,7 @@ export const releases: ChangeEntry[] = [
       "A TIL on listing Windows first in Fedora's boot menu",
     ],
     changed: [
-      "The ThinkPad's live status card names the running system, ZACCESS-LNV-WIN or ZACCESS-LNV-FED. It shows ZACCESS-LNV when the laptop is off",
+      "The ThinkPad's live status card names the running system, Windows or Fedora. It shows only the laptop's name when it is off",
       "The uses page describes the ThinkPad's Fedora KDE setup",
     ],
   },

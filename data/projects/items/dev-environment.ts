@@ -68,6 +68,7 @@ const _dev_environment: Project = {
       "/images/projects/dotfiles/cmds.webp",
       "/images/projects/dotfiles/banner.webp",
       "/images/projects/zacess/scenes/watch-pass-v2.webp",
+      "/images/projects/dev-environment/windows/windows-cmd-dark.webp",
     ],
     github: "https://github.com/zaccesss/dotfiles",
     date: "2025",
@@ -109,6 +110,20 @@ const _dev_environment: Project = {
       { label: "apps/rectangle", url: "https://github.com/zaccesss/dotfiles/tree/main/apps/rectangle" },
       { label: "email-setup-kit", url: "https://github.com/zaccesss/email-setup-kit" },
       { label: "Accessibility statement", url: "https://github.com/zaccesss/accessibility" },
+    ],
+    clips: [
+      {
+        src: "/videos/projects/dev-environment/neovim-zacess-v2.mp4",
+        poster: "/videos/projects/dev-environment/neovim-zacess-v2.webp",
+        alt: "A Git log, ripgrep search and diff summary in the shell, then a Python file opened in Neovim with bold keywords, italic comments and relative line numbers, the status line at the bottom",
+        caption: "The shell, then Neovim with its terminal palette colour scheme",
+      },
+      {
+        src: "/videos/projects/dev-environment/fzf-zacess-v2.mp4",
+        poster: "/videos/projects/dev-environment/fzf-zacess-v2.webp",
+        alt: "fzf filtering the demo project's six files down to two as colour is typed, the matching letters highlighted and the top result reversed",
+        caption: "fzf narrowing a file list as you type",
+      },
     ],
     sections: [
       { type: "h2", text: "Why it exists" },
@@ -205,33 +220,8 @@ const _dev_environment: Project = {
         text: "The clips that follow show the same palette carried across every tool: the shell, tmux, Neovim, lazygit, fzf, the hooks and Linux, in Zacess Deep Contrast Dark, then the same tmux layout in three more of the themes. tmux tabs take a colour from their window name and the current tab is a solid reversed block, so the active tab never depends on colour alone.",
       },
       {
-        type: "image",
-        src: "/images/projects/dev-environment/themes/tmux-light-v2.webp",
-        alt: "The same tmux layout in Zacess Deep Contrast Light: black text on white with deep colours and the current tab a solid teal block",
-        caption: "Deep Contrast Light, with every colour held at 7:1 or more on white",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/themes/tmux-yellow-on-black-v2.webp",
-        alt: "The same tmux layout in Zacess Yellow on Black: bright text on black with yellow highlights, the syntax colours tuned for low vision and the current tab a solid cyan block",
-        caption: "Yellow on Black, for low vision",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/themes/tmux-cream-v2.webp",
-        alt: "The same tmux layout in Zacess Cream: black text on a soft cream background with the current tab a solid teal block",
-        caption: "Cream, a softer light background",
-      },
-      {
         type: "p",
         text: "Neovim uses a colour scheme written for this set that draws only with the terminal's own 16 colours, so it shows exactly the palette the terminal shows and switches with it. Meaning never rests on colour alone: selection, search matches and the mode block are reversed, keywords and errors are bold and diagnostics are underlined.",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/dev-environment/neovim-zacess-v2.mp4",
-        poster: "/videos/projects/dev-environment/neovim-zacess-v2.webp",
-        alt: "A Git log, ripgrep search and diff summary in the shell, then a Python file opened in Neovim with bold keywords, italic comments and relative line numbers, the status line at the bottom",
-        caption: "The shell, then Neovim with its terminal palette colour scheme",
       },
       { type: "h2", text: "Command-line tools" },
       {
@@ -244,13 +234,6 @@ const _dev_environment: Project = {
         poster: "/videos/projects/dev-environment/lazygit-zacess-v2.webp",
         alt: "lazygit with two modified files in the files panel, the README diff on the right with the added lines in green and the commit list below",
         caption: "lazygit following the terminal palette",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/dev-environment/fzf-zacess-v2.mp4",
-        poster: "/videos/projects/dev-environment/fzf-zacess-v2.webp",
-        alt: "fzf filtering the demo project's six files down to two as colour is typed, the matching letters highlighted and the top result reversed",
-        caption: "fzf narrowing a file list as you type",
       },
       { type: "h2", text: "Hooks that guard every repository" },
       {
@@ -281,24 +264,6 @@ const _dev_environment: Project = {
         alt: "Ubuntu 26.04 in OrbStack on the Mac running the Linux profile in bash: the same welcome banner, the numbered topic files and a Git log of a demo project",
         caption: "The same dotfiles on Ubuntu in OrbStack, running bash",
       },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/windows/windows-banner-dark.webp",
-        alt: "PowerShell 7 on Windows 11 opens with the same welcome banner, showing the machine, Windows 11 Home, PowerShell 7.6 and the session time above a two-line prompt",
-        caption: "The welcome banner in PowerShell 7 on Windows 11",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/windows/windows-git-dark.webp",
-        alt: "gs and glog in a demo project under the Starship prompt in PowerShell, showing the branch symbol, a modified README and a short branch graph",
-        caption: "The same Git aliases and Starship prompt in PowerShell",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/windows/windows-cmd-dark.webp",
-        alt: "Command Prompt with the dotfiles prompt, user and machine in cyan, the folder in yellow and a green arrow, running the gs macro on a demo repository",
-        caption: "Even Command Prompt gets the prompt and the gs macro",
-      },
       { type: "h2", text: "Every editor, one set of themes" },
       {
         type: "p",
@@ -309,30 +274,6 @@ const _dev_environment: Project = {
         src: "/images/projects/dev-environment/editors/vscode-deep-contrast-dark.webp",
         alt: "VS Code in Zacess Deep Contrast Dark: a TypeScript file on pure black with bold keywords, italic comments, cyan frames and a yellow outline on the selected file",
         caption: "VS Code in Deep Contrast Dark",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/editors/intellij-deep-contrast-light.webp",
-        alt: "IntelliJ IDEA in Zacess Deep Contrast Light: a Java class on white with deep blue keywords and purple fields",
-        caption: "IntelliJ IDEA in Deep Contrast Light",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/editors/zed-deep-contrast-dark.webp",
-        alt: "Zed in Zacess Deep Contrast Dark: the same TypeScript file with the project panel on the right",
-        caption: "Zed in Deep Contrast Dark",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/editors/eclipse-deep-contrast-light.webp",
-        alt: "Eclipse in Zacess Deep Contrast Light: a Java class in the editor with the outline view beside it",
-        caption: "Eclipse, with the Zacess plugin for the window and its preference file for the editor colours",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/editors/xcode-deep-contrast-dark.webp",
-        alt: "Xcode in Zacess Deep Contrast Dark: a Swift struct and class on pure black with bold keywords",
-        caption: "Xcode in Deep Contrast Dark",
       },
       { type: "h2", text: "One command for every theme" },
       {

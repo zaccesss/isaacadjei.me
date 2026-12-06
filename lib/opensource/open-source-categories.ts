@@ -1,4 +1,5 @@
 export const CATEGORY_ORDER = [
+  "Accessibility",
   "Linux kernel and embedded",
   "Drones and robotics",
   "Infrastructure and CI",

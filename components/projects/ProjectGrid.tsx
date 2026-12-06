@@ -21,6 +21,15 @@ interface Props {
   projects: Project[]
 }
 
+const STATUS_ORDER = ["in-progress", "live", "research", "completed", "archived"] as const
+const STATUS_LABELS: Record<(typeof STATUS_ORDER)[number], string> = {
+  "in-progress": "In progress",
+  live: "Live",
+  research: "Research",
+  completed: "Completed",
+  archived: "Archived",
+}
+
 export default function ProjectGrid({ projects }: Props) {
   const query = useListQuery("default")
   const [perPage, setPerPage] = usePageSize("projects", PROJECT_PAGE_SIZES)
@@ -28,11 +37,13 @@ export default function ProjectGrid({ projects }: Props) {
   const category = (query.get("category") || "all") as Category
   const techs = query.getAll("tech")
   const year = query.get("year")
+  const status = query.get("status")
   const q = query.search.toLowerCase().trim()
 
   const matches = projects
     .filter((p) => category === "all" || p.category === category)
     .filter((p) => !year || String(projectYear(p.date)) === year)
+    .filter((p) => !status || p.status === status)
     .filter((p) => techs.length === 0 || techs.every((t) => p.technologies.includes(t)))
     .filter((p) => !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.technologies.some((t) => t.toLowerCase().includes(q)))
   const filtered =
@@ -51,6 +62,12 @@ export default function ProjectGrid({ projects }: Props) {
       label: "Category",
       kind: "single",
       options: categoriesPresent.map((c) => ({ value: c, label: CATEGORY_LABELS[c] ?? c })),
+    },
+    {
+      key: "status",
+      label: "Status",
+      kind: "single",
+      options: STATUS_ORDER.filter((v) => projects.some((p) => p.status === v)).map((v) => ({ value: v, label: STATUS_LABELS[v] })),
     },
     { key: "tech", label: "Tech", kind: "multi", chips: true, options: countedOptions(projects.flatMap((p) => p.technologies)) },
     { key: "year", label: "Year", kind: "single", options: yearOptions(projects.map((p) => projectYear(p.date))) },

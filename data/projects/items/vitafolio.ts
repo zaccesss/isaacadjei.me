@@ -69,6 +69,50 @@ const _vitafolio: Project = {
       { label: "Changelog", url: "https://vitafolio.isaacadjei.me/changelog" },
       { label: "AstonCV, the project it grew out of", url: "https://github.com/zaccesss/astoncv" },
     ],
+    clips: [
+      {
+        src: "/videos/projects/vitafolio/build.mp4",
+        poster: "/videos/projects/vitafolio/build.webp",
+        alt: "A new CV called Embedded software roles is created, then its headline, profile, skills, experience and education are typed into the editor and saved",
+        caption: "Building a CV section by section while the completeness meter fills in",
+      },
+      {
+        src: "/videos/projects/vitafolio/share.mp4",
+        poster: "/videos/projects/vitafolio/share.webp",
+        alt: "The Look and privacy tab is set to the Modern layout with a teal accent and public visibility, then the published CV page with its QR code and the Browse CVs directory are shown",
+        caption: "Choosing a layout, accent colour and visibility, then sharing one link",
+      },
+      {
+        src: "/videos/projects/vitafolio/compile.mp4",
+        poster: "/videos/projects/vitafolio/compile.webp",
+        alt: "The LaTeX editor compiles the classic template in the browser, the PDF appears in the preview pane and is then saved to the CV",
+        caption: "Compiling a LaTeX template to PDF in the browser",
+      },
+      {
+        src: "/videos/projects/vitafolio/profile.mp4",
+        poster: "/videos/projects/vitafolio/profile.webp",
+        alt: "A photo is chosen, zoomed and dragged into the circle, then uploaded. The handle changes and Connected accounts shows Google and GitHub connected with Microsoft ready to connect",
+        caption: "Framing a photo, choosing a handle and connecting sign-in providers",
+      },
+      {
+        src: "/videos/projects/vitafolio/check.mp4",
+        poster: "/videos/projects/vitafolio/check.webp",
+        alt: "A CV is chosen and a job advert is pasted in. The report shows the overall score, the score for each area, suggestions and which advert keywords the CV has and lacks",
+        caption: "Checking a CV against a job advert",
+      },
+      {
+        src: "/videos/projects/vitafolio/jobs.mp4",
+        poster: "/videos/projects/vitafolio/jobs.webp",
+        alt: "The Jobs page is filtered to hardware internships and a role is saved. On My applications its status changes to Applied and a role found elsewhere is added by hand",
+        caption: "Finding student roles and tracking each application",
+      },
+      {
+        src: "/videos/projects/vitafolio/support.mp4",
+        poster: "/videos/projects/vitafolio/support.webp",
+        alt: "A support ticket about the order of CV sections is opened and given a reference. The tickets list and an earlier conversation with a reply from the support team are then shown",
+        caption: "Opening a support ticket and following the conversation",
+      },
+    ],
     sections: [
       { type: "h2", text: "Why I built it" },
       {
@@ -82,7 +126,7 @@ const _vitafolio: Project = {
       { type: "h2", text: "See it in action" },
       {
         type: "p",
-        text: "Every clip below was recorded from a throwaway local copy filled with made-up people, using a recording kit kept in the repository so the clips can be redone after any interface change.",
+        text: "The clip below and the others in the gallery were recorded from a throwaway local copy filled with made-up people, using a recording kit kept in the repository so the clips can be redone after any interface change.",
       },
       {
         type: "clip",
@@ -90,55 +134,6 @@ const _vitafolio: Project = {
         poster: "/videos/projects/vitafolio/signup.webp",
         alt: "The sign-up form is filled in with the Google, GitHub and Microsoft buttons shown, the email address is confirmed and the dashboard opens with a first CV ready",
         caption: "Creating an account with an email address or a sign-in provider",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/build.mp4",
-        poster: "/videos/projects/vitafolio/build.webp",
-        alt: "A new CV called Embedded software roles is created, then its headline, profile, skills, experience and education are typed into the editor and saved",
-        caption: "Building a CV section by section while the completeness meter fills in",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/share.mp4",
-        poster: "/videos/projects/vitafolio/share.webp",
-        alt: "The Look and privacy tab is set to the Modern layout with a teal accent and public visibility, then the published CV page with its QR code and the Browse CVs directory are shown",
-        caption: "Choosing a layout, accent colour and visibility, then sharing one link",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/compile.mp4",
-        poster: "/videos/projects/vitafolio/compile.webp",
-        alt: "The LaTeX editor compiles the classic template in the browser, the PDF appears in the preview pane and is then saved to the CV",
-        caption: "Compiling a LaTeX template to PDF in the browser",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/profile.mp4",
-        poster: "/videos/projects/vitafolio/profile.webp",
-        alt: "A photo is chosen, zoomed and dragged into the circle, then uploaded. The handle changes and Connected accounts shows Google and GitHub connected with Microsoft ready to connect",
-        caption: "Framing a photo, choosing a handle and connecting sign-in providers",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/check.mp4",
-        poster: "/videos/projects/vitafolio/check.webp",
-        alt: "A CV is chosen and a job advert is pasted in. The report shows the overall score, the score for each area, suggestions and which advert keywords the CV has and lacks",
-        caption: "Checking a CV against a job advert",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/jobs.mp4",
-        poster: "/videos/projects/vitafolio/jobs.webp",
-        alt: "The Jobs page is filtered to hardware internships and a role is saved. On My applications its status changes to Applied and a role found elsewhere is added by hand",
-        caption: "Finding student roles and tracking each application",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/support.mp4",
-        poster: "/videos/projects/vitafolio/support.webp",
-        alt: "A support ticket about the order of CV sections is opened and given a reference. The tickets list and an earlier conversation with a reply from the support team are then shown",
-        caption: "Opening a support ticket and following the conversation",
       },
       { type: "h2", text: "Architecture" },
       {

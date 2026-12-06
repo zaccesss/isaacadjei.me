@@ -162,6 +162,10 @@ export default function CommandMenu() {
             About
             <CommandShortcut>{shortcut("A")}</CommandShortcut>
           </CommandItem>
+          <CommandItem value="bio headshot photo press programme introduction" onSelect={() => go("/bio")}>
+            <User className="mr-2 h-4 w-4" />
+            Bio and headshot
+          </CommandItem>
           <CommandItem value="experience" onSelect={() => go("/experience")}>
             <Briefcase className="mr-2 h-4 w-4" />
             Experience
@@ -309,6 +313,14 @@ export default function CommandMenu() {
             <Info className="mr-2 h-4 w-4" />
             Colophon
             <CommandShortcut>{shiftShortcut("K")}</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="recent releases versions tools projects published github" onSelect={() => go("/releases")}>
+            <Tag className="mr-2 h-4 w-4" />
+            Recent releases
+          </CommandItem>
+          <CommandItem value="project map how projects led to one another timeline" onSelect={() => go("/projects/map")}>
+            <LayoutList className="mr-2 h-4 w-4" />
+            Project map
           </CommandItem>
           <CommandItem value="changelog updates history releases versions" onSelect={() => go("/changelog")}>
             <ScrollText className="mr-2 h-4 w-4" />

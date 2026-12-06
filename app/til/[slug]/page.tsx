@@ -1,3 +1,4 @@
+import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -105,7 +106,7 @@ function renderBlock(block: TILBlock, i: number, highlighted: Record<number, str
     case "h2":
       return (
         <h2 key={i} id={block.text.toLowerCase().replace(/\s+/g, "-")} className="text-[1.625rem] leading-tight font-semibold tracking-tight mt-12 mb-3 scroll-mt-24">
-          {block.text}
+          <HeadingLink id={block.text.toLowerCase().replace(/\s+/g, "-")}>{block.text}</HeadingLink>
         </h2>
       )
     case "p":

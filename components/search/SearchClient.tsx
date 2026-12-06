@@ -11,6 +11,7 @@ import type { Publication } from "@/data/respub"
 import type { NewsletterIssue } from "@/app/api/newsletter-issues/route"
 import { relevanceScore, fieldScore } from "@/lib/content/search"
 import { matchesQuery, type ContributionHit } from "@/lib/opensource/open-source-list"
+import { installTools } from "@/data/install"
 import PageHeader from "@/components/layout/PageHeader"
 import { formatLabel } from "@/lib/ui/labels"
 
@@ -79,6 +80,7 @@ export default function SearchClient({ posts, tils, projects, publications, rese
   const [issuesLoading, setIssuesLoading] = useState(true)
   const [contributions, setContributions] = useState<ContributionHit[] | null>(null)
   const contributionsAsked = useRef(false)
+  const [releases, setReleases] = useState<ContributionHit[] | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -104,6 +106,10 @@ export default function SearchClient({ posts, tils, projects, publications, rese
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => setContributions(Array.isArray(data) ? data : []))
       .catch(() => setContributions([]))
+    fetch("/releases/search-index")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data) => setReleases(Array.isArray(data) ? data : []))
+      .catch(() => setReleases([]))
   }, [hasQuery])
   const contributionsLoading = hasQuery && contributions === null
 
@@ -224,8 +230,19 @@ export default function SearchClient({ posts, tils, projects, publications, rese
       )
     : []
 
+  const matchedReleases = q
+    ? byRelevance((releases ?? []).filter((r) => matchesQuery(r.words, q)), (r) => r.title, (r) => r.summary)
+    : []
+
+  const matchedTools = q
+    ? installTools.filter((t) =>
+        matchesQuery(`${t.name} ${t.summary} ${t.repo} install ${t.channels.map((c) => `${c.name} ${c.command ?? ""}`).join(" ")}`.toLowerCase(), q))
+    : []
+
   const hasResults =
     matchedContributions.length > 0 ||
+    matchedReleases.length > 0 ||
+    matchedTools.length > 0 ||
     matchedPosts.length > 0 ||
     matchedTils.length > 0 ||
     matchedProjects.length > 0 ||
@@ -349,6 +366,27 @@ export default function SearchClient({ posts, tils, projects, publications, rese
                   query={debounced}
                 />
               ))}
+            </ResultSection>
+          )}
+
+          {matchedTools.length > 0 && (
+            <ResultSection heading={`Install (${matchedTools.length})`}>
+              {matchedTools.map((t) => (
+                <ResultCard key={t.id} href={`/install#${t.id}`} badge="Tool" title={t.name} body={t.summary} query={debounced} />
+              ))}
+            </ResultSection>
+          )}
+
+          {matchedReleases.length > 0 && (
+            <ResultSection heading={`Releases (${matchedReleases.length})`}>
+              {matchedReleases.slice(0, 10).map((r) => (
+                <ResultCard key={r.href} href={r.href} badge={r.project} title={r.title} body={r.summary} date={fmtMonth(r.month)} query={debounced} />
+              ))}
+              {matchedReleases.length > 10 && (
+                <Link href={`/releases?q=${encodeURIComponent(debounced)}`} className="body-link inline-flex min-h-11 items-center text-sm">
+                  See all {matchedReleases.length} matching releases
+                </Link>
+              )}
             </ResultSection>
           )}
 

@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowLeft, ExternalLink, Globe } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
 import ImageGallery from "./ImageGallery"
+import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import { mediaSrc } from "@/lib/content/media"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -27,6 +28,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery"
 import { cn } from "@/lib/utils"
 
 const ZacessStudio = dynamic(() => import("./zacess/Studio"))
+const HardwareModels = dynamic(() => import("./HardwareModels"))
 
 export type LabMeasurementPoint = {
   measurement_set: string
@@ -128,7 +130,7 @@ export default function ProjectDetail({ project, measurements, highlighted, rele
 
   const heading = (id: string, text: string) => (
     <h2 id={id} className="text-[1.625rem] leading-tight font-semibold tracking-tight scroll-mt-24">
-      {text}
+      <HeadingLink id={id}>{text}</HeadingLink>
     </h2>
   )
 
@@ -229,8 +231,10 @@ export default function ProjectDetail({ project, measurements, highlighted, rele
             {project.sections.map((block, i) => {
               if (block.type === "product") return <ProductCard key={i} block={block} />
               if (block.type === "studio") return <ZacessStudio key={i} />
+              if (block.type === "models") return <HardwareModels key={i} models={block.models} />
               const prev = project.sections![i - 1]
-              return renderBlock(block, i, sectionIds, prev?.type === "product" || prev?.type === "studio" ? undefined : prev, highlighted)
+              const special = prev?.type === "product" || prev?.type === "studio" || prev?.type === "models"
+              return renderBlock(block, i, sectionIds, special ? undefined : prev, highlighted)
             })}
           </div>
         )}
@@ -372,6 +376,24 @@ export default function ProjectDetail({ project, measurements, highlighted, rele
                   <figcaption className="text-sm text-center text-foreground/80">{project.videoCaption}</figcaption>
                 )}
               </figure>
+            )}
+            {project.clips && project.clips.length > 0 && (
+              <div className="space-y-3 pt-2">
+                <h3 className="text-base font-semibold">More clips</h3>
+                <ul className="grid gap-6 sm:grid-cols-2">
+                  {project.clips.map((clip) => (
+                    <li key={clip.src}>
+                      <figure className="space-y-2">
+                        <video controls playsInline preload="none" poster={mediaSrc(clip.poster)} aria-label={clip.alt} className="w-full rounded-lg border border-border/60">
+                          <source src={mediaSrc(clip.src)} type="video/mp4" />
+                          {clip.captions && <track kind="captions" src={clip.captions} srcLang="en" label="English" default />}
+                        </video>
+                        {clip.caption && <figcaption className="text-sm text-foreground/80">{clip.caption}</figcaption>}
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </>

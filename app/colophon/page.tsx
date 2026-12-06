@@ -69,7 +69,7 @@ const sections: { icon: React.ComponentType<{ className?: string }>; heading: st
       },
       {
         name: "Recharts, Apache ECharts, visx, MapLibre and react-three-fiber",
-        detail: <>Most charts on the stats pages are drawn with <A href="https://recharts.org">Recharts</A>. The heatmaps, the radial listening clock and the shaded country chart use <A href="https://echarts.apache.org">Apache ECharts</A> and the word clouds use <A href="https://github.com/airbnb/visx">visx</A>. Every chart takes its colours from one palette of eight colours and a neutral grey, each at 3 to 1 or better against the page in its theme. Most charts sit in a frame with a title and their unit. Every chart is drawn in place rather than growing in on load. The map on the applications stats page is drawn by <A href="https://maplibre.org">MapLibre GL</A> with styles from <A href="https://openfreemap.org">OpenFreeMap</A>, so it needs no API key. The 3D board on /lab and the 3D contribution calendar on the GitHub stats use <A href="https://r3f.docs.pmnd.rs">react-three-fiber</A> with helpers from <A href="https://github.com/pmndrs/drei">drei</A>, both loaded only on the page that needs them.</>,
+        detail: <>Most charts on the stats pages are drawn with <A href="https://recharts.org">Recharts</A>. The heatmaps, the radial listening clock and the shaded country chart use <A href="https://echarts.apache.org">Apache ECharts</A> and the word clouds use <A href="https://github.com/airbnb/visx">visx</A>. Every chart takes its colours from one palette of eight colours and a neutral grey, each at 3 to 1 or better against the page in its theme. Most charts sit in a frame with a title and their unit. Every chart is drawn in place rather than growing in on load. The map on the applications stats page is drawn by <A href="https://maplibre.org">MapLibre GL</A> with styles from <A href="https://openfreemap.org">OpenFreeMap</A>, so it needs no API key. The 3D boards and cases on the project pages and the 3D contribution calendar on the GitHub stats use <A href="https://r3f.docs.pmnd.rs">react-three-fiber</A> with helpers from <A href="https://github.com/pmndrs/drei">drei</A>, both loaded only on the page that needs them.</>,
       },
       {
         name: "Giscus",
@@ -145,7 +145,7 @@ const sections: { icon: React.ComponentType<{ className?: string }>; heading: st
       },
       {
         name: "No city, ever",
-        detail: "The live status widget shows my current country and timezone but never the city. The Mac daemon has access to GPS-level location via CoreLocationCLI but deliberately only passes the country code to Redis. This is a hard privacy line: knowing I am in the UK is useful context for the clock; knowing I am in a specific neighbourhood is not.",
+        detail: "The live status widget shows my current country and timezone but never the city. Only the country code is ever stored. This is a hard privacy line: knowing I am in the UK is useful context for the clock; knowing where exactly is not.",
       },
       {
         name: "Structured data, not markdown",
@@ -242,8 +242,8 @@ const sections: { icon: React.ComponentType<{ className?: string }>; heading: st
     heading: "Notable pages and features",
     items: [
       {
-        name: "/lab: interactive terminal and PCB viewer",
-        detail: "An in-browser terminal with 30+ commands spanning navigation, content, live stats and personality. Its colours are the same high-contrast palette I use in my real terminal: a white background in light mode and a vivid near-black set in dark mode, normal ANSI colours with bold for emphasis and never the bright variants. Several commands animate theatrically line by line; under reduced motion they print all at once. Below it, the PCB viewer loads the actual 3D mesh of the audio amplifier board (real GLB model via react-three-fiber and drei) with angle presets, wireframe mode, auto-rotate and a grid. The model alone is 2.4 MB, so the viewer only loads once you scroll near it. Under the board are drag-to-orbit copper layer renders, a front and back photo flip card of the built board, an assembled board photo and the full circuit schematic. The last two open fullscreen in a lightbox on click.",
+        name: "/lab: interactive terminal",
+        detail: "An in-browser terminal with 30+ commands spanning navigation, content, live stats and personality. Its colours are the same high-contrast palette I use in my real terminal: a white background in light mode and a vivid near-black set in dark mode, normal ANSI colours with bold for emphasis and never the bright variants. Several commands animate theatrically line by line; under reduced motion they print all at once. The 3D board that used to turn under it now lives on the audio amplifier's project page, beside the boards and cases of the other hardware projects: each is the real model (GLB through react-three-fiber and drei) with angle presets, wireframe mode, auto-rotate and a grid. A viewer only loads once you scroll near it and only the model you pick is fetched.",
       },
       {
         name: "/stats: coding, GitHub, music, gaming and more",
@@ -301,7 +301,7 @@ const sections: { icon: React.ComponentType<{ className?: string }>; heading: st
       },
       {
         name: "MacBook daemon",
-        detail: <>A Python script managed by launchd on macOS. It runs in the background at all times and writes to Redis every 120 seconds: battery percentage, charging state, local timezone and current weather. Weather comes from <A href="https://open-meteo.com">Open-Meteo</A>, a free European meteorological API with no API key required that uses the ECMWF model, which is more accurate for UK weather than most commercial alternatives. Location is determined via <A href="https://github.com/fulldecent/corelocationcli">CoreLocationCLI</A> (GPS-level accuracy) and the timezone is derived straight from those coordinates with <A href="https://pypi.org/project/timezonefinder/">timezonefinder</A> so the clock follows the exact zone even in countries that span several; <A href="https://ipinfo.io">ipinfo.io</A> is the fallback for both. Only the country code and timezone are stored. The city is deliberately excluded for privacy.</>,
+        detail: <>A Python script managed by launchd on macOS. It runs in the background at all times and writes to Redis every 120 seconds: that it is running, the local timezone and the current weather. Weather comes from <A href="https://open-meteo.com">Open-Meteo</A>, a free European meteorological API with no API key required that uses the ECMWF model, which is more accurate for UK weather than most commercial alternatives. The timezone is worked out on the machine itself and only the country code and timezone are stored.</>,
       },
       {
         name: "Lenovo and Gaming PC daemons",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { projects } from "@/data/projects"
 import ProjectGrid from "@/components/projects/ProjectGrid"
 import PageHeader from "@/components/layout/PageHeader"
@@ -25,7 +26,12 @@ export default function ProjectsPage() {
             Hardware, firmware and software I have built, with photos, code and write-ups.
           </>
         }
-      />
+      >
+        <p className="text-muted-foreground">
+          To see how one project led to the next, open{" "}
+          <Link href="/projects/map" className="body-link inline-flex min-h-11 items-center">the project map</Link>.
+        </p>
+      </PageHeader>
       <ProjectGrid projects={projects} />
 
       <p className="text-sm text-muted-foreground text-center pt-4">

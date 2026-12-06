@@ -3,6 +3,7 @@ import { mediaSrc } from "@/lib/content/media"
 import type { ContentBlock } from "@/data/blog"
 import CodeBlock from "@/components/shared/markdown/CodeBlock"
 import Callout from "@/components/shared/markdown/Callout"
+import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import { Diagram } from "@/components/analytics/Diagram"
 import { readLink, splitLinks } from "@/lib/content/markdown-links"
 
@@ -73,13 +74,13 @@ export function renderBlock(
             block.text === "Acknowledgements" ? "text-primary" : ""
           }`}
         >
-          {block.text}
+          <HeadingLink id={headingIds?.get(i)}>{block.text}</HeadingLink>
         </h2>
       )
     case "h3":
       return (
         <h3 key={i} id={headingIds?.get(i)} className="text-xl font-semibold tracking-tight mt-8 mb-2 scroll-mt-24">
-          {block.text}
+          <HeadingLink id={headingIds?.get(i)}>{block.text}</HeadingLink>
         </h3>
       )
     case "ul":

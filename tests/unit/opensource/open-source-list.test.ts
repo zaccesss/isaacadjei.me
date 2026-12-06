@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest"
 import type { PublicContribution } from "@/lib/opensource/open-source"
 import {
+  categoryOptions,
   filterContributions,
   filterValue,
   groupByCategory,
   isFiltering,
   isMailedPatch,
+  isMergeRequest,
   kindOptions,
   matchesQuery,
   repoPath,
@@ -90,13 +92,13 @@ const PUBLIC: PublicContribution[] = [
 ]
 
 const rows = toListed(PUBLIC)
-const none = { search: "", projects: [], state: "", kind: "" }
+const none = { search: "", projects: [], state: "", kind: "", category: "" }
 const titles = (list: { title: string }[]) => list.map((c) => c.title)
 
 describe("the rows handed to the browser", () => {
   it("carries only what the page prints, with the month in place of the full date", () => {
     expect(Object.keys(rows[0]).sort()).toEqual(
-      ["category", "commit", "id", "kind", "language", "linkWord", "mirror", "month", "number", "pinned", "project", "relation", "state", "summary", "title", "url"].sort(),
+      ["category", "commit", "id", "kind", "language", "linkWord", "mark", "mirror", "month", "number", "pinned", "project", "relation", "state", "summary", "title", "url"].sort(),
     )
     expect(rows[0].month).toBe("2026-11")
     expect(JSON.stringify(rows)).not.toContain("2026-11-13")
@@ -208,7 +210,18 @@ describe("filtering the contributions", () => {
   })
 
   it("combines a search with filters", () => {
-    expect(titles(filterContributions(rows, { search: "zacess", projects: ["iTerm2-Color-Schemes"], state: "merged", kind: "pull-request" }))).toEqual(["Add Zacess Warm Dark"])
+    expect(titles(filterContributions(rows, { search: "zacess", projects: ["iTerm2-Color-Schemes"], state: "merged", kind: "pull-request", category: "" }))).toEqual(["Add Zacess Warm Dark"])
+  })
+
+  it("filters by one category and offers the categories in the order of their sections", () => {
+    const options = categoryOptions(rows)
+    expect(options.map((o) => o.label)).toEqual(groupByCategory(rows).map((g) => g.category))
+    expect(options.reduce((n, o) => n + o.count, 0)).toBe(rows.length)
+    const first = options[0]
+    const hits = filterContributions(rows, { ...none, category: first.value })
+    expect(hits).toHaveLength(first.count)
+    expect(hits.every((c) => filterValue(c.category) === first.value)).toBe(true)
+    expect(isFiltering({ ...none, category: first.value })).toBe(true)
   })
 
   it("gives nothing for a value no row has", () => {
@@ -285,5 +298,43 @@ describe("the entries the site search reads", () => {
     expect(hits.filter((h) => matchesQuery(h.words, "kernel")).map((h) => h.href)).toEqual([
       "/open-source#linux-kernel-gpio-subsystem-gpio-mpfs-reject-unsupported-interrupt-types",
     ])
+  })
+})
+
+describe("GitLab merge requests", () => {
+  const mr = row({
+    project: "orca",
+    number: 412,
+    title: "Announce the row index",
+    url: "https://gitlab.gnome.org/GNOME/orca/-/merge_requests/412",
+    status: "Open",
+    category: "Accessibility",
+    date: "2026-12-10",
+  })
+
+  it("tells a merge request from a pull request by its link", () => {
+    expect(isMergeRequest("https://gitlab.gnome.org/GNOME/orca/-/merge_requests/412")).toBe(true)
+    expect(isMergeRequest("https://gitlab.com/group/sub/project/-/merge_requests/7")).toBe(true)
+    expect(isMergeRequest("https://github.com/ArduPilot/ardupilot/pull/1")).toBe(false)
+    expect(isMergeRequest("https://gitlab.gnome.org/GNOME/orca/-/issues/3")).toBe(false)
+    expect(isMergeRequest(null)).toBe(false)
+  })
+
+  it("numbers it with an exclamation mark and names GitLab in the link", () => {
+    const [listed] = toListed([mr])
+    expect(listed.mark).toBe("!")
+    expect(listed.linkWord).toBe("merge request on GitLab")
+    expect(listed.kind).toBe("pull request")
+    expect(searchWords(listed)).toContain("!412")
+  })
+
+  it("keeps the hash for everything on GitHub", () => {
+    expect(toListed([row({})])[0].mark).toBe("#")
+  })
+
+  it("finds the project path on GitLab, groups included", () => {
+    expect(repoPath("https://gitlab.gnome.org/GNOME/orca/-/merge_requests/412")).toBe("GNOME/orca")
+    expect(repoPath("https://gitlab.com/group/sub/project/-/issues/7")).toBe("group/sub/project")
+    expect(searchWords(toListed([mr])[0])).toContain("gnome/orca")
   })
 })

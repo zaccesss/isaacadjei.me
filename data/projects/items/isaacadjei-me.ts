@@ -6,7 +6,7 @@ const _isaacadjei_me: Project = {
     description:
       "My personal site on the Next.js App Router: projects, a blog, TIL entries, notes, a consumed log, an interactive Lab terminal, live status cards, public stats, a newsletter, a guestbook, search and a keyboard command menu.",
     longDescription:
-      "isaacadjei.me is where all of my work lives in one place. It is a single Next.js 16 App Router application in TypeScript with React 19 and Tailwind CSS 4, deployed on Vercel behind Cloudflare. The public side carries my projects, a blog, Today I Learned entries, notes, research and publications, a monthly log of what I read, watched and listened to, a now page, a uses page, a newsletter and a guestbook.\n\nIt is also a place to show live data. The Lab has an interactive terminal, a PCB viewer and live cards for what I am listening to on Spotify, what I am playing and what I am coding. The public stats section turns my GitHub, coding, music, gaming and writing history into charts, publishing only data that is already public or a fully anonymised aggregate. A private area sits behind sign-in and is not part of this write-up.\n\nAccessibility is a first-class requirement rather than polish: a real heading outline on every page, a skip link, a theme that follows the system, motion that stops for reduced motion, labelled icon buttons and a command menu that reaches every page from the keyboard.",
+      "isaacadjei.me is where all of my work lives in one place. It is a single Next.js 16 App Router application in TypeScript with React 19 and Tailwind CSS 4, deployed on Vercel behind Cloudflare. The public side carries my projects, a blog, Today I Learned entries, notes, research and publications, a monthly log of what I read, watched and listened to, a now page, a uses page, a newsletter and a guestbook.\n\nIt is also a place to show live data. The Lab has an interactive terminal and live cards for what I am listening to on Spotify, what I am playing and what I am coding. The public stats section turns my GitHub, coding, music, gaming and writing history into charts, publishing only data that is already public or a fully anonymised aggregate. A private area sits behind sign-in and is not part of this write-up.\n\nAccessibility is a first-class requirement rather than polish: a real heading outline on every page, a skip link, a theme that follows the system, motion that stops for reduced motion, labelled icon buttons and a command menu that reaches every page from the keyboard.",
     technologies: [
       "Next.js",
       "React",
@@ -71,6 +71,32 @@ const _isaacadjei_me: Project = {
       { label: "Accessibility statement", url: "https://isaacadjei.me/accessibility" },
       { label: "Changelog", url: "https://isaacadjei.me/changelog" },
     ],
+    clips: [
+      {
+        src: "/videos/projects/isaacadjei-me/writing.mp4",
+        poster: "/videos/projects/isaacadjei-me/writing.webp",
+        alt: "The Writing page with its filters and post covers, a post opened with its cover, then the Notes list and a note scrolled to its previous and next links",
+        caption: "Writing, a post and the notes",
+      },
+      {
+        src: "/videos/projects/isaacadjei-me/lab-dark.mp4",
+        poster: "/videos/projects/isaacadjei-me/lab-dark.webp",
+        alt: "The same Lab terminal session and PCB model in the dark theme",
+        caption: "The Lab terminal in the dark theme",
+      },
+      {
+        src: "/videos/projects/isaacadjei-me/live.mp4",
+        poster: "/videos/projects/isaacadjei-me/live.webp",
+        alt: "The now page with its local time and live cards for music, devices and coding, then the stats hub and the consumed log",
+        caption: "The now page, public stats and the consumed log in the light theme",
+      },
+      {
+        src: "/videos/projects/isaacadjei-me/live-dark.mp4",
+        poster: "/videos/projects/isaacadjei-me/live-dark.webp",
+        alt: "The now page, stats and consumed log in the dark theme",
+        caption: "The same pages in the dark theme",
+      },
+    ],
     sections: [
       { type: "h2", text: "What it is" },
       {
@@ -95,13 +121,6 @@ const _isaacadjei_me: Project = {
         poster: "/videos/projects/isaacadjei-me/projects.webp",
         alt: "The projects grid with its category filters and the audio amplifier first, then its project page with the overview, the signal chain diagram and the measured frequency response chart",
         caption: "The projects grid and a project page",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/isaacadjei-me/writing.mp4",
-        poster: "/videos/projects/isaacadjei-me/writing.webp",
-        alt: "The Writing page with its filters and post covers, a post opened with its cover, then the Notes list and a note scrolled to its previous and next links",
-        caption: "Writing, a post and the notes",
       },
       { type: "h2", text: "How the data flows" },
       {
@@ -134,7 +153,7 @@ const _isaacadjei_me: Project = {
       { type: "h2", text: "The Lab and live status" },
       {
         type: "p",
-        text: "The Lab is a playground: a terminal that answers commands such as about, projects, blog and help, an interactive PCB viewer and live panels for coding time and music. The live cards show what is playing on Spotify, what is running on my PlayStation and gaming PC and what I am coding. A Lanyard socket pushes the moment a Spotify track changes, so the now playing card updates almost at once, with a slower poll kept as a safety net.",
+        text: "The Lab is a playground: a terminal that answers commands such as about, projects, blog and help, with live panels for coding time and music. The live cards show what is playing on Spotify, what is running on my PlayStation and gaming PC and what I am coding. A Lanyard socket pushes the moment a Spotify track changes, so the now playing card updates almost at once, with a slower poll kept as a safety net.",
       },
       {
         type: "clip",
@@ -142,27 +161,6 @@ const _isaacadjei_me: Project = {
         poster: "/videos/projects/isaacadjei-me/lab.webp",
         alt: "Commands such as whoami, stack, projects and now are typed into the Lab terminal and answered, with the 3D audio amplifier PCB model below",
         caption: "The Lab terminal in the light theme",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/isaacadjei-me/lab-dark.mp4",
-        poster: "/videos/projects/isaacadjei-me/lab-dark.webp",
-        alt: "The same Lab terminal session and PCB model in the dark theme",
-        caption: "The Lab terminal in the dark theme",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/isaacadjei-me/live.mp4",
-        poster: "/videos/projects/isaacadjei-me/live.webp",
-        alt: "The now page with its local time and live cards for music, devices and coding, then the stats hub and the consumed log",
-        caption: "The now page, public stats and the consumed log in the light theme",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/isaacadjei-me/live-dark.mp4",
-        poster: "/videos/projects/isaacadjei-me/live-dark.webp",
-        alt: "The now page, stats and consumed log in the dark theme",
-        caption: "The same pages in the dark theme",
       },
       { type: "h2", text: "Public stats" },
       {

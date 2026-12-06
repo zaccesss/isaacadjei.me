@@ -1,12 +1,14 @@
 import type { Project } from "../index"
 
+const M = "/models/hardware"
+
 const _phaemos: Project = {
     id: "phaemos",
     title: "PHAEMOS: Predictive Maintenance Platform",
     description:
       "An open industrial IoT platform that streams sensor readings from four microcontroller nodes, scores every reading with a calibrated Isolation Forest and turns sustained anomalies into alerts and maintenance tickets on a live dashboard.",
     longDescription:
-      "PHAEMOS (pronounced FAY-mos, from the Ancient Greek roots for \"to reveal\" and \"system or order\") is a predictive maintenance platform I am building from the hardware up. Sensor nodes report what a machine is doing, a FastAPI backend scores and stores every reading and a Next.js dashboard shows it live, so a machine that is drifting away from normal is caught before it breaks down. The tagline is reveal before failure.\n\nThe software runs end to end today: ingest, storage, anomaly scoring, alert rules, tickets, notifications and the dashboard, with a simulator that can inject faults such as a failing bearing standing in for real machines. Four nodes are planned (an ESP32 gateway with 11 sensors, an STM32 Black Pill running a vibration FFT at 100 Hz, an Arduino Nano and a Raspberry Pi Pico 2W). Their firmware is written and the boards are being wired and validated, which is the current phase.\n\nThe project lives in its own GitHub organisation as a monorepo. Each component folder (backend, frontend, firmware, hardware, the Rust edge gateway, the client tools and the infrastructure) is published to its own read-only repository on every merge to main. Software is licensed under AGPL-3.0 and the hardware designs under the CERN Open Hardware Licence v2.",
+      "PHAEMOS (pronounced FAY-mos, from the Ancient Greek roots for \"to reveal\" and \"system or order\") is a predictive maintenance platform I am building from the hardware up. Sensor nodes report what a machine is doing, a FastAPI backend scores and stores every reading and a Next.js dashboard shows it live, so a machine that is drifting away from normal is caught before it breaks down. The tagline is reveal before failure.\n\nThe software runs end to end today: ingest, storage, anomaly scoring, alert rules, tickets, notifications and the dashboard, with a simulator that can inject faults such as a failing bearing standing in for real machines. Four nodes are planned (an ESP32 gateway with 11 sensors, an STM32 Black Pill running a vibration FFT at 100 Hz, an Arduino Nano and a Raspberry Pi Pico 2W). Their firmware is written and each has a carrier board that is designed and waiting to be made, which is the current phase.\n\nThe project lives in its own GitHub organisation as a monorepo. Each component folder (backend, frontend, firmware, hardware, the Rust edge gateway, the client tools and the infrastructure) is published to its own read-only repository on every merge to main. Software is licensed under AGPL-3.0 and the hardware designs under the CERN Open Hardware Licence v2.",
     technologies: [
       "Python",
       "FastAPI",
@@ -207,6 +209,107 @@ const _phaemos: Project = {
         type: "p",
         text: "The vibration node reports the peak frequency rather than a raw g value, because bearing faults, imbalance and misalignment each show up at characteristic frequencies. My first FFT was a hand-written DFT, which is O(N squared). Moving it to CMSIS-DSP's real FFT on a 128-point buffer made it about nine times faster on the 96 MHz Cortex-M4F. Every node's circuit is simulated in Proteus first and the boards that get manufactured are laid out in KiCad.",
       },
+      { type: "h3", text: "The four boards" },
+      {
+        type: "p",
+        text: "Each node has its own carrier board, designed in KiCad and waiting to be made. Pick a board or a case below to turn it in 3D. The board models show the copper, the printed labels and the parts. Every node has a case design too.",
+      },
+      {
+        type: "callout",
+        tone: "note",
+        text: "Every board here is revision one and has passed the manufacturer's design review. They are waiting to be made, with bench testing and the printed cases to follow, so small details may still change. The ESP32 node case is an early draft: it leaves extra room for the plug-in modules and needs a fit check against the real parts before it is printed.",
+      },
+      {
+        type: "models",
+        models: [
+          {
+            id: "model-esp32-node",
+            kind: "board",
+            name: "ESP32 primary node board",
+            description:
+              "The largest of the four boards. An ESP32 DevKit V1 plugs into two rows of sockets and the board around it carries the connectors for the node's eleven sensors, an OLED, a buzzer, an RGB LED and a relay. It collects the readings from the Black Pill and Nano nodes over UART and posts everything to the API over Wi-Fi.",
+            src: `${M}/phaemos-esp32-node.glb`,
+            still: `${M}/phaemos-esp32-node.webp`,
+            stillAlt: "A render of the ESP32 primary node board at an angle: a green rectangular board with the black ESP32 DevKit plugged into its socket strips near one side and rows of connectors for the sensors around it.",
+          },
+          {
+            id: "model-stm32-node",
+            kind: "board",
+            name: "Black Pill vibration node board",
+            description:
+              "A carrier for the STM32F411 Black Pill, which plugs into two rows of sockets. It connects the MPU6050 that the node samples at 100 Hz and the UART link that sends the peak frequency to the ESP32.",
+            src: `${M}/phaemos-stm32-node.glb`,
+            still: `${M}/phaemos-stm32-node.webp`,
+            stillAlt: "A render of the Black Pill vibration node board at an angle: a small green board with the black STM32 Black Pill plugged into two socket strips across its middle, its USB-C port at the top and connectors along the edges.",
+          },
+          {
+            id: "model-nano-node",
+            kind: "board",
+            name: "Nano auxiliary node board",
+            description:
+              "A carrier for the Arduino Nano, which plugs into two rows of sockets. It has a socket for the BME280 breakout and connectors for the LDR, the FC-28 and the serial link to the ESP32.",
+            src: `${M}/phaemos-nano-node.glb`,
+            still: `${M}/phaemos-nano-node.webp`,
+            stillAlt: "A render of the Nano auxiliary node board at an angle: a small green board with the blue Arduino Nano plugged into two black socket strips near the top edge, its USB port facing outwards, a socket for the BME280 breakout beside it and white connectors along the right side.",
+          },
+          {
+            id: "model-pico-w-node",
+            kind: "board",
+            name: "Pico 2 W ambient node board",
+            description:
+              "A carrier for the Raspberry Pi Pico 2 W, which plugs into two rows of sockets. It has a socket for the BME280 breakout and connectors for the LDR and the OLED. This node posts straight to the API over Wi-Fi.",
+            src: `${M}/phaemos-pico-w-node.glb`,
+            still: `${M}/phaemos-pico-w-node.webp`,
+            stillAlt: "A render of the Pico 2 W ambient node board at an angle: a small green board with two rows of sockets for the Pico and a socket for the BME280 breakout.",
+          },
+          {
+            id: "model-stm32-node-case",
+            kind: "case",
+            name: "Black Pill node case",
+            description:
+              "A two-part printed case for the Black Pill vibration node: a base about 124 mm by 74 mm by 26 mm that the board screws into and a flat lid. The model shows the two parts side by side.",
+            src: `${M}/phaemos-stm32-node-case.glb`,
+            still: `${M}/phaemos-stm32-node-case.webp`,
+            stillAlt: "A render of the Black Pill node case: an open rectangular base with screw posts at the corners beside its flat lid.",
+          },
+          {
+            id: "model-nano-node-case",
+            kind: "case",
+            name: "Nano node case",
+            description:
+              "A two-part printed case for the Nano auxiliary node: a base about 106 mm by 80 mm by 26 mm with slots in the walls for the connectors and a flat lid with a window. The model shows the two parts side by side.",
+            src: `${M}/phaemos-nano-node-case.glb`,
+            still: `${M}/phaemos-nano-node-case.webp`,
+            stillAlt: "A render of the Nano node case: an open rectangular base with screw posts at the corners beside its flat lid, which has a rectangular window and the words Nano node raised on it.",
+          },
+          {
+            id: "model-pico-w-node-case",
+            kind: "case",
+            name: "Pico 2 W node case",
+            description:
+              "A two-part printed case for the Pico 2 W ambient node: a base about 124 mm by 74 mm by 26 mm and a flat lid. The model shows the two parts side by side.",
+            src: `${M}/phaemos-pico-w-node-case.glb`,
+            still: `${M}/phaemos-pico-w-node-case.webp`,
+            stillAlt: "A render of the Pico 2 W node case: an open rectangular base with screw posts at the corners beside its flat lid.",
+          },
+          {
+            id: "model-esp32-node-case",
+            kind: "case",
+            name: "ESP32 node case (draft)",
+            description:
+              "An early draft of a two-part printed case for the ESP32 primary node: a base about 106 mm by 186 mm by 52 mm with slots in the walls for the terminals and cables, beside a lid with holes for the status lights, a window over the display socket, vents over the gas sensor and the regulators and the PHAEMOS emblem and name sunk into it like the other cases. It is taller than the others on purpose, with room for a module standing upright in its socket, until the real parts can be measured.",
+            src: `${M}/phaemos-esp32-node-case.glb`,
+          },
+          {
+            id: "model-nodes-in-place",
+            kind: "scene",
+            name: "The four nodes around a motor",
+            description:
+              "A sketch of how the four nodes sit around one machine. The Black Pill vibration node is beside the motor, with a pale cable running to its sensor on the motor's foot. It and the Nano auxiliary node each have a link cable to the larger ESP32 primary node, which sends the readings on. The Pico 2 W ambient node stands apart and reports over Wi-Fi. The boards are the real models. The motor and the bench are plain blocks at roughly real size, there to show the scale and not a real installation.",
+            src: `${M}/phaemos-beside-a-motor.glb`,
+          },
+        ],
+      },
       { type: "h2", text: "The dashboard" },
       {
         type: "p",
@@ -218,12 +321,6 @@ const _phaemos: Project = {
         poster: "/videos/projects/phaemos/compare.webp",
         alt: "The Compare page with two machines selected, one showing its anomaly score climbing above the threshold as vibration ramps up while the other stays near zero.",
         caption: "Comparing a compressor with a developing fault against a healthy spindle motor.",
-      },
-      {
-        type: "image",
-        src: "/images/projects/phaemos/dashboard-light.webp",
-        alt: "The PHAEMOS dashboard in the light theme with fleet health cards and a machine's live charts.",
-        caption: "The light theme. Fixing it meant defining every colour shade the components use.",
       },
       {
         type: "p",

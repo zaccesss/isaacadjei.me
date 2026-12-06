@@ -66,12 +66,6 @@ export function publicProjectName(name: string): string | null {
   return PUBLIC_PROJECTS.has(name) ? name : null
 }
 
-const MACBOOK = /^(mac|mac\.home|mac\.localdomain|mac\.campus\.aston\.ac\.uk|isaacs-macbook-air\.local|zaccess-mbk\.local)$/i
-
-export function machineName(name: string): string {
-  return MACBOOK.test(name.trim()) ? "ZACCESS-MBK" : name
-}
-
 export function languageName(name: string): string {
   return name === "Text" ? "Plain text" : name
 }

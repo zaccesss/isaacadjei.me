@@ -21,6 +21,7 @@ const PAGE_GROUPS = [
     pages: [
       { href: "/", label: "Home", description: "Start here" },
       { href: "/about", label: "About", description: "Who I am" },
+      { href: "/bio", label: "Bio and headshot", description: "Wording and a photo for programmes, publications and introductions" },
       { href: "/experience", label: "Experience", description: "Where I have worked" },
       { href: "/projects", label: "Projects", description: "Things I have built" },
       { href: "/skills", label: "Skills", description: "What I can do" },
@@ -46,6 +47,8 @@ const PAGE_GROUPS = [
       { href: "/publications", label: "Publications", description: "Finished work archived with a DOI, with a citation in the style you need" },
       { href: "/open-source", label: "Open source", description: "My contributions to open source projects" },
       { href: "/install", label: "Install", description: "Every tool I publish and how to install it" },
+      { href: "/releases", label: "Recent releases", description: "The newest releases across the tools and projects I publish" },
+      { href: "/projects/map", label: "Project map", description: "How my projects led to one another" },
     ],
   },
   {

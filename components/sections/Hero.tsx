@@ -22,8 +22,8 @@ export default function Hero() {
       </p>
       <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground/90">
         I study Electronic Engineering and Computer Science at Aston University in Birmingham. I design circuit boards
-        and write the firmware and software that run on them. I am open to internships, placements and professional
-        opportunities.
+        and write the firmware and software that run on them. I also build accessible tools and contribute to
+        open source. I am open to internships, placements and professional opportunities.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
         <SocialLinks iconSize="h-5 w-5" />

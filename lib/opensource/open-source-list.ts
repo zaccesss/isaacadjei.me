@@ -4,6 +4,8 @@ import { githubMirrorUrl } from "@/lib/opensource/mainline"
 
 export const isMailedPatch = (url: string | null) => !!url && url.startsWith("https://lore.kernel.org/")
 
+export const isMergeRequest = (url: string | null) => !!url && /\/-\/merge_requests\/\d+/.test(url)
+
 export type ContributionKind = "pull request" | "issue" | "patch" | "listing"
 
 export type ListedContribution = {
@@ -15,6 +17,7 @@ export type ListedContribution = {
   state: string
   kind: ContributionKind
   number: number | null
+  mark: "#" | "!"
   language: string | null
   month: string
   url: string | null
@@ -55,10 +58,11 @@ export function toListed(contributions: PublicContribution[]): ListedContributio
       state: kind === "patch" && c.status === "Merged" ? "Applied" : c.status,
       kind,
       number: c.number,
+      mark: isMergeRequest(c.url) ? "!" : "#",
       language: c.language,
       month: c.date.slice(0, 7),
       url: c.url,
-      linkWord: kind === "patch" && c.commit ? "thread" : kind,
+      linkWord: kind === "patch" && c.commit ? "thread" : isMergeRequest(c.url) ? "merge request on GitLab" : kind,
       relation: c.relation,
       commit: c.commit,
       mirror: c.commit ? githubMirrorUrl(c.commit) : null,
@@ -68,11 +72,14 @@ export function toListed(contributions: PublicContribution[]): ListedContributio
 }
 
 export function repoPath(url: string | null): string | null {
-  return url?.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)/)?.[1] ?? null
+  if (!url) return null
+  const github = url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)/)?.[1]
+  if (github) return github
+  return url.match(/^https:\/\/gitlab\.[a-z0-9.-]+\/(.+?)\/-\//)?.[1] ?? null
 }
 
 export function searchWords(c: ListedContribution): string {
-  return [c.project, repoPath(c.url), c.title, c.summary, c.category, c.language, c.state, c.kind, c.number != null ? `#${c.number}` : null]
+  return [c.project, repoPath(c.url), c.title, c.summary, c.category, c.language, c.state, c.kind, c.number != null ? `${c.mark}${c.number}` : null]
     .filter(Boolean)
     .join(" ")
     .toLowerCase()
@@ -88,9 +95,10 @@ export type ContributionFilters = {
   projects: string[]
   state: string
   kind: string
+  category: string
 }
 
-export const isFiltering = (f: ContributionFilters) => f.search.trim() !== "" || f.projects.length > 0 || f.state !== "" || f.kind !== ""
+export const isFiltering = (f: ContributionFilters) => f.search.trim() !== "" || f.projects.length > 0 || f.state !== "" || f.kind !== "" || f.category !== ""
 
 function projectScore(c: ListedContribution, query: string): number {
   const p = c.project.toLowerCase()
@@ -107,6 +115,7 @@ export function filterContributions(rows: ListedContribution[], f: ContributionF
       (f.projects.length === 0 || f.projects.includes(c.project)) &&
       (!f.state || filterValue(c.state) === f.state) &&
       (!f.kind || filterValue(c.kind) === f.kind) &&
+      (!f.category || filterValue(c.category) === f.category) &&
       (!q || matchesQuery(searchWords(c), q)),
   )
   return q ? [...matches].sort((a, b) => projectScore(b, q) - projectScore(a, q)) : matches
@@ -126,6 +135,7 @@ function presentOptions(values: string[], order: readonly string[]) {
 
 export const stateOptions = (rows: ListedContribution[]) => presentOptions(rows.map((c) => c.state), STATE_ORDER)
 export const kindOptions = (rows: ListedContribution[]) => presentOptions(rows.map((c) => c.kind), KIND_ORDER)
+export const categoryOptions = (rows: ListedContribution[]) => presentOptions(rows.map((c) => c.category), groupByCategory(rows).map((g) => g.category))
 
 export type ProjectGroup = { project: string; items: ListedContribution[] }
 export type CategoryGroup = { category: string; projects: ProjectGroup[] }

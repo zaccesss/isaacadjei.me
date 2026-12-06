@@ -24,11 +24,11 @@ const _my_development_setup_2026: BlogPost = {
   },
   {
     type: "p",
-    text: "I run three machines with distinct purposes. The main development and gaming machine (ZACCESS-GPC) is a custom Windows desktop with an NVIDIA GeForce RTX 4060 and an Intel CPU. This is where embedded tooling lives: STM32CubeIDE, ST-Link utilities, Proteus for circuit simulation and the GPC daemon that reports which game is running to the live status on this site. STM32CubeIDE and most manufacturer programming tools are Windows-first and either do not exist on macOS or are awkward enough to make the jump not worth it.",
+    text: "I run three machines with distinct purposes. The main development and gaming machine is a custom Windows desktop with an NVIDIA GeForce RTX 4060 and an Intel CPU. This is where embedded tooling lives: STM32CubeIDE, ST-Link utilities, Proteus for circuit simulation and the GPC daemon that reports which game is running to the live status on this site. STM32CubeIDE and most manufacturer programming tools are Windows-first and either do not exist on macOS or are awkward enough to make the jump not worth it.",
   },
   {
     type: "p",
-    text: "For portable development and anything Unix-native I use a MacBook (ZACCESS-MBK). The split is practical: web development, scripting, Next.js, Python and command-line work all run better in a Unix environment. The Mac runs a launchd-managed Python daemon (mac-daemon.py) that writes battery level, charging state, timezone and weather to Redis every two minutes for the live status widget on the portfolio site. The Lenovo laptop (ZACCESS-LNV) is a secondary machine that dual boots Windows 11 and Fedora KDE, with its own daemon doing the same for battery and charging state.",
+    text: "For portable development and anything Unix-native I use a MacBook. The split is practical: web development, scripting, Next.js, Python and command-line work all run better in a Unix environment. The Mac runs a launchd-managed Python daemon (mac-daemon.py) that writes battery level, charging state, timezone and weather to Redis every two minutes for the live status widget on the portfolio site. The Lenovo laptop is a secondary machine that dual boots Windows 11 and Fedora KDE, with its own daemon doing the same for battery and charging state.",
   },
   {
     type: "p",

@@ -47,11 +47,31 @@ const _astoncv: Project = {
       { label: "Documentation", url: "https://github.com/zaccesss/astoncv/blob/main/DOCUMENTATION.md" },
       { label: "Changelog", url: "https://github.com/zaccesss/astoncv/blob/main/CHANGELOG.md" },
     ],
+    clips: [
+      {
+        src: "/videos/projects/astoncv/browse.mp4",
+        poster: "/videos/projects/astoncv/browse.webp",
+        alt: "The home page hero, then the All CVs grid is searched for Python, narrowing the cards to two. A CV detail page with its engagement, key language and Download PDF and Print CV actions is opened",
+        caption: "Searching by name or programming language and opening a CV",
+      },
+      {
+        src: "/videos/projects/astoncv/register.mp4",
+        poster: "/videos/projects/astoncv/register.webp",
+        alt: "The Create Account form is filled in, the password strength checklist turns green, the key language, skills, profile, education and work experience are entered and the account is created",
+        caption: "Registering with the live password strength checker",
+      },
+      {
+        src: "/videos/projects/astoncv/dashboard.mp4",
+        poster: "/videos/projects/astoncv/dashboard.webp",
+        alt: "A user logs in, the dashboard shows CV views, skills listed and total CVs with a CV preview, then a profile picture is uploaded on the Update Your CV page",
+        caption: "Logging in, the dashboard and updating a CV",
+      },
+    ],
     sections: [
       { type: "h2", text: "What it does" },
       {
         type: "p",
-        text: "The brief was a CV database for programmers: public browsing and search, registration and login, a way for each person to update their own CV and nothing that a visitor could abuse. I added a PDF export, view counts, a completeness score and a dashboard on top. The clips below were recorded from a local copy with made-up people, since the original server no longer exists.",
+        text: "The brief was a CV database for programmers: public browsing and search, registration and login, a way for each person to update their own CV and nothing that a visitor could abuse. I added a PDF export, view counts, a completeness score and a dashboard on top. The clip below and the others in the gallery were recorded from a local copy with made-up people, since the original server no longer exists.",
       },
       {
         type: "clip",
@@ -59,27 +79,6 @@ const _astoncv: Project = {
         poster: "/videos/projects/astoncv/tour.webp",
         alt: "A tour of AstonCV: the All CVs grid with search and filters, a CV detail page with a Download PDF button, the registration form, the login page and the Update Your CV page with a profile picture upload",
         caption: "A tour from browsing to updating a CV",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/astoncv/browse.mp4",
-        poster: "/videos/projects/astoncv/browse.webp",
-        alt: "The home page hero, then the All CVs grid is searched for Python, narrowing the cards to two. A CV detail page with its engagement, key language and Download PDF and Print CV actions is opened",
-        caption: "Searching by name or programming language and opening a CV",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/astoncv/register.mp4",
-        poster: "/videos/projects/astoncv/register.webp",
-        alt: "The Create Account form is filled in, the password strength checklist turns green, the key language, skills, profile, education and work experience are entered and the account is created",
-        caption: "Registering with the live password strength checker",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/astoncv/dashboard.mp4",
-        poster: "/videos/projects/astoncv/dashboard.webp",
-        alt: "A user logs in, the dashboard shows CV views, skills listed and total CVs with a CV preview, then a profile picture is uploaded on the Update Your CV page",
-        caption: "Logging in, the dashboard and updating a CV",
       },
       { type: "h2", text: "How a request flows" },
       {

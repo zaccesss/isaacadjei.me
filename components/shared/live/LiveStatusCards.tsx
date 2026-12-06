@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Laptop, Zap, Wifi, WifiOff, GitBranch, Monitor, ExternalLink } from "lucide-react"
+import { Laptop, Wifi, WifiOff, GitBranch, Monitor, ExternalLink } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
 import SpotifyBars from "@/components/shared/live/SpotifyBars"
 import { SiPlaystation, SiDiscord, SiSpotify } from "react-icons/si"
@@ -126,39 +126,10 @@ function activitySmallIconUrl(activity: LanyardActivity): string | null {
   return null
 }
 
-function activityTimestamp(activity: LanyardActivity): string | null {
-  const { start, end } = activity.timestamps ?? {}
-  if (!start) return null
-  if (end) {
-    const elapsed = Math.max(0, Date.now() - start)
-    const total = end - start
-    return `${formatMs(elapsed)} / ${formatMs(total)}`
-  }
-  return activityElapsed(start)
-}
-
 const STATUS_COLOR: Record<string, string> = {
   online: "bg-green-500",
   idle:   "bg-yellow-500",
   dnd:    "bg-red-500",
-}
-
-function activityElapsed(startMs: number): string {
-  const totalSecs = Math.max(0, Math.floor((Date.now() - startMs) / 1000))
-  const h = Math.floor(totalSecs / 3600)
-  const m = Math.floor((totalSecs % 3600) / 60)
-  const s = totalSecs % 60
-  if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
-  return `${m}:${String(s).padStart(2, "0")}`
-}
-
-function elapsedSince(startMs: number): string {
-  const mins = Math.floor((Date.now() - startMs) / 60000)
-  if (mins < 1) return "just now"
-  if (mins < 60) return `${mins}m`
-  const h = Math.floor(mins / 60)
-  const m = mins % 60
-  return m > 0 ? `${h}h ${m}m` : `${h}h`
 }
 
 function formatMs(ms: number): string {
@@ -172,13 +143,11 @@ function formatMs(ms: number): string {
 
 function relativeLastSeen(ts: string | null, onlineThresholdMins = 1): { text: string; online: boolean } {
   if (!ts) return { text: "offline", online: false }
-  const diff = Date.now() - new Date(ts).getTime()
-  const mins = Math.floor(diff / 60000)
-  if (mins < onlineThresholdMins) return { text: "online now", online: true }
-  if (mins < 60) return { text: `last seen ${mins}m ago`, online: mins < 5 }
-  const hrs = Math.floor(mins / 60)
-  if (hrs < 24) return { text: `last seen ${hrs}h ago`, online: false }
-  return { text: `last seen ${Math.floor(hrs / 24)}d ago`, online: false }
+  const mins = Math.floor((Date.now() - new Date(ts).getTime()) / 60000)
+  if (mins < onlineThresholdMins) return { text: "online", online: true }
+  const days = Math.floor(mins / 1440)
+  if (days < 1) return { text: "last seen today", online: false }
+  return { text: `last seen ${days}d ago`, online: false }
 }
 
 function isStale(ts: string | null): boolean {
@@ -187,8 +156,10 @@ function isStale(ts: string | null): boolean {
 }
 
 function laptopName(device: string | null, online: boolean): string {
-  if (!device) return "Lenovo"
-  return online ? device : device.replace(/-(WIN|FED)$/, "")
+  if (!device || !online) return "ThinkPad"
+  if (device.endsWith("-WIN")) return "ThinkPad - Windows"
+  if (device.endsWith("-FED")) return "ThinkPad - Fedora"
+  return "ThinkPad"
 }
 
 function currentTime(tz: string): string {
@@ -221,22 +192,14 @@ function countryName(code: string | null): string {
   }
 }
 
-function BatteryGauge({ level, charging }: { level: number; charging: boolean }) {
+function BatteryGauge({ level }: { level: number }) {
   const pct = Math.max(0, Math.min(100, level))
-  const fill =
-    pct <= 20 ? "bg-red-500"
-    : pct < 30 ? "bg-amber-500"
-    : "bg-primary"
+  const fill = pct <= 20 ? "bg-red-500" : pct < 30 ? "bg-amber-500" : "bg-primary"
+  const words = pct <= 20 ? "Battery low" : pct < 60 ? "Battery about half" : "Battery high"
   return (
-    <span className="inline-flex items-center shrink-0" title={`${pct}%${charging ? " - charging" : ""}`}>
+    <span className="ml-auto inline-flex items-center shrink-0" role="img" aria-label={words} title={words}>
       <span className="relative h-3 w-[22px] rounded-[3px] border border-muted-foreground/50 p-[1.5px]">
-        <span
-          className={cn("block h-full rounded-[1px] transition-[width] duration-700", fill)}
-          style={{ width: `${Math.max(pct, 8)}%` }}
-        />
-        {charging && (
-          <Zap className="absolute inset-0 m-auto h-2.5 w-2.5 fill-white text-black/70" strokeWidth={2.25} />
-        )}
+        <span className={cn("block h-full rounded-[1px] transition-[width] duration-700", fill)} style={{ width: `${Math.max(pct, 8)}%` }} />
       </span>
       <span className="h-1.5 w-[2px] rounded-r-[1px] bg-muted-foreground/50" />
     </span>
@@ -280,14 +243,12 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
     weatherCondition: null, weatherEmoji: null, tempC: null,
   })
   const [lenovo, setLenovo] = useState<LenovoData>({ battery: null, charging: null, lastSeen: null, device: null })
-  const [gamingPC, setGamingPC] = useState<GamingPCData>({ online: false, lastSeen: null, gpu: null, cpu: null, currentGame: null, gameImage: null, lastGame: null, lastGameImage: null, device: "ZACCESS-GPC" })
+  const [gamingPC, setGamingPC] = useState<GamingPCData>({ online: false, lastSeen: null, gpu: null, cpu: null, currentGame: null, gameImage: null, lastGame: null, lastGameImage: null, device: null })
   const [gpcHistory, setGpcHistory] = useState<{ cpu: number; gpu: number }[]>([])
   const lastGpcSampleRef = useRef<string | null>(null)
-  const [, setActivityTick] = useState(0)
   const [github, setGithub] = useState<GithubData>({ repo: null, relativeTime: null })
   const [ps5Data, setPs5Data] = useState<PS5Data>({ online: false, busy: false, lastSeen: null, status: "Offline", game: null, gameImage: null, lastGame: null, lastGameImage: null })
   const [lanyard, setLanyard] = useState<LanyardData | null>(null)
-  const [lanyardLastOnline, setLanyardLastOnline] = useState<number | null>(null)
   const [liveProgressMs, setLiveProgressMs] = useState(0)
 
   useEffect(() => {
@@ -299,11 +260,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
     const id = setInterval(tick, 1000)
     return () => clearInterval(id)
   }, [mac.timezone])
-
-  useEffect(() => {
-    const id = setInterval(() => setActivityTick((n) => n + 1), 1000)
-    return () => clearInterval(id)
-  }, [])
 
   const rootRef = useRef<HTMLDivElement>(null)
   const mode = useLiveMode(rootRef)
@@ -349,7 +305,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
       if (github) setGithub(github)
       if (l?.data) {
         setLanyard(l.data)
-        if (l.data.discord_status !== "offline") setLanyardLastOnline(Date.now())
       }
     } catch {}
   }, [])
@@ -435,7 +390,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
   const hasTrack = spotify.playing || spotify.paused
   const progress = hasTrack && spotify.durationMs ? liveProgressMs / spotify.durationMs : 0
   const spotifyLabel = spotify.playing
-    ? spotify.device ? `Currently listening on ${spotify.device}` : "Currently listening..."
+    ? "Currently listening..."
     : "Paused"
 
   return (
@@ -624,7 +579,8 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
         <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 space-y-3">
           <div className="flex items-center gap-2">
             <Laptop className={cn("h-4 w-4 shrink-0", online ? "text-foreground" : "text-muted-foreground")} />
-            <p className={cn("text-xs font-semibold truncate", online ? "" : "text-muted-foreground")}>{mac.device ?? "MacBook Air"}</p>
+            <p className={cn("text-xs font-semibold truncate", online ? "" : "text-muted-foreground")}>MacBook Air</p>
+            {mac.battery !== null && <BatteryGauge level={mac.battery} />}
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5">
@@ -637,17 +593,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 {seenText}
               </span>
             </div>
-            {mac.battery !== null ? (
-              <div className="flex items-center gap-1.5">
-                <BatteryGauge level={mac.battery} charging={mac.charging === true && !isStale(mac.lastSeen)} />
-                <span className="text-xs font-mono text-muted-foreground">
-                  {mac.battery}%
-                  {mac.charging && !isStale(mac.lastSeen) && <span className="text-blue-500"> charging</span>}
-                </span>
-              </div>
-            ) : (
-              <p className="text-xs text-muted-foreground">no data</p>
-            )}
           </div>
         </div>
 
@@ -658,6 +603,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               <div className="flex items-center gap-2">
                 <Laptop className={cn("h-4 w-4 shrink-0", lOnline ? "text-foreground" : "text-muted-foreground")} />
                 <p className={cn("text-xs font-semibold truncate", lOnline ? "" : "text-muted-foreground")}>{laptopName(lenovo.device, lOnline)}</p>
+                {lenovo.battery !== null && <BatteryGauge level={lenovo.battery} />}
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
@@ -670,17 +616,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                     {lSeenText}
                   </span>
                 </div>
-                {lenovo.battery !== null ? (
-                  <div className="flex items-center gap-1.5">
-                    <BatteryGauge level={lenovo.battery} charging={lenovo.charging === true && !isStale(lenovo.lastSeen)} />
-                    <span className="text-xs font-mono text-muted-foreground">
-                      {lenovo.battery}%
-                      {lenovo.charging && !isStale(lenovo.lastSeen) && <span className="text-blue-500"> charging</span>}
-                    </span>
-                  </div>
-                ) : (
-                  <p className="text-xs text-muted-foreground">no data</p>
-                )}
               </div>
             </div>
           )
@@ -692,7 +627,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
             <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <Monitor className={cn("h-4 w-4 shrink-0", gOnline ? "text-foreground" : "text-muted-foreground")} />
-                <p className={cn("text-xs font-semibold truncate", gOnline ? "" : "text-muted-foreground")}>{gamingPC.device ?? "Gaming PC"}</p>
+                <p className={cn("text-xs font-semibold truncate", gOnline ? "" : "text-muted-foreground")}>Gaming PC</p>
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
@@ -763,7 +698,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
             <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 space-y-3">
               <div className="flex items-center gap-2">
                 <SiPlaystation className={cn("h-4 w-4 shrink-0", pOnline ? "text-foreground" : "text-muted-foreground")} />
-                <p className={cn("text-xs font-semibold truncate", pOnline ? "" : "text-muted-foreground")}>ZACCESS-PS5</p>
+                <p className={cn("text-xs font-semibold truncate", pOnline ? "" : "text-muted-foreground")}>PlayStation 5</p>
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
@@ -865,6 +800,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
           ? lanyard!.activities.filter((a) => a.type !== 4).sort((a, b) => a.type - b.type)
           : []
         const customStatus = !offline ? lanyard!.activities.find((a) => a.type === 4) : null
+
         const statusLabel = offline
           ? "offline"
           : lanyard!.discord_status === "dnd" ? "do not disturb" : lanyard!.discord_status
@@ -891,7 +827,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 {richActivities.map((activity, i) => {
                   const iconUrl = activityIconUrl(activity)
                   const smallIconUrl = activitySmallIconUrl(activity)
-                  const timestamp = activityTimestamp(activity)
                   return (
                     <div key={i} className={cn("flex gap-2.5", i > 0 && "pt-2 border-t border-border/40")}>
                       {iconUrl && (
@@ -916,11 +851,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                           <span className="text-xs font-semibold text-muted-foreground shrink-0">
                             {activity.type === 2 ? "Listening" : activity.type === 3 ? "Watching" : "Playing"}
                           </span>
-                          {timestamp && (
-                            <span className="text-xs text-muted-foreground ml-auto shrink-0 tabular-nums">
-                              {timestamp}
-                            </span>
-                          )}
                         </div>
                         <p className="text-xs font-medium truncate">{activity.name}</p>
                         {activity.details && (
@@ -940,7 +870,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
             )}
             {offline && alwaysShowDiscord && (
               <p className="text-xs text-muted-foreground">
-                {lanyardLastOnline ? `last seen ${elapsedSince(lanyardLastOnline)} ago` : "not seen this session"}
+                nothing to show right now
               </p>
             )}
           </div>
