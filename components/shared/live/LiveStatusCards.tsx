@@ -89,6 +89,7 @@ interface LanyardActivity {
   timestamps?: { start?: number; end?: number }
   assets?: { large_image?: string; large_text?: string; small_image?: string; small_text?: string }
   application_id?: string
+  verb?: string
 }
 
 interface LanyardData {
@@ -849,7 +850,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                       <div className="space-y-0.5 min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs font-semibold text-muted-foreground shrink-0">
-                            {activity.type === 2 ? "Listening" : activity.type === 3 ? "Watching" : "Playing"}
+                            {activity.verb ?? (activity.type === 2 ? "Listening" : activity.type === 3 ? "Watching" : "Playing")}
                           </span>
                         </div>
                         <p className="text-xs font-medium truncate">{activity.name}</p>

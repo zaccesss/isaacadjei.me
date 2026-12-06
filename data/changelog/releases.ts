@@ -10,6 +10,13 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.136.1",
+    date: "2026-12-06",
+    changed: [
+      "The activity card on the Now page shows only the name of a site or app, with a word that fits: Coding, Reading, Watching, Listening or Playing",
+    ],
+  },
+  {
     version: "v2.136.0",
     date: "2026-12-06",
     added: [

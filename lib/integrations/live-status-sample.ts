@@ -20,7 +20,10 @@ export function sampleLiveSnapshot() {
       data: {
         discord_status: "online",
         active_on_discord_desktop: true,
-        activities: [{ type: 0, name: "Sample Editor", details: "Editing a file", timestamps: { start: Date.now() - 21 * 60_000 } }],
+        activities: [
+          { type: 0, name: "Sample Editor", verb: "Coding", details: "Working on a private project" },
+          { type: 0, name: "Sample Site", verb: "Reading" },
+        ],
       },
     },
   }

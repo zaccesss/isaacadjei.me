@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.136.1] - 2026-12-06
+
+### Changed
+
+- The activity card on the Now page shows only the name of a site or app, with a word that fits: Coding, Reading, Watching, Listening or Playing
+
 ## [2.136.0] - 2026-12-06
 
 ### Added
