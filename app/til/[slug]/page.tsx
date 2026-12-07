@@ -21,32 +21,11 @@ import { isLive } from "@/lib/time/schedule"
 import ScrollDepthTracker from "@/components/blog/ScrollDepthTracker"
 import TILFooter from "@/components/til/TILFooter"
 import { ReplySection } from "@/components/blog/CommentOnLinks"
-import { readLink, splitLinks, stripLinks } from "@/lib/content/markdown-links"
+import { stripLinks } from "@/lib/content/markdown-links"
+import { renderInline } from "@/components/shared/markdown/ContentBlocks"
 import { liveRelatedPost } from "@/lib/content/related-post"
 
 export const revalidate = 604800
-
-function renderInline(text: string): React.ReactNode {
-  const parts = splitLinks(text)
-  if (parts.length === 1) return text
-  return parts.map((part, i) => {
-    const link = readLink(part)
-    if (link) {
-      const isExternal = link.href.startsWith("http")
-      return (
-        <a
-          key={i}
-          href={link.href}
-          {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="body-link"
-        >
-          {link.text}
-        </a>
-      )
-    }
-    return part
-  })
-}
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {

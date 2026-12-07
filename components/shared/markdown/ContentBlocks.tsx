@@ -5,10 +5,21 @@ import CodeBlock from "@/components/shared/markdown/CodeBlock"
 import Callout from "@/components/shared/markdown/Callout"
 import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import { Diagram } from "@/components/analytics/Diagram"
-import { readLink, splitLinks } from "@/lib/content/markdown-links"
+import { CODE_SPAN, readCode, readLink, splitLinks } from "@/lib/content/markdown-links"
+
+const INLINE_CODE = "rounded border border-border bg-muted/60 px-1 py-0.5 font-mono text-[0.9em]"
+
+function renderCode(text: string): React.ReactNode {
+  const parts = text.split(new RegExp(`(${CODE_SPAN})`, "g"))
+  if (parts.length === 1) return text
+  return parts.map((part, i) => {
+    const code = readCode(part)
+    return code === null ? part : <code key={i} className={INLINE_CODE}>{code}</code>
+  })
+}
 
 export function renderInline(text: string): React.ReactNode {
-  const parts = splitLinks(text)
+  const parts = splitLinks(text, CODE_SPAN)
   if (parts.length === 1) return text
   return parts.map((part, i) => {
     const link = readLink(part)
@@ -21,11 +32,12 @@ export function renderInline(text: string): React.ReactNode {
           {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="body-link"
         >
-          {link.text}
+          {renderCode(link.text)}
         </a>
       )
     }
-    return part
+    const code = readCode(part)
+    return code === null ? part : <code key={i} className={INLINE_CODE}>{code}</code>
   })
 }
 

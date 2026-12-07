@@ -10,7 +10,7 @@ import ListControls, { type FilterGroup } from "@/components/shared/lists/ListCo
 import { countedOptions, monthOptions, sortItems, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
 import Tag, { tilCategoryLabelClass } from "@/components/shared/lists/Tag"
 import { ukShortDate } from "@/lib/time/short-date"
-import { stripLinks } from "@/lib/content/markdown-links"
+import { stripCode, stripLinks } from "@/lib/content/markdown-links"
 
 function tilReadingTime(entry: TILEntry): number {
   const blocks: { type: string; text?: string; code?: string }[] = [
@@ -100,14 +100,14 @@ export default function TILList({ entries }: Props) {
       if (year && String(new Date(e.date).getFullYear()) !== year) return false
       if (month && String(new Date(e.date).getMonth() + 1) !== month) return false
       if (q) {
-        const plain = stripLinks(e.body)
+        const plain = stripCode(stripLinks(e.body))
         return e.title.toLowerCase().includes(q) || plain.toLowerCase().includes(q) || (e.tags ?? []).some(t => t.toLowerCase().includes(q))
       }
       return true
     })
     if (q && !sortParam) {
       return matches.slice().sort(
-        (a, b) => relevanceScore(b.title, stripLinks(b.body), q) - relevanceScore(a.title, stripLinks(a.body), q)
+        (a, b) => relevanceScore(b.title, stripCode(stripLinks(b.body)), q) - relevanceScore(a.title, stripCode(stripLinks(a.body)), q)
       )
     }
     return sortItems(matches, query.sort, e => new Date(e.date).getTime(), e => e.title)
@@ -141,7 +141,7 @@ export default function TILList({ entries }: Props) {
         ) : (
           paginated.map(entry => {
             const q = search.toLowerCase().trim()
-            const plainBody = stripLinks(entry.body)
+            const plainBody = stripCode(stripLinks(entry.body))
             return (
               <Link
                 key={entry.id}

@@ -10,6 +10,17 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.137.2",
+    date: "2026-12-07",
+    fixed: [
+      "Inline code in posts, notes, TILs and project pages is drawn as code, where its backticks used to show as text",
+    ],
+    changed: [
+      "The battery gauges on the Now page sit beside the online line and show a bolt while a device charges",
+      "The short bio on the Links page names accessible tools and open source",
+    ],
+  },
+  {
     version: "v2.137.1",
     date: "2026-12-06",
     label: "Behind the scenes",

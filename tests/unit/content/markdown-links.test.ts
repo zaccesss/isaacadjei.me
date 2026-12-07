@@ -1,6 +1,6 @@
 import { isValidElement, type ReactElement } from "react"
 import { describe, expect, it } from "vitest"
-import { LINK_ADDRESS, readLink, replaceLinks, splitLinks, stripLinks } from "@/lib/content/markdown-links"
+import { CODE_SPAN, LINK_ADDRESS, readCode, readLink, replaceLinks, splitLinks, stripCode, stripLinks } from "@/lib/content/markdown-links"
 import { renderInline } from "@/components/shared/markdown/ContentBlocks"
 import { tilItems } from "@/lib/content/feeds"
 import { issueEmailHtml, issueEmailText } from "@/lib/newsletter/newsletter-email"
@@ -101,5 +101,31 @@ describe("the renderers that read links", () => {
     expect(issueEmailHtml(issue)).toContain(`<a href="${BRACKETED}"`)
     expect(issueEmailHtml(issue)).toContain(">Public holidays</a> on the wiki")
     expect(issueEmailText(issue)).toContain(`Public holidays (${BRACKETED}) on the wiki`)
+  })
+})
+
+describe("inline code spans", () => {
+  it("keeps a code span whole beside a link", () => {
+    const parts = splitLinks("Use `gh api` with [the docs](https://example.com) today", CODE_SPAN)
+    expect(parts).toEqual(["Use ", "`gh api`", " with ", "[the docs](https://example.com)", " today"])
+    expect(readCode(parts[1])).toBe("gh api")
+    expect(readLink(parts[3])?.href).toBe("https://example.com")
+  })
+
+  it("reads a link whose words are code as a link first", () => {
+    const parts = splitLinks("[`color-mix()`](https://example.com/a) blends", CODE_SPAN)
+    expect(readLink(parts[1])?.text).toBe("`color-mix()`")
+    expect(readCode(readLink(parts[1])!.text)).toBe("color-mix()")
+  })
+
+  it("leaves link syntax quoted inside a code span as text", () => {
+    const parts = splitLinks("Write `[text](address)` for a link", CODE_SPAN)
+    expect(parts[1]).toBe("`[text](address)`")
+    expect(readLink(parts[1])).toBeNull()
+  })
+
+  it("strips the backticks and keeps the words", () => {
+    expect(stripCode("Mermaid's `securityLevel` defaults to `strict`")).toBe("Mermaid's securityLevel defaults to strict")
+    expect(stripCode("a lone ` stays")).toBe("a lone ` stays")
   })
 })

@@ -2,6 +2,17 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.137.2] - 2026-12-07
+
+### Changed
+
+- The battery gauges on the Now page sit beside the online line and show a bolt while a device charges
+- The short bio on the Links page names accessible tools and open source
+
+### Fixed
+
+- Inline code in posts, notes, TILs and project pages is drawn as code, where its backticks used to show as text
+
 ## [2.137.1] - 2026-12-06
 
 _Behind the scenes_

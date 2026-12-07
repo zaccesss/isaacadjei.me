@@ -191,9 +191,10 @@ export default function LinksPage() {
         <h1 className="mt-5 text-3xl font-bold">Isaac Adjei</h1>
         <p className="mt-1 text-muted-foreground">@zaccesss</p>
         <p className="mt-5 leading-relaxed text-foreground/90 text-pretty">
-          Electronic Engineering and Computer Science student at Aston University, building at the
-          intersection of hardware, software and AI/ML. Open to internships, placements and professional
-          opportunities. Follow, connect, subscribe, like, comment and share on all socials!
+          Electronic Engineering and Computer Science student at Aston University. I design circuit boards,
+          write the firmware and software that run on them, build accessible tools and contribute to open
+          source. Open to internships, placements and professional opportunities. Follow, connect, subscribe,
+          like, comment and share on all socials!
         </p>
         <div className="mt-6 flex items-center justify-center gap-4">
           {([

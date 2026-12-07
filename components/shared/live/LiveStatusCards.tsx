@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Laptop, Wifi, WifiOff, GitBranch, Monitor, ExternalLink } from "lucide-react"
+import { Laptop, Wifi, WifiOff, GitBranch, Monitor, ExternalLink, Zap } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
 import SpotifyBars from "@/components/shared/live/SpotifyBars"
 import { SiPlaystation, SiDiscord, SiSpotify } from "react-icons/si"
@@ -193,14 +193,18 @@ function countryName(code: string | null): string {
   }
 }
 
-function BatteryGauge({ level }: { level: number }) {
+function BatteryGauge({ level, charging }: { level: number; charging: boolean }) {
   const pct = Math.max(0, Math.min(100, level))
   const fill = pct <= 20 ? "bg-red-500" : pct < 30 ? "bg-amber-500" : "bg-primary"
-  const words = pct <= 20 ? "Battery low" : pct < 60 ? "Battery about half" : "Battery high"
+  const levelWords = pct <= 20 ? "Battery low" : pct < 60 ? "Battery about half" : "Battery high"
+  const words = charging ? `${levelWords}, charging` : levelWords
   return (
     <span className="ml-auto inline-flex items-center shrink-0" role="img" aria-label={words} title={words}>
       <span className="relative h-3 w-[22px] rounded-[3px] border border-muted-foreground/50 p-[1.5px]">
         <span className={cn("block h-full rounded-[1px] transition-[width] duration-700", fill)} style={{ width: `${Math.max(pct, 8)}%` }} />
+        {charging && (
+          <Zap className="absolute inset-0 m-auto h-2.5 w-2.5 fill-white text-black/70" strokeWidth={2.25} aria-hidden="true" />
+        )}
       </span>
       <span className="h-1.5 w-[2px] rounded-r-[1px] bg-muted-foreground/50" />
     </span>
@@ -581,7 +585,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
           <div className="flex items-center gap-2">
             <Laptop className={cn("h-4 w-4 shrink-0", online ? "text-foreground" : "text-muted-foreground")} />
             <p className={cn("text-xs font-semibold truncate", online ? "" : "text-muted-foreground")}>MacBook Air</p>
-            {mac.battery !== null && <BatteryGauge level={mac.battery} />}
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5">
@@ -593,6 +596,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               <span className={cn("text-xs", online ? "text-blue-500" : "text-muted-foreground")}>
                 {seenText}
               </span>
+              {mac.battery !== null && <BatteryGauge level={mac.battery} charging={mac.charging === true && !isStale(mac.lastSeen)} />}
             </div>
           </div>
         </div>
@@ -604,7 +608,6 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               <div className="flex items-center gap-2">
                 <Laptop className={cn("h-4 w-4 shrink-0", lOnline ? "text-foreground" : "text-muted-foreground")} />
                 <p className={cn("text-xs font-semibold truncate", lOnline ? "" : "text-muted-foreground")}>{laptopName(lenovo.device, lOnline)}</p>
-                {lenovo.battery !== null && <BatteryGauge level={lenovo.battery} />}
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
@@ -616,6 +619,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   <span className={cn("text-xs", lOnline ? "text-blue-500" : "text-muted-foreground")}>
                     {lSeenText}
                   </span>
+                  {lenovo.battery !== null && <BatteryGauge level={lenovo.battery} charging={lenovo.charging === true && !isStale(lenovo.lastSeen)} />}
                 </div>
               </div>
             </div>

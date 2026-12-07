@@ -6,7 +6,7 @@ import type { NewsletterIssue } from "@/lib/newsletter/newsletter"
 import { escapeXml, type RssChannel, type RssItem } from "@/lib/content/rss"
 import { kindHue, postTypeHue, tilCategoryHue } from "@/lib/content/feed-view"
 import { mediaEmailSrc } from "@/lib/content/media"
-import { replaceLinks, stripLinks } from "@/lib/content/markdown-links"
+import { replaceLinks, stripCode, stripLinks } from "@/lib/content/markdown-links"
 
 export interface FeedInfo {
   id: "blog" | "til" | "notes" | "newsletter" | "all"
@@ -83,7 +83,7 @@ export const allChannel: RssChannel = {
 export const postTypeName = postTypeLabel
 
 function stripMarkdown(text: string) {
-  return stripLinks(text)
+  return stripCode(stripLinks(text))
 }
 
 export function blogItems(posts: BlogPost[], standalone = false): RssItem[] {
@@ -103,7 +103,8 @@ export function blogItems(posts: BlogPost[], standalone = false): RssItem[] {
 }
 
 function tilContentHtml(body: string) {
-  return `<p>${replaceLinks(escapeXml(body), (words, href) => `<a href="${href}">${words}</a>`, true)}</p>`
+  const linked = replaceLinks(escapeXml(body), (words, href) => `<a href="${href}">${words}</a>`, true)
+  return `<p>${linked.replace(/`([^`\n]+)`/g, "<code>$1</code>")}</p>`
 }
 
 export function tilItems(entries: TILEntry[], standalone = false): RssItem[] {

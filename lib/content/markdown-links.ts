@@ -23,3 +23,14 @@ export function replaceLinks(text: string, to: (words: string, href: string) => 
 export function stripLinks(text: string): string {
   return text.replace(new RegExp(String.raw`\[([^\]]+)\]\(${STEP}*\)`, "g"), "$1")
 }
+
+export const CODE_SPAN = "`[^`\\n]+`"
+
+export function readCode(part: string): string | null {
+  const match = part.match(/^`([^`\n]+)`$/)
+  return match ? match[1] : null
+}
+
+export function stripCode(text: string): string {
+  return text.replace(/`([^`\n]+)`/g, "$1")
+}
