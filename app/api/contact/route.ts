@@ -2,6 +2,8 @@ import { NextResponse } from "next/server"
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 import { stripHtmlTags } from "@/lib/content/strip-html-tags"
+import { sendSystemEmail } from "@/lib/email/shell"
+import { contactParts } from "@/lib/email/contact-email"
 
 function json(body: unknown, init?: ResponseInit): NextResponse {
   return NextResponse.json(body, {
@@ -104,43 +106,25 @@ export async function POST(request: Request) {
       return json({ error: "Invalid email address." }, { status: 400 })
     }
 
-    const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
     const plainEmail = stripHtmlTags(email)
     const plainSubject = stripHtmlTags(subject).replace(/[\r\n]+/g, " ")
-    const safeName = escapeHtml(stripHtmlTags(name))
-    const safeEmail = escapeHtml(plainEmail)
-    const safeSubject = escapeHtml(plainSubject)
-    const safeMessage = escapeHtml(stripHtmlTags(message))
 
     const apiKey = process.env.RESEND_API_KEY
     if (!apiKey) {
       return json({ success: true })
     }
 
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        from: "Portfolio Contact <contact@isaacadjei.me>",
-        to: ["contact@isaacadjei.me"],
-        reply_to: plainEmail,
-        subject: `[Portfolio] ${plainSubject}`,
-        html: `
-          <p><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;</p>
-          <p><strong>Subject:</strong> ${safeSubject}</p>
-          <hr />
-          <p>${safeMessage.replace(/\n/g, "<br />")}</p>
-        `,
-      }),
-      signal: AbortSignal.timeout(8000),
+    const res = await sendSystemEmail({
+      from: "Portfolio Contact <contact@isaacadjei.me>",
+      to: ["contact@isaacadjei.me"],
+      replyTo: plainEmail,
+      subject: `[Portfolio] ${plainSubject}`,
+      parts: contactParts({ name: stripHtmlTags(name), email: plainEmail, subject: plainSubject, message: stripHtmlTags(message) }),
+      timeoutMs: 8000,
     })
 
     if (!res.ok) {
-      const error = await res.text()
-      console.error("Resend error:", res.status, error)
+      console.error("Resend error:", res.status, res.error)
       return json({ error: "Failed to send message." }, { status: 500 })
     }
 
