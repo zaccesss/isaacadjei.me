@@ -10,6 +10,18 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.137.3",
+    date: "2026-12-07",
+    fixed: [
+      "Links shared on LinkedIn, WhatsApp, Substack and other apps show the right page with a clear preview picture, where some fell back to the homepage",
+    ],
+    changed: [
+      "Every page shares its own title card again, drawn once so previews load straight away",
+      "The CV to download is updated with recent open source work",
+      "The student rep post has a new section on what came of the feedback",
+    ],
+  },
+  {
     version: "v2.137.2",
     date: "2026-12-07",
     fixed: [

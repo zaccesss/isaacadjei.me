@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import OpenSourceList from "@/components/opensource/OpenSourceList"
 import { getOpenSourceStats } from "@/lib/opensource/open-source"
@@ -7,12 +9,11 @@ import PageHeader from "@/components/layout/PageHeader"
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Open Source",
   description: "My contributions to open source projects: what each one changed, in which project and a link to the work.",
   alternates: { canonical: "https://isaacadjei.me/open-source" },
-  openGraph: { images: ["/api/og?title=Open%20Source&description=My%20contributions%20to%20open%20source%20projects."] },
-}
+}, { image: pageCard("/open-source") })
 
 export default async function OpenSourcePage() {
   const { contributions } = await getOpenSourceStats()

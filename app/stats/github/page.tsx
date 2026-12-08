@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import GitHubStats from "@/components/shared/live/GitHubStats"
 import GitHubYearlyChart from "@/components/stats/GitHubYearlyChart"
 import GitHubActivityChart from "@/components/stats/GitHubActivityChart"
@@ -9,16 +11,13 @@ import { getMilestones } from "@/lib/stats/stats-milestones"
 import { RecordsRow, GitHubMonths } from "@/components/stats/StatsExtras"
 import { GitHubPatterns } from "@/components/stats/StatsCharts"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "GitHub Stats",
   description: "My GitHub contribution history, top languages and top repos.",
   alternates: {
     canonical: "https://isaacadjei.me/stats/github",
   },
-  openGraph: {
-    images: ["/api/og?title=GitHub%20Stats&description=My%20GitHub%20contribution%20history%2C%20top%20languages%20and%20top%20repos."],
-  },
-}
+}, { image: pageCard("/stats/github") })
 
 export const revalidate = 3600
 

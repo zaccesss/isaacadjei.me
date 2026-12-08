@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react"
 import { CONSUMED_COLLECTIONS, findCollection } from "@/data/consumed/collections"
 import { consumedCollectionItems } from "@/data/consumed/summary"
 import { SummaryCard } from "@/components/consumed/SummaryCard"
-import { sameShareImage } from "@/lib/content/share-image"
+import { sharePage } from "@/lib/content/share-image"
 import PageHeader from "@/components/layout/PageHeader"
 
 export const revalidate = 604800
@@ -19,13 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const collection = findCollection(slug)
   if (!collection) return { title: "Not found" }
   const title = `${collection.title} | Consumed`
-  return sameShareImage({
+  return sharePage({
     title,
     description: collection.description,
     alternates: { canonical: `https://isaacadjei.me/consumed/collections/${slug}` },
     openGraph: {
       title,
-      images: [`/api/og?title=${encodeURIComponent(collection.title)}&description=${encodeURIComponent(collection.description)}`],
     },
   })
 }

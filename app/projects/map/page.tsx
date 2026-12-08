@@ -1,16 +1,17 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import PageHeader from "@/components/layout/PageHeader"
 import ProjectMap from "@/components/projects/ProjectMap"
 import { mapLanes, mapLinks, mapNodes, type MapNode } from "@/data/projects/map"
 import { layoutMap, visibleMap } from "@/lib/projects/project-map"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Project map",
   description: "How my projects led to one another: which one started the next and why, as a drawing and as a plain list.",
   alternates: { canonical: "https://isaacadjei.me/projects/map" },
-  openGraph: { images: ["/api/og?title=Project%20map&description=How%20my%20projects%20led%20to%20one%20another."] },
-}
+}, { image: pageCard("/projects/map") })
 
 const SHOW_DRAFTS = process.env.VERCEL_ENV !== "production"
 

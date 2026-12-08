@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
@@ -23,17 +25,14 @@ import {
 import { FaGithub as Github } from "react-icons/fa6"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Contributing",
   description:
     "How to help on my projects: report a bug, flag a hardware problem, improve the writing, suggest an idea or open a pull request.",
   alternates: {
     canonical: "https://isaacadjei.me/contribute",
   },
-  openGraph: {
-    images: ["/api/og?title=Contributing&description=How%20to%20report%20a%20bug%2C%20suggest%20an%20idea%20or%20open%20a%20pull%20request%20on%20my%20projects%2E"],
-  },
-}
+}, { image: pageCard("/contribute") })
 
 export default function ContributePage() {
   return (

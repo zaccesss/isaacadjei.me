@@ -1,33 +1,7 @@
-import { ImageResponse } from "next/og"
+import { SITE_CARD_DESCRIPTION, SITE_CARD_TITLE, titleCard } from "@/lib/content/title-card"
 
 export const dynamic = "force-static"
 
-const size = {
-  width: 1200,
-  height: 630,
-}
-
 export function GET() {
-  return new ImageResponse(
-    <div tw="h-full w-full flex flex-col justify-between bg-slate-950 text-slate-50 p-16">
-      <div tw="flex justify-between items-center text-[28px] tracking-[1px] uppercase text-slate-300">
-        <span>Portfolio</span>
-        <span>isaacadjei.me</span>
-      </div>
-
-      <div tw="flex flex-col gap-4">
-        <div tw="text-[88px] font-extrabold leading-[1.05]">Isaac Adjei</div>
-        <div tw="text-[44px] font-semibold text-blue-300">
-          Electronic Engineering and Computer Science
-        </div>
-      </div>
-
-      <div tw="flex items-center text-[30px] text-slate-300">
-        <span>Circuit boards, firmware, software and AI/ML</span>
-      </div>
-    </div>,
-    {
-      ...size,
-    }
-  )
+  return titleCard(SITE_CARD_TITLE, SITE_CARD_DESCRIPTION)
 }

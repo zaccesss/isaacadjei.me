@@ -13,7 +13,7 @@ import {
   resources as allResources, artists, liveConsumed,
 } from "@/data/consumed"
 import { normTag, consumedSlug } from "@/lib/content/tags"
-import { sameShareImage } from "@/lib/content/share-image"
+import { sharePage } from "@/lib/content/share-image"
 import { formatLabel } from "@/lib/ui/labels"
 import PageHeader from "@/components/layout/PageHeader"
 
@@ -63,13 +63,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { tag } = await params
   const description = `Everything tagged with ${tag}: blog posts, TIL entries, notes, newsletter issues, projects, publications and consumed items.`
-  return sameShareImage({
+  return sharePage({
     title: `Tagged #${tag}`,
     description,
     alternates: { canonical: `https://isaacadjei.me/tags/${tag}` },
-    openGraph: {
-      images: [`/api/og?title=%23${encodeURIComponent(tag)}&description=${encodeURIComponent(description)}`],
-    },
   })
 }
 

@@ -1,23 +1,20 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { keyPapers, researchInterests, researchLines, type ResearchLink } from "@/data/respub/research"
 import ResearchStatusBadge from "@/components/respub/ResearchStatusBadge"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Research",
   description:
     "What Isaac Adjei is researching: the questions, the methods and what each line of work has shown so far, with the papers behind it and the open materials.",
   alternates: {
     canonical: "https://isaacadjei.me/research",
   },
-  openGraph: {
-    images: [
-      "/api/og?title=Research&description=The%20questions%20I%20am%20working%20on%2C%20how%20and%20what%20they%20have%20shown%20so%20far",
-    ],
-  },
-}
+}, { image: pageCard("/research") })
 
 const SECTION_HEADING = "text-lg font-semibold tracking-tight"
 

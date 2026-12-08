@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
@@ -16,17 +18,14 @@ import {
 import { FaGithub as Github } from "react-icons/fa6"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Accessibility",
   description:
     "What I do so this site and my projects can be read and used by as many people as possible, plus how to tell me when something gets in the way.",
   alternates: {
     canonical: "https://isaacadjei.me/accessibility",
   },
-  openGraph: {
-    images: ["/api/og?title=Accessibility&description=What%20I%20do%20so%20this%20site%20and%20my%20projects%20can%20be%20read%20and%20used%20by%20as%20many%20people%20as%20possible%2E"],
-  },
-}
+}, { image: pageCard("/accessibility") })
 
 const REPOS_WITH_STATEMENTS = [
   { name: "dotfiles", url: "https://github.com/zaccesss/dotfiles" },

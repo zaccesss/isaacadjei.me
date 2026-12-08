@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
@@ -14,17 +16,14 @@ import {
 import { FaGithub as Github } from "react-icons/fa6"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Code of Conduct",
   description:
     "The code of conduct for all my projects, software or hardware, public or private: the Contributor Covenant 2.1, adopted in full.",
   alternates: {
     canonical: "https://isaacadjei.me/code-of-conduct",
   },
-  openGraph: {
-    images: ["/api/og?title=Code%20of%20Conduct&description=The%20standard%20I%20hold%20for%20taking%20part%20anywhere%20I%20build%2E"],
-  },
-}
+}, { image: pageCard("/code-of-conduct") })
 
 export default function CodeOfConductPage() {
   return (

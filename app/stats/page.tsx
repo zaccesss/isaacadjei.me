@@ -1,5 +1,7 @@
 import { getResearchStats } from "@/lib/stats/research-stats"
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { getPublicStats } from "@/lib/stats/public-stats"
 import { getContentStats, getRawContentItems } from "@/lib/content/content-stats"
 import { writingExtra } from "@/components/stats/chart-data"
@@ -10,16 +12,13 @@ import PageHeader from "@/components/layout/PageHeader"
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Stats",
   description: "Live and historical stats from isaacadjei.me - GitHub activity, coding hours, listening history, application geography and gaming status.",
   alternates: {
     canonical: "https://isaacadjei.me/stats",
   },
-  openGraph: {
-    images: ["/api/og?title=Stats&description=Live%20and%20historical%20stats%20from%20isaacadjei.me."],
-  },
-}
+}, { image: pageCard("/stats") })
 
 export default async function StatsPage() {
   const [stats, content, os, research] = [await getPublicStats(), getContentStats(), await getOpenSourceStats(), await getResearchStats()]

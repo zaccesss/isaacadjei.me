@@ -1,21 +1,20 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
 import { Heart, Shield, Users } from "lucide-react"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Hall of Fame",
   description:
     "The people I am most grateful for and security researchers who have responsibly disclosed vulnerabilities on isaacadjei.me.",
   alternates: {
     canonical: "https://isaacadjei.me/hall-of-fame",
   },
-  openGraph: {
-    images: ["/api/og?title=Hall%20of%20Fame&description=The%20people%20I%20am%20most%20grateful%20for%20and%20the%20security%20researchers%20who%20have%20helped%20improve%20this%20site%2E"],
-  },
-}
+}, { image: pageCard("/hall-of-fame") })
 
 const researchers: { name: string; contribution: string; date: string; link?: string }[] = []
 

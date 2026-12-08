@@ -1,22 +1,20 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import { BOOKING_URL } from "@/lib/constants"
 import { BookingFrame } from "@/components/BookingFrame"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Book a call",
   description: "Book a 30 minute video call with Isaac Adjei at a time that suits you.",
   alternates: { canonical: "https://isaacadjei.me/book" },
-  openGraph: {
-    images: ["/api/og?title=Book%20a%20call&description=Book%20a%2030%20minute%20video%20call%20with%20me%20at%20a%20time%20that%20suits%20you%2E"],
-  },
   twitter: {
     card: "summary_large_image",
-    images: ["/api/og?title=Book%20a%20call&description=Book%20a%2030%20minute%20video%20call%20with%20me%20at%20a%20time%20that%20suits%20you%2E"],
   },
-}
+}, { image: pageCard("/book") })
 
 const link = "body-link"
 

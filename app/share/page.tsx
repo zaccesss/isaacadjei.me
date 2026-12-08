@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { SITE_CARD, sharePage } from "@/lib/content/share-image"
 import Link from "next/link"
 import { ArrowRight, Code, Cpu, Brain } from "lucide-react"
 
@@ -6,25 +7,17 @@ const TITLE = "Isaac Adjei"
 const DESCRIPTION =
   "Electronic Engineering and Computer Science student at Aston University building circuit boards, firmware, software and AI/ML. Open to internships and placements."
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: {
-    title: TITLE,
+export const metadata: Metadata = sharePage(
+  {
+    title: { absolute: TITLE },
     description: DESCRIPTION,
-    url: "https://isaacadjei.me/share",
-    type: "website",
-    images: ["https://isaacadjei.me/opengraph-image?v=20260424b"],
+    openGraph: { title: TITLE },
+    twitter: { title: TITLE },
+    alternates: { canonical: "https://isaacadjei.me/share" },
+    robots: { index: false, follow: false },
   },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["https://isaacadjei.me/opengraph-image?v=20260424b"],
-  },
-  alternates: { canonical: "https://isaacadjei.me/share" },
-  robots: { index: false, follow: false },
-}
+  { image: { ...SITE_CARD, url: "/opengraph-image?v=20260424b" } },
+)
 
 export default function SharePage() {
   return (

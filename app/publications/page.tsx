@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { ArrowRight, FileText, Mail } from "lucide-react"
 import { SiOrcid, SiGooglescholar, SiResearchgate, SiZotero } from "react-icons/si"
@@ -6,19 +8,14 @@ import { publications } from "@/data/respub"
 import { citationStyles } from "@/data/respub/cite"
 import CitationPicker from "@/components/respub/CitationPicker"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Publications",
   description:
     "What Isaac Adjei has formally published. Citable technical notes, hardware designs and software, each archived with a DOI and a citation in the style you need.",
   alternates: {
     canonical: "https://isaacadjei.me/publications",
   },
-  openGraph: {
-    images: [
-      "/api/og?title=Publications&description=Citable%20work%20by%20Isaac%20Adjei%2C%20each%20archived%20with%20a%20DOI",
-    ],
-  },
-}
+}, { image: pageCard("/publications") })
 
 const typeLabel: Record<string, string> = {
   "technical-note": "Technical Note",

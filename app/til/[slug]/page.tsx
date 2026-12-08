@@ -1,5 +1,6 @@
 import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import type { Metadata } from "next"
+import { routeShareImage, sharePage } from "@/lib/content/share-image"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, Calendar, ExternalLink } from "lucide-react"
@@ -50,34 +51,23 @@ export async function generateMetadata({
 
   const isFuture = !isLive(entry.date)
 
-  return {
+  return sharePage({
     title: `TIL | ${entry.title}`,
     description: plainText(entry.body),
+    alternates: { canonical: `https://isaacadjei.me/til/${slug}` },
     ...(isFuture && {
       robots: { index: false, follow: false },
     }),
     openGraph: {
       title: `TIL | ${entry.title}`,
-      description: plainText(entry.body),
       type: "article",
       publishedTime: entry.date,
-      images: [tilOgImage(entry.title, entry.body)],
     },
-    twitter: {
-      card: "summary_large_image",
-      images: [tilOgImage(entry.title, entry.body)],
-    },
-  }
+  }, { image: routeShareImage(`/til/${slug}`, `Title card: TIL: ${entry.title}`, false) })
 }
 
 function plainText(body: string): string {
   return stripLinks(body).replace(/[`*_]/g, "").replace(/\s+/g, " ").trim()
-}
-
-function tilOgImage(title: string, body: string): string {
-  const plain = plainText(body)
-  const summary = plain.length > 160 ? `${plain.slice(0, 160).replace(/\s+\S*$/, "")}...` : plain
-  return `/api/og?title=${encodeURIComponent(`TIL: ${title}`)}&description=${encodeURIComponent(summary)}`
 }
 
 function renderBlock(block: TILBlock, i: number, highlighted: Record<number, string>): React.ReactNode {

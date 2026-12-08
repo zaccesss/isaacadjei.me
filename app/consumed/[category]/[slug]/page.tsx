@@ -27,7 +27,7 @@ import { ConsumedPrevNext } from "@/components/consumed/ConsumedPrevNext"
 import { TAG_LINK_CLASS } from "@/components/shared/lists/Tag"
 import { ConsumedImage, SiteIcon } from "@/components/consumed/ConsumedImage"
 import { LedTo } from "@/components/consumed/LedTo"
-import { sameShareImage } from "@/lib/content/share-image"
+import { sharePage } from "@/lib/content/share-image"
 
 function liveLinks(links: LedToLink[] | undefined): LedToLink[] {
   return process.env.NODE_ENV === "development" ? links ?? [] : liveLedTo(links)
@@ -72,13 +72,12 @@ export async function generateMetadata({
     undefined
   const title = `Consumed | ${found.item.title}`
   const desc = description ?? found.item.title
-  return sameShareImage({
+  return sharePage({
     title,
     description: desc,
     alternates: { canonical: `https://isaacadjei.me/consumed/${category}/${slug}` },
     openGraph: {
       title,
-      images: [`/api/og?title=${encodeURIComponent(found.item.title)}&description=${encodeURIComponent(desc)}`],
     },
   })
 }

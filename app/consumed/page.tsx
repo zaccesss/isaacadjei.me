@@ -1,20 +1,19 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import ConsumedContent from "./ConsumedContent"
 import { consumedHubProps } from "@/data/consumed/summary"
 
 export const revalidate = 604800
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Consumed",
   description: "Videos, podcasts, books and music Isaac Adjei consumed in 2026.",
   alternates: {
     canonical: "https://isaacadjei.me/consumed",
   },
-  openGraph: {
-    images: ["/api/og?title=Consumed%202026&description=Videos%2C%20podcasts%2C%20books%20and%20music%20Isaac%20Adjei%20consumed%20in%202026%2E"],
-  },
-}
+}, { image: pageCard("/consumed") })
 
 export default function ConsumedPage() {
   return (

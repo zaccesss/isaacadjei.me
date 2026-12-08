@@ -18,7 +18,7 @@ import ShareButton from "@/components/shared/ShareButton"
 import GiscusComments from "@/components/blog/GiscusComments"
 import CommentOnLinks, { REPLY_ANYWHERE } from "@/components/blog/CommentOnLinks"
 import ThemedCover from "@/components/shared/media/ThemedCover"
-import { sameShareImage } from "@/lib/content/share-image"
+import { routeShareImage, sharePage } from "@/lib/content/share-image"
 import { cn } from "@/lib/utils"
 
 export const revalidate = 604800
@@ -60,21 +60,22 @@ export async function generateMetadata({
       },
     }
   }
-  return sameShareImage({
-    title: `Blog | ${post.title}`,
-    description: post.description,
-    alternates: {
-      canonical: `https://isaacadjei.me/blog/${slug}`,
-    },
-    openGraph: {
+  const alt = post.cover_image ? post.cover_alt ?? `Cover picture of ${post.title}` : `${post.title}, a post by Isaac Adjei`
+  return sharePage(
+    {
       title: `Blog | ${post.title}`,
-      images: [
-        post.cover_image
-          ? `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://isaacadjei.me"}${post.cover_image}`
-          : `/api/og?title=${encodeURIComponent(post.title)}&description=${encodeURIComponent(post.description)}`,
-      ],
+      description: post.description,
+      alternates: {
+        canonical: `https://isaacadjei.me/blog/${slug}`,
+      },
+      openGraph: {
+        title: `Blog | ${post.title}`,
+        type: "article",
+        publishedTime: post.date,
+      },
     },
-  })
+    { image: routeShareImage(`/blog/${slug}`, alt, Boolean(post.cover_image)) },
+  )
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {

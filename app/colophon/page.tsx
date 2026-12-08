@@ -1,19 +1,18 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import { Code2, Server, Palette, Cpu, Layers, ArrowUpRight, FileCode2, Accessibility } from "lucide-react"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Colophon",
   description: "How isaacadjei.me is built: the stack, the decisions and the details.",
   alternates: {
     canonical: "https://isaacadjei.me/colophon",
   },
-  openGraph: {
-    images: ["/api/og?title=Colophon&description=How%20isaacadjei%2Eme%20is%20built%3A%20the%20stack%2C%20the%20decisions%20and%20the%20details%2E"],
-  },
-}
+}, { image: pageCard("/colophon") })
 
 function A({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -287,7 +286,7 @@ const sections: { icon: React.ComponentType<{ className?: string }>; heading: st
       },
       {
         name: "OG image generation",
-        detail: <>Every page has a dynamically generated Open Graph image at /api/og. When you share a link on Twitter, LinkedIn, iMessage or any platform that shows a preview card, the image is generated on the fly using <A href="https://vercel.com/docs/og-image-generation">Vercel&apos;s OG image library</A>, built into Next.js as next/og. It renders the page title and description as a styled card. This is why shared links look intentional rather than blank.</>,
+        detail: <>Every page has an Open Graph image, so a link shared on LinkedIn, X, WhatsApp, iMessage or any app that shows a preview card gets a picture. A project or post with a cover shares that picture, cropped to 1200 by 630 and saved as a JPEG, since some apps cannot read the WebP the site uses. A TIL entry, note, newsletter issue or publication shares a card with its title, drawn with <A href="https://vercel.com/docs/og-image-generation">Vercel&apos;s OG image library</A> (next/og in Next.js). Every other page shares the site&apos;s own card. Each one is made once and then served as a plain file, so a preview never waits for it to be drawn.</>,
       },
     ],
   },

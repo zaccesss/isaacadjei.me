@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { StatsPageHeader } from "@/components/stats/StatsPageHeader"
 import { ResearchStats } from "@/components/stats/ResearchStats"
 import { getResearchStats } from "@/lib/stats/research-stats"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Research Stats",
   description: "Numbers about my publications and how often they are read and how far each line of research has got.",
   alternates: { canonical: "https://isaacadjei.me/stats/research" },
-  openGraph: { images: ["/api/og?title=Research&description=Publications%20and%20research%20in%20numbers."] },
-}
+}, { image: pageCard("/stats/research") })
 
 export const revalidate = 86400
 

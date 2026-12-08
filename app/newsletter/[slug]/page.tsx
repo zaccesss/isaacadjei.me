@@ -15,7 +15,7 @@ import CommentOnLinks, { REPLY_ANYWHERE } from "@/components/blog/CommentOnLinks
 import ShareButton from "@/components/shared/ShareButton"
 import { renderBlock, buildHeadingIds } from "@/components/shared/markdown/ContentBlocks"
 import { allIssues, getIssueBySlug, getPublishedIssues, SIGN_OFF_NAME, SIGNATURE, issueLabel, type GatheredItem, type GatheredKind } from "@/data/newsletter"
-import { sameShareImage } from "@/lib/content/share-image"
+import { routeShareImage, sharePage } from "@/lib/content/share-image"
 import { stripLinks } from "@/lib/content/markdown-links"
 
 export const revalidate = 604800
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const issue = getIssueBySlug(slug)
   if (!issue) return {}
-  return sameShareImage({
+  return sharePage({
     title: `Newsletter | ${issue.title}`,
     description: issue.subtitle,
     alternates: { canonical: `https://isaacadjei.me/newsletter/${slug}` },
@@ -49,9 +49,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: issue.subtitle,
       type: "article",
       publishedTime: issue.date,
-      images: [`/api/og?title=${encodeURIComponent(issue.title)}&description=${encodeURIComponent(issue.subtitle)}`],
     },
-  })
+  }, { image: routeShareImage(`/newsletter/${slug}`, `Title card: ${issue.title}`, false) })
 }
 
 const SECTIONS: { kind: GatheredKind; title: string; icon: typeof BookOpen }[] = [

@@ -1,20 +1,19 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { Separator } from "@/components/ui/separator"
 import TimelineMarker from "@/components/changelog/TimelineMarker"
 import { releases, type ChangeEntry } from "@/data/changelog/releases"
 import { Plus, Wrench, Zap, Shield } from "lucide-react"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Changelog",
   description: "What has changed on isaacadjei.me, from the first commit to the latest update.",
   alternates: {
     canonical: "https://isaacadjei.me/changelog",
   },
-  openGraph: {
-    images: ["/api/og?title=Changelog&description=What%20has%20changed%20on%20isaacadjei%2Eme%2C%20from%20the%20first%20commit%20to%20the%20latest%20update%2E"],
-  },
-}
+}, { image: pageCard("/changelog") })
 
 const categoryConfig = {
   added:    { icon: Plus,   label: "Added",    colour: "text-green-700 dark:text-green-400" },

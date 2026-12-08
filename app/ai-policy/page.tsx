@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
@@ -16,17 +18,14 @@ import {
 import { FaGithub as Github } from "react-icons/fa6"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "AI Policy",
   description:
     "How AI may and may not be used in contributions to my projects: declare it on every pull request, write your own words, understand and test what you submit.",
   alternates: {
     canonical: "https://isaacadjei.me/ai-policy",
   },
-  openGraph: {
-    images: ["/api/og?title=AI%20Policy&description=How%20AI%20may%20and%20may%20not%20be%20used%20in%20contributions%20to%20my%20projects%2E"],
-  },
-}
+}, { image: pageCard("/ai-policy") })
 
 const link = "body-link"
 const code = "font-mono text-sm bg-muted px-1.5 py-0.5 rounded"

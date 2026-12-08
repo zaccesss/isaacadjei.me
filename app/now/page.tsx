@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import LiveStatusCards from "@/components/shared/live/LiveStatusCards"
@@ -17,16 +19,13 @@ import {
   Lightbulb,
 } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Now",
   description: "What I am studying, building and thinking about right now.",
   alternates: {
     canonical: "https://isaacadjei.me/now",
   },
-  openGraph: {
-    images: ["/api/og?title=Now&description=What%20I%20am%20studying%2C%20building%20and%20thinking%20about%20right%20now%2E"],
-  },
-}
+}, { image: pageCard("/now") })
 
 const BUILDING_NEXT = ["multi-sport-ai-predictor", "codeforces-auto-push", "prosthetics-health-tech"]
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import InstallList from "@/components/install/InstallList"
 import { installTools } from "@/data/install"
@@ -7,12 +9,11 @@ import PageHeader from "@/components/layout/PageHeader"
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Install",
   description: "Every tool I publish and how to install it: Homebrew, winget, Cargo, editor marketplaces and browser stores. All free and open source.",
   alternates: { canonical: "https://isaacadjei.me/install" },
-  openGraph: { images: ["/api/og?title=Install&description=Every%20tool%20I%20publish%20and%20how%20to%20install%20it."] },
-}
+}, { image: pageCard("/install") })
 
 export default async function InstallPage() {
   const releases = await Promise.all(installTools.map((t) => latestRelease(t.repo)))

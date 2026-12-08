@@ -1,17 +1,16 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "How I use AI",
   description: "What I use AI for, what I keep for myself and what I check.",
   alternates: {
     canonical: "https://isaacadjei.me/ai",
   },
-  openGraph: {
-    images: ["/api/og?title=How%20I%20use%20AI&description=What%20I%20use%20AI%20for%2C%20what%20I%20keep%20for%20myself%20and%20what%20I%20check."],
-  },
-}
+}, { image: pageCard("/ai") })
 
 const link = "body-link"
 const paragraph = "text-base text-muted-foreground leading-relaxed"

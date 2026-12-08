@@ -9,17 +9,17 @@ const _student_rep_feedback_to_change: BlogPost = {
   cover_credit: "Photo: Changbok Ko, Unsplash Licence, via Unsplash",
   cover_alt: "An empty lecture theatre with rows of wooden desks and blue seats under strip lights, with a black office chair at the front",
   description:
-    "What I have learned in my first term as a student representative: how to gather feedback fairly, turn a pile of comments into issues staff can act on and close the loop so the cohort can see what changed.",
+    "What I have learned as a student representative: how to gather feedback fairly, turn a pile of comments into issues staff can act on and close the loop so the cohort can see what changed.",
   tags: ["Aston", "University", "Communication", "Career", "Personal"],
   published: true,
   content: [
     {
       type: "p",
-      text: "This term I became a [student representative](https://www.astonsu.com/voice/representation/) for my programme at [Aston](https://www.aston.ac.uk), sharing the role with a co-rep. The pitch for the job is simple: collect what the cohort thinks about their course and take it to the staff who can change things. The reality is more interesting. Feedback arrives as a mix of complaints, praise, rumours and one-off personal problems. Turning that into something a committee can act on is a skill. So is showing the cohort afterwards that speaking up was worth it.",
+      text: "I have been a [student representative](https://www.astonsu.com/voice/representation/) for my programme at [Aston](https://www.aston.ac.uk) since September 2025, sharing the role with a co-rep. The pitch for the job is simple: collect what the cohort thinks about their course and take it to the staff who can change things. The reality is more interesting. Feedback arrives as a mix of complaints, praise, rumours and one-off personal problems. Turning that into something a committee can act on is a skill. So is showing the cohort afterwards that speaking up was worth it.",
     },
     {
       type: "p",
-      text: "These are my notes from the first term. Some of it comes from the [Students' Union](https://www.astonsu.com/) training. Most of it comes from getting things slightly wrong first.",
+      text: "These are my notes so far. Some of it comes from the [Students' Union](https://www.astonsu.com/) training. Most of it comes from getting things slightly wrong first.",
     },
     {
       type: "h2",
@@ -117,6 +117,31 @@ const _student_rep_feedback_to_change: BlogPost = {
     {
       type: "p",
       text: "I keep the action log in a simple table with a status for each item: red, amber or green. The status is always written as a word as well as shown as a colour, so it reads clearly for everyone, including people who cannot easily tell those colours apart.",
+    },
+    {
+      type: "h2",
+      text: "What came of it so far",
+    },
+    {
+      type: "p",
+      text: "Writing this down helped, because the term had more to show for it than I expected. An anonymous check-in gave the cohort a way to speak without being named. I took the results to the Town Hall with senior staff and to the Staff Student Committee, then reported back to the cohort the same evening.",
+    },
+    {
+      type: "p",
+      text: "Not everything has changed. Some of it will take longer than a term, but some of it already has:",
+    },
+    {
+      type: "ul",
+      items: [
+        "Wellbeing support is now signposted to the whole cohort, after students said they did not know where to go.",
+        "Students can book one-to-one feedback on a piece of coursework once marks are out.",
+        "Staff have committed to a more consistent layout for module pages, so material is easier to find.",
+        "Concerns about the timetable are now with the Students' Union and the university's timetabling team, which is the right place for them.",
+      ],
+    },
+    {
+      type: "p",
+      text: "The Students' Union named me October Rep of the Month. I also took on the School Representative role, which carries the same themes from course reps across the College of Engineering and Physical Sciences to School leadership.",
     },
     {
       type: "h2",

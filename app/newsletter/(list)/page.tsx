@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { feedAlternates } from "@/lib/content/feeds"
 import SubscribeBox from "@/components/shared/newsletter/SubscribeBox"
 import RecentIssues from "@/components/shared/newsletter/RecentIssues"
@@ -8,7 +10,7 @@ import FeedLink from "@/components/shared/FeedLink"
 
 export const revalidate = 604800
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Newsletter",
   description:
     "Subscribe to my newsletter: engineering write-ups, project breakdowns, tech reflections and things I am building and learning. Written by Isaac Adjei.",
@@ -16,10 +18,7 @@ export const metadata: Metadata = {
     canonical: "https://isaacadjei.me/newsletter",
     types: feedAlternates("newsletter"),
   },
-  openGraph: {
-    images: ["/api/og?title=Newsletter&description=Engineering%20write-ups%2C%20project%20breakdowns%20and%20things%20I%20am%20building%2E"],
-  },
-}
+}, { image: pageCard("/newsletter") })
 
 export default async function NewsletterPage() {
   const issues = await fetchNewsletterIssues()

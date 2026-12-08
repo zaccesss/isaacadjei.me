@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils"
 import ReadingProgress from "@/components/shared/scroll/ReadingProgress"
 import HashScroll from "@/components/shared/scroll/HashScroll"
 import ScrollDepthTracker from "@/components/blog/ScrollDepthTracker"
-import { sameShareImage } from "@/lib/content/share-image"
+import { routeShareImage, sharePage } from "@/lib/content/share-image"
 
 export const revalidate = 604800
 export const dynamicParams = true
@@ -46,8 +46,7 @@ export async function generateMetadata({
   const { slug } = await params
   const post = getNotePostBySlug(slug)
   if (post) {
-    const og = `/api/og?title=${encodeURIComponent(post.title)}&description=${encodeURIComponent(post.description)}`
-    return sameShareImage({
+    return sharePage({
       title: `Notes | ${post.title}`,
       description: post.description,
       alternates: {
@@ -58,9 +57,8 @@ export async function generateMetadata({
         description: post.description,
         type: "article",
         publishedTime: post.date,
-        images: [og],
       },
-    })
+    }, { image: routeShareImage(`/notes/${slug}`, `Title card: ${post.title}`, false) })
   }
   return {}
 }

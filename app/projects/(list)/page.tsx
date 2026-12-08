@@ -1,20 +1,19 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { projects } from "@/data/projects"
 import ProjectGrid from "@/components/projects/ProjectGrid"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Projects",
   description:
     "My hardware, software and accessibility projects: embedded circuits, web apps, a tool that records and undoes what AI agents do and an accessible document reader.",
   alternates: {
     canonical: "https://isaacadjei.me/projects",
   },
-  openGraph: {
-    images: ["/api/og?title=Projects&description=My%20engineering%20projects%20across%20hardware%2C%20software%20and%20accessibility%20tools%2E"],
-  },
-}
+}, { image: pageCard("/projects") })
 
 export default function ProjectsPage() {
   return (

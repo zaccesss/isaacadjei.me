@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { Suspense } from "react"
 import { getPublishedPosts } from "@/data/blog"
 import { getPublishedTILEntries } from "@/data/til"
@@ -10,14 +12,11 @@ import { books as allBooks, videos as allVideos, podcasts as allPodcasts, articl
 import { consumedSlug } from "@/lib/content/tags"
 import SearchClient from "@/components/search/SearchClient"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Search",
   description: "Search across blog posts, TIL entries, projects, publications, research, open source contributions, releases, notes and newsletter issues.",
   alternates: { canonical: "https://isaacadjei.me/search" },
-  openGraph: {
-    images: ["/api/og?title=Search&description=Search%20across%20blog%20posts%2C%20TIL%20entries%2C%20projects%20and%20more."],
-  },
-}
+}, { image: pageCard("/search") })
 
 export const revalidate = 604800
 

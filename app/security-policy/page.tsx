@@ -1,20 +1,19 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import { Mail, Clock, Eye, XCircle } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Security Policy",
   description: "How to responsibly disclose security vulnerabilities on isaacadjei.me.",
   alternates: {
     canonical: "https://isaacadjei.me/security-policy",
   },
-  openGraph: {
-    images: ["/api/og?title=Security%20Policy&description=How%20to%20responsibly%20disclose%20security%20vulnerabilities%20on%20isaacadjei%2Eme%2E"],
-  },
-}
+}, { image: pageCard("/security-policy") })
 
 export default function SecurityPolicyPage() {
   return (

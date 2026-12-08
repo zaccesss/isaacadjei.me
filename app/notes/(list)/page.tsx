@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { feedAlternates } from "@/lib/content/feeds"
 import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
@@ -8,17 +10,14 @@ import FeedLink from "@/components/shared/FeedLink"
 
 export const revalidate = 604800
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Notes",
   description: "A public notebook of rough notes on what I am building and planning, updated as things change.",
   alternates: {
     canonical: "https://isaacadjei.me/notes",
     types: feedAlternates("notes", "all"),
   },
-  openGraph: {
-    images: ["/api/og?title=Notes&description=A%20public%20notebook%2E%20What%20I%20am%20building%2C%20thinking%20about%20and%20planning%2E"],
-  },
-}
+}, { image: pageCard("/notes") })
 
 export default function NotesPage() {
   return (

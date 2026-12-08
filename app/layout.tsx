@@ -8,6 +8,7 @@ import FaviconAnimator from "@/components/shared/motion/FaviconAnimator"
 import { ThemeProvider } from "@/components/providers/ThemeProvider"
 import { PLATFORM_SCRIPT, THEME_SCRIPT } from "@/lib/security/inline-scripts"
 import { SITE_URL } from "@/lib/constants"
+import { SITE_CARD, SITE_NAME } from "@/lib/content/share-image"
 import { Analytics } from "@vercel/analytics/next"
 import SiteAnalytics from "@/components/shared/Analytics"
 
@@ -59,17 +60,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: SITE_URL,
-    title: "Isaac Adjei",
-    description:
-      "Electronic Engineering and Computer Science student building circuit boards, firmware, software and AI/ML.",
-    siteName: "Isaac Adjei",
-    images: [{
-      url: "/api/og?title=Isaac%20Adjei&description=Electronic%20Engineering%20and%20Computer%20Science%20student%20building%20circuit%20boards%2C%20firmware%2C%20software%20and%20AI%2FML%2E",
-      width: 1200,
-      height: 630,
-      alt: "Isaac Adjei, Electronic Engineering and Computer Science student building circuit boards, firmware, software and AI/ML",
-    }],
+    siteName: SITE_NAME,
+    images: [{ url: SITE_CARD.url, secureUrl: `${SITE_URL}${SITE_CARD.url}`, alt: SITE_CARD.alt, width: SITE_CARD.width, height: SITE_CARD.height, type: SITE_CARD.type }],
   },
   twitter: {
     card: "summary_large_image",

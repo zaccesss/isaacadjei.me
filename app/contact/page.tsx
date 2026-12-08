@@ -1,18 +1,17 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import ContactForm from "@/components/forms/ContactForm"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Contact",
   description: "Send a message or book a 30 minute call with Isaac Adjei.",
   alternates: {
     canonical: "https://isaacadjei.me/contact",
   },
-  openGraph: {
-    images: ["/api/og?title=Contact&description=Get%20in%20touch%20with%20Isaac%20Adjei%2E"],
-  },
-}
+}, { image: pageCard("/contact") })
 
 const rowLink = "body-link inline-flex min-h-11 items-center"
 const row = "sm:grid sm:grid-cols-[10rem_1fr] sm:items-start sm:gap-4"

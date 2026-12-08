@@ -1,19 +1,18 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import { Monitor, Code2, Terminal, Wrench, Globe, Gamepad2, BookOpen } from "lucide-react"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Uses",
   description: "The hardware, software and tools Isaac Adjei uses day to day.",
   alternates: {
     canonical: "https://isaacadjei.me/uses",
   },
-  openGraph: {
-    images: ["/api/og?title=Uses&description=The%20hardware%2C%20software%20and%20tools%20Isaac%20Adjei%20uses%20day%20to%20day%2E"],
-  },
-}
+}, { image: pageCard("/uses") })
 
 const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons"
 const TSG = "https://cdn.jsdelivr.net/gh/qkrdmstlr3/techstack-generator@1a8656741692dfe08effc82600f4d0d4bb87d420/static"

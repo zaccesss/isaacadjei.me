@@ -1,20 +1,19 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import type { LucideIcon } from "lucide-react"
 import { Lightbulb, Newspaper, NotebookPen, PenLine, Rss } from "lucide-react"
 import { FEEDS, feedAlternates, type FeedInfo } from "@/lib/content/feeds"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Feeds",
   description: "Follow the blog, TIL, notes and newsletter from isaacadjei.me in any RSS or Atom reader.",
   alternates: {
     canonical: "https://isaacadjei.me/feeds",
     types: feedAlternates("all", "blog", "til", "notes", "newsletter"),
   },
-  openGraph: {
-    images: ["/api/og?title=Feeds&description=Follow%20the%20blog%2C%20TIL%2C%20notes%20and%20newsletter%20in%20any%20feed%20reader%2E"],
-  },
-}
+}, { image: pageCard("/feeds") })
 
 const ICONS: Record<FeedInfo["id"], LucideIcon> = {
   blog: PenLine,

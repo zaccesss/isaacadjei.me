@@ -1,19 +1,18 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "@/components/shared/IntentLink"
 import { ArrowRight } from "lucide-react"
 import { CommandShortcut } from "@/components/shared/command/CommandShortcut"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "All Pages",
   description: "Every public page on isaacadjei.me in one place.",
   alternates: {
     canonical: "https://isaacadjei.me/all-pages",
   },
-  openGraph: {
-    images: ["/api/og?title=All%20Pages&description=Every%20public%20page%20on%20isaacadjei%2Eme%20in%20one%20place%2E"],
-  },
-}
+}, { image: pageCard("/all-pages") })
 
 const PAGE_GROUPS = [
   {

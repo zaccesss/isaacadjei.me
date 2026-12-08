@@ -1,30 +1,13 @@
-import { ImageResponse } from "next/og"
 import { getPostBySlug, getPublishedPosts } from "@/data/blog"
+import { coverShareJpeg, jpegResponse } from "@/lib/content/share-cover"
+import { SITE_CARD_DESCRIPTION, SITE_CARD_TITLE, TITLE_CARD_SIZE, titleCard } from "@/lib/content/title-card"
 
 export const runtime = "nodejs"
 
 export async function generateStaticParams() {
   return getPublishedPosts().map((p) => ({ slug: p.slug }))
 }
-export const size = { width: 1200, height: 630 }
-export const contentType = "image/png"
-
-const TYPE_COLOUR: Record<string, string> = {
-  blog:      "#6366f1",
-  journal:   "#22c55e",
-  explainer: "#f59e0b",
-  report:    "#a855f7",
-  article:   "#0ea5e9",
-  resources: "#f97316",
-}
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  })
-}
+export const size = TITLE_CARD_SIZE
 
 export default async function OpenGraphImage({
   params,
@@ -33,48 +16,9 @@ export default async function OpenGraphImage({
 }) {
   const { slug } = await params
   const post = getPostBySlug(slug)
+  if (!post || !post.published) return titleCard(SITE_CARD_TITLE, SITE_CARD_DESCRIPTION)
 
-  if (!post || !post.published) {
-    return new ImageResponse(
-      <div tw="h-full w-full flex flex-col justify-between bg-slate-950 text-slate-50 p-16">
-        <div tw="flex justify-between items-center text-[28px] tracking-[1px] uppercase text-slate-300">
-          <span>Blog</span>
-          <span>isaacadjei.me</span>
-        </div>
-        <div tw="text-[80px] font-extrabold leading-tight">Isaac Adjei</div>
-        <div tw="text-[32px] text-slate-400">Electronic Engineering and Computer Science</div>
-      </div>,
-      { ...size },
-    )
-  }
-
-  const accent = TYPE_COLOUR[post.type] ?? "#6366f1"
-  const typeLabel = post.type.charAt(0).toUpperCase() + post.type.slice(1)
-  const title = post.title.length > 72 ? post.title.slice(0, 69) + "..." : post.title
-  const desc  = post.description.length > 120 ? post.description.slice(0, 117) + "..." : post.description
-
-  return new ImageResponse(
-    <div tw="h-full w-full flex flex-col justify-between bg-slate-950 text-slate-50 p-16">
-      <div tw="flex justify-between items-center">
-        <div
-          tw="flex items-center rounded-full px-4 py-1 text-[22px] font-semibold"
-          style={{ background: `${accent}22`, color: accent, border: `1.5px solid ${accent}55` }}
-        >
-          {typeLabel}
-        </div>
-        <span tw="text-[24px] text-slate-400 tracking-wide">isaacadjei.me</span>
-      </div>
-
-      <div tw="flex flex-col gap-5">
-        <div tw="text-[58px] font-extrabold leading-[1.1] text-slate-50">{title}</div>
-        <div tw="text-[28px] text-slate-400 leading-snug">{desc}</div>
-      </div>
-
-      <div tw="flex justify-between items-center text-[24px] text-slate-500">
-        <span>{formatDate(post.date)}</span>
-        <span>{post.readingTime} min read</span>
-      </div>
-    </div>,
-    { ...size },
-  )
+  const cover = post.cover_image ? await coverShareJpeg(post.cover_image) : null
+  if (cover) return jpegResponse(cover)
+  return titleCard(post.title, post.description)
 }

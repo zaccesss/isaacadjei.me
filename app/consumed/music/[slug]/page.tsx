@@ -8,7 +8,7 @@ import { consumedSlug, normTag } from "@/lib/content/tags"
 import ShareButton from "@/components/shared/ShareButton"
 import { ConsumedPrevNext } from "@/components/consumed/ConsumedPrevNext"
 import { TAG_LINK_CLASS } from "@/components/shared/lists/Tag"
-import { sameShareImage } from "@/lib/content/share-image"
+import { sharePage } from "@/lib/content/share-image"
 
 type Artist = (typeof artists)[number]
 
@@ -39,13 +39,12 @@ export async function generateMetadata({
   const { slug } = await params
   const artist = findArtist(slug)
   if (!artist) return { title: "Not found" }
-  return sameShareImage({
+  return sharePage({
     title: `Consumed | ${artist.name}`,
     description: artist.note,
     alternates: { canonical: `https://isaacadjei.me/consumed/music/${slug}` },
     openGraph: {
       title: `Consumed | ${artist.name}`,
-      images: [`/api/og?title=${encodeURIComponent(artist.name)}&description=${encodeURIComponent(artist.note)}`],
     },
   })
 }

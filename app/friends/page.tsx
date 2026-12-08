@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { ArrowUpRight } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { FRIENDS, type Friend } from "@/lib/content/friends"
@@ -10,14 +12,11 @@ import { Suspense } from "react"
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Friends",
   description: "Personal websites of people I know online. Part of the /friends project.",
   alternates: { canonical: "https://isaacadjei.me/friends" },
-  openGraph: {
-    images: ["/api/og?title=Friends&description=Personal%20websites%20of%20people%20I%20know%20online%2E"],
-  },
-}
+}, { image: pageCard("/friends") })
 
 const link = "body-link"
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
@@ -13,16 +15,13 @@ import {
 import { FaGithub as Github } from "react-icons/fa6"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Support",
   description: "Where to get help on my projects and this website: discussions, an issue, my support email or my contact page.",
   alternates: {
     canonical: "https://isaacadjei.me/support",
   },
-  openGraph: {
-    images: ["/api/og?title=Support&description=Where%20to%20get%20help%20on%20my%20projects%20and%20this%20website%2E"],
-  },
-}
+}, { image: pageCard("/support") })
 
 export default function SupportPage() {
   return (

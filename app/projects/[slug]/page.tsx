@@ -5,7 +5,7 @@ import { supabase } from "@/lib/core/supabase"
 import ProjectDetail from "@/components/projects/ProjectDetail"
 import { highlightBlocks } from "@/lib/content/highlight"
 import { latestRelease } from "@/lib/integrations/github-releases"
-import { sameShareImage } from "@/lib/content/share-image"
+import { routeShareImage, sharePage } from "@/lib/content/share-image"
 
 export const revalidate = 86400
 
@@ -25,20 +25,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = projects.find((p) => p.id === slug)
   if (!project) return {}
-  const image = project.cover
-    ? `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://isaacadjei.me"}${project.cover}`
-    : `/api/og?title=${encodeURIComponent(project.title)}&description=${encodeURIComponent(project.description)}`
-  return sameShareImage({
-    title: `Project | ${project.title}`,
-    description: project.description,
-    alternates: {
-      canonical: `https://isaacadjei.me/projects/${slug}`,
-    },
-    openGraph: {
+  const alt = project.cover ? `Cover picture of ${project.title}` : `${project.title}, a project by Isaac Adjei`
+  return sharePage(
+    {
       title: `Project | ${project.title}`,
-      images: [image],
+      description: project.description,
+      alternates: {
+        canonical: `https://isaacadjei.me/projects/${slug}`,
+      },
+      openGraph: {
+        title: `Project | ${project.title}`,
+      },
     },
-  })
+    { image: routeShareImage(`/projects/${slug}`, alt, Boolean(project.cover)) },
+  )
 }
 
 export default async function ProjectPage({ params }: Props) {

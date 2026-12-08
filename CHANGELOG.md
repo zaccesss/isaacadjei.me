@@ -2,6 +2,18 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.137.3] - 2026-12-07
+
+### Changed
+
+- Every page shares its own title card again, drawn once so previews load straight away
+- The CV to download is updated with recent open source work
+- The student rep post has a new section on what came of the feedback
+
+### Fixed
+
+- Links shared on LinkedIn, WhatsApp, Substack and other apps show the right page with a clear preview picture, where some fell back to the homepage
+
 ## [2.137.2] - 2026-12-07
 
 ### Changed

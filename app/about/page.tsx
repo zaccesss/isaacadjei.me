@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { education } from "@/data/education"
 import { renderInline } from "@/components/shared/markdown/ContentBlocks"
@@ -11,16 +13,13 @@ import PageHeader from "@/components/layout/PageHeader"
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "About",
   description: "Isaac Adjei grew up in Ghana, studied engineering at Stanmore College and now studies Electronic Engineering and Computer Science at Aston.",
   alternates: {
     canonical: "https://isaacadjei.me/about",
   },
-  openGraph: {
-    images: ["/api/og?title=About%20Isaac%20Adjei&description=My%20story%2C%20education%20and%20involvement%2E"],
-  },
-}
+}, { image: pageCard("/about") })
 
 const interestGroups = [
   { title: "Engineering", items: ["Embedded systems and firmware", "PCB and circuit design", "IoT and predictive maintenance", "Drones and robotics", "Digital design and FPGAs"] },

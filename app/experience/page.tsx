@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Download } from "lucide-react"
 import { experiences, isExperienceVisible, type Experience } from "@/data/experience"
@@ -8,16 +10,13 @@ import PageHeader from "@/components/layout/PageHeader"
 
 export const revalidate = 86400
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Experience",
   description: "My work experience, leadership roles, ventures and volunteering.",
   alternates: {
     canonical: "https://isaacadjei.me/experience",
   },
-  openGraph: {
-    images: ["/api/og?title=Experience&description=My%20work%20experience%2C%20leadership%20roles%2C%20ventures%20and%20volunteering%2E"],
-  },
-}
+}, { image: pageCard("/experience") })
 
 const leadershipIds = ["aston-school-rep", "aston-student-rep", "ces-treasurer"]
 const volunteeringIds = ["targetjobs-judge", "cancer-research-volunteer"]

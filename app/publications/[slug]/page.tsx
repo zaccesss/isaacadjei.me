@@ -10,7 +10,7 @@ import { CHIP_CLASS, LABEL_CLASS } from "@/components/shared/lists/Tag"
 import { citationStyles, highwireDate, zenodoRecordId } from "@/data/respub/cite"
 import CitationPicker from "@/components/respub/CitationPicker"
 import ZenodoStats from "@/components/respub/ZenodoStats"
-import { sameShareImage } from "@/lib/content/share-image"
+import { routeShareImage, sharePage } from "@/lib/content/share-image"
 
 const SITE = "https://isaacadjei.me"
 
@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   const description = pub.abstract ?? `${pub.venue}, ${pub.year}`
 
-  return sameShareImage({
+  return sharePage({
     title: `Publications | ${pub.title}`,
     description,
     alternates: {
@@ -46,7 +46,6 @@ export async function generateMetadata({
     },
     openGraph: {
       title: `Publications | ${pub.title}`,
-      images: [`/api/og?title=${encodeURIComponent(pub.title)}&description=${encodeURIComponent(description)}`],
     },
     other: {
       citation_title: pub.title,
@@ -56,7 +55,7 @@ export async function generateMetadata({
       citation_publisher: pub.venue,
       ...(pub.pdfUrl ? { citation_pdf_url: pub.pdfUrl.startsWith("http") ? pub.pdfUrl : `${SITE}${pub.pdfUrl}` } : {}),
     },
-  })
+  }, { image: routeShareImage(`/publications/${slug}`, `Title card: ${pub.title}`, false) })
 }
 
 export default async function PublicationSlugPage({

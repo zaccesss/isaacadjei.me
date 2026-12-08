@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { feedAlternates } from "@/lib/content/feeds"
 import { Suspense } from "react"
 import BlogContent from "../BlogContent"
@@ -6,14 +8,11 @@ import { getArchivedPosts, toCard } from "@/data/blog"
 
 export const revalidate = 604800
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Blog archive",
   description: "Older posts from the blog, kept at their original addresses.",
   alternates: { canonical: "https://isaacadjei.me/blog/archive", types: feedAlternates("blog", "all") },
-  openGraph: {
-    images: ["/api/og?title=Blog%20archive%20%7C%20Isaac%20Adjei&description=Older%20posts%20from%20the%20blog%2C%20kept%20at%20their%20original%20addresses."],
-  },
-}
+}, { image: pageCard("/blog/archive") })
 
 export default function BlogArchivePage() {
   const archived = getArchivedPosts().map(toCard)

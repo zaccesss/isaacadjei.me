@@ -1,16 +1,17 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Download } from "lucide-react"
 import CopyText from "@/components/bio/CopyText"
 import PageHeader from "@/components/layout/PageHeader"
 import { socialLinks } from "@/data/social"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Bio and headshot",
   description: "A short bio, a longer one and a headshot of Isaac Adjei, for event programmes, publications and introductions.",
   alternates: { canonical: "https://isaacadjei.me/bio" },
-  openGraph: { images: ["/api/og?title=Bio%20and%20headshot&description=Wording%20and%20a%20photo%20for%20programmes%2C%20publications%20and%20introductions."] },
-}
+}, { image: pageCard("/bio") })
 
 const SHORT =
   "Isaac Adjei is an Electronic Engineering and Computer Science student at Aston University. He designs circuit boards, writes the firmware and software that run on them, builds accessible tools and contributes to open source."

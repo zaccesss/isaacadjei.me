@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import WakatimeStats from "@/components/lab/WakatimeStats"
 import { StatsPageHeader } from "@/components/stats/StatsPageHeader"
 import { CodingMore } from "@/components/stats/StatsCharts"
@@ -7,16 +9,13 @@ import { getMilestones } from "@/lib/stats/stats-milestones"
 import { RecordsRow, SoundtrackCard } from "@/components/stats/StatsExtras"
 import { AnalyticsPeriodProvider, PeriodSelector } from "@/components/analytics"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Coding Stats",
   description: "My WakaTime coding stats - daily trend, languages, projects, editors and when I actually code.",
   alternates: {
     canonical: "https://isaacadjei.me/stats/coding",
   },
-  openGraph: {
-    images: ["/api/og?title=Coding%20Stats&description=My%20WakaTime%20coding%20stats%20-%20languages%2C%20projects%2C%20editors%20and%20when%20I%20actually%20code."],
-  },
-}
+}, { image: pageCard("/stats/coding") })
 
 export const revalidate = 3600
 

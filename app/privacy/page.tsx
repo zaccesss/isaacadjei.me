@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import Link from "next/link"
 import { Separator } from "@/components/ui/separator"
 import PageHeader from "@/components/layout/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Privacy Policy",
   description:
     "Privacy Policy and legal terms for isaacadjei.me. How this site handles data, intellectual property, cookies and analytics.",
@@ -13,14 +15,10 @@ export const metadata: Metadata = {
   robots: {
     index: false,
   },
-  openGraph: {
-    images: ["/api/og?title=Privacy%20Policy&description=How%20this%20site%20handles%20data%2C%20cookies%20and%20analytics%2E"],
-  },
   twitter: {
     card: "summary_large_image",
-    images: ["/api/og?title=Privacy%20Policy&description=How%20this%20site%20handles%20data%2C%20cookies%20and%20analytics%2E"],
   },
-}
+}, { image: pageCard("/privacy") })
 
 function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   return (

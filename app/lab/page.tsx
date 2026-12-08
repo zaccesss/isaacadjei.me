@@ -1,17 +1,16 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { Suspense } from "react"
 import LabContent, { type LabData } from "./LabContent"
 import { getPublishedPosts } from "@/data/blog"
 import { getPublishedTILEntries } from "@/data/til"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Lab",
   description: "An interactive terminal explorer. Run commands to browse posts, TIL entries, publications and live stats. Try typing help.",
   alternates: { canonical: "https://isaacadjei.me/lab" },
-  openGraph: {
-    images: ["/api/og?title=Lab%20%7C%20Isaac%20Adjei&description=An%20interactive%20terminal%20explorer.%20Try%20typing%20help."],
-  },
-}
+}, { image: pageCard("/lab") })
 
 function labData(): LabData {
   const live = getPublishedPosts()

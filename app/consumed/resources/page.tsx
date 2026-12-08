@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { sharePage } from "@/lib/content/share-image"
+import { pageCard } from "@/lib/content/page-cards"
 import { Suspense } from "react"
 import ResourcesContent from "./ResourcesContent"
 import { resources, consumedTotals } from "@/data/consumed"
@@ -6,14 +8,11 @@ import { consumedItemsForPage } from "@/data/consumed/summary"
 
 export const revalidate = 604800
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sharePage({
   title: "Resources",
   description: "Websites, tools, documentation and learning platforms worth returning to when studying, building or debugging.",
   alternates: { canonical: "https://isaacadjei.me/consumed/resources" },
-  openGraph: {
-    images: ["/api/og?title=Resources%20%7C%20Consumed&description=Websites%2C%20tools%20and%20learning%20platforms%20worth%20returning%20to."],
-  },
-}
+}, { image: pageCard("/consumed/resources") })
 
 export default function ResourcesPage() {
   return (
