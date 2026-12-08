@@ -109,7 +109,7 @@ export default function WakatimeStats() {
     const total = items.reduce((a, i) => a + i.total_seconds, 0) || 1
     return items.map((i) => ({ name: i.name, value: Math.round((i.total_seconds / total) * 1000) / 10 }))
   }
-  const share = (v: number) => `${v}%`
+  const share = (v: number) => `${Math.round(v * 10) / 10}%`
   const languages = parts(stats?.languages ?? [])
   const projects = parts(stats?.projects ?? [])
   const editors = parts(stats?.editors ?? [])

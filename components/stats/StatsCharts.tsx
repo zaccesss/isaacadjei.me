@@ -28,7 +28,7 @@ function unitOf(c: PublicStats["coding"]) {
   return c.unit === "%" ? { fmt: pct, word: "per cent", head: "Share", lead: "share of time" } : { fmt: h, word: "hours", head: "Hours", lead: "hours" }
 }
 const signed = (v: number) => `${v > 0 ? "+" : ""}${v}%`
-const pct = (v: number) => `${v}%`
+const pct = (v: number) => `${Math.round(v * 10) / 10}%`
 const count = (v: number) => v.toLocaleString("en-GB")
 
 const PIE_PARTS = 6
