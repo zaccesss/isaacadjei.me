@@ -24,6 +24,9 @@ import {
 type Content = ReturnType<typeof getContentStats>
 type Named = { name: string; value: number }
 const h = (v: number) => `${v} h`
+function unitOf(c: PublicStats["coding"]) {
+  return c.unit === "%" ? { fmt: pct, word: "per cent", head: "Share", lead: "share of time" } : { fmt: h, word: "hours", head: "Hours", lead: "hours" }
+}
 const signed = (v: number) => `${v > 0 ? "+" : ""}${v}%`
 const pct = (v: number) => `${v}%`
 const count = (v: number) => v.toLocaleString("en-GB")
@@ -103,6 +106,7 @@ export function CodingMore({ s, milestones = [], afterTiles }: { s: PublicStats;
   if (empty(c.totalHours)) return nothingYet("coding")
   const daily = c.daily.map((d) => d.value)
   const soFar = yearToDate(c.daily)
+  const u = unitOf(c)
   return (
     <div className="space-y-4">
       <Tiles>
@@ -119,11 +123,11 @@ export function CodingMore({ s, milestones = [], afterTiles }: { s: PublicStats;
             <CalendarHeatmap data={c.daily} valueLabel="hours" valueFormatter={h} />
           </Card>
         )}
-        <Card title="Which days I code" note="hours by weekday" alt={weekdaySummary(c.weekdays, "hours")} table={tableOf(c.weekdays, ["Weekday", "Hours"])}>
-          <Radar colour={AREA_COLOUR.coding} data={c.weekdays} dataKey="value" nameKey="name" height={240} valueFormatter={h} />
+        <Card title="Which days I code" note={`${u.lead} by weekday`} alt={weekdaySummary(c.weekdays, u.word)} table={tableOf(c.weekdays, ["Weekday", u.head])}>
+          <Radar colour={AREA_COLOUR.coding} data={c.weekdays} dataKey="value" nameKey="name" height={240} valueFormatter={u.fmt} />
         </Card>
-        <Card title="Editors" note="share of time" alt={topSummary(c.editors, "hours")} table={foldedTable(c.editors, ["Editor", "Hours"], h)}>
-          <PieChart data={c.editors} valueFormatter={h} centreLabel="Hours" />
+        <Card title="Editors" note="share of time" alt={topSummary(c.editors, u.word)} table={foldedTable(c.editors, ["Editor", u.head], u.fmt)}>
+          <PieChart data={c.editors} valueFormatter={u.fmt} centreLabel={u.head} />
         </Card>
         {daily.length > 0 && (
           <Card title="How long my coding days are" note="days by hours coded, days I coded only" alt={spreadSummary(daily, "hours", "days I coded")}>
@@ -136,13 +140,13 @@ export function CodingMore({ s, milestones = [], afterTiles }: { s: PublicStats;
           </Card>
         )}
         {c.projects.length > 0 && (
-          <Card title="Public projects I work on" note="hours, public repositories only" alt={topSummary(c.projects, "hours")} table={tableOf(c.projects, ["Project", "Hours"])}>
-            <BarChart colour={AREA_COLOUR.coding} data={c.projects} dataKey="value" xKey="name" height={220} valueFormatter={h} name="Hours" />
+          <Card title="Public projects I work on" note={`${u.lead}, public repositories only`} alt={topSummary(c.projects, u.word)} table={tableOf(c.projects, ["Project", u.head])}>
+            <BarChart colour={AREA_COLOUR.coding} data={c.projects} dataKey="value" xKey="name" height={220} valueFormatter={u.fmt} name={u.head} />
           </Card>
         )}
         {c.systems.length > 0 && (
-          <Card title="Where I code" note="hours by operating system" alt={topSummary(c.systems, "hours")}>
-            <PieChart data={c.systems} valueFormatter={h} centreLabel="Hours" />
+          <Card title="Where I code" note={`${u.lead} by operating system`} alt={topSummary(c.systems, u.word)}>
+            <PieChart data={c.systems} valueFormatter={u.fmt} centreLabel={u.head} />
           </Card>
         )}
       </Grid>
@@ -153,19 +157,20 @@ export function CodingMore({ s, milestones = [], afterTiles }: { s: PublicStats;
 export function CodingLanguages({ s }: { s: PublicStats }) {
   const c = s.coding
   if (c.languages.length === 0) return null
+  const u = unitOf(c)
   const months = riverToStack(c.languageMonths, (iso) => monthName(iso.slice(0, 7)))
   return (
     <>
-      <Card title="Languages" note="hours in code, docs and config left out" wide={c.languageGroups.length === 0} alt={topSummary(c.languages, "hours")} table={tableOf(c.languages, ["Language", "Hours"])}>
-        <Treemap data={c.languages} height={240} valueFormatter={h} />
+      <Card title="Languages" note={`${u.lead} in code, docs and config left out`} wide={c.languageGroups.length === 0} alt={topSummary(c.languages, u.word)} table={tableOf(c.languages, ["Language", u.head])}>
+        <Treemap data={c.languages} height={240} valueFormatter={u.fmt} />
       </Card>
       {c.languageGroups.length > 0 && (
-        <Card title="What the languages are for" note="hours, inner ring is the kind" alt={topSummary(treeTotals(c.languageGroups), "hours")} table={treeTable(c.languageGroups, ["Kind", "Language", "Hours"], h)}>
+        <Card title="What the languages are for" note={`${u.lead}, inner ring is the kind`} alt={topSummary(treeTotals(c.languageGroups), u.word)} table={treeTable(c.languageGroups, ["Kind", "Language", u.head], u.fmt)}>
           <Sunburst data={c.languageGroups} height={240} />
         </Card>
       )}
       {c.languageMonths.length > 0 && (
-        <Card title="How my languages shift" note="hours per month, top six" wide alt={totalsSummary(months.data, months.series, "hours")} table={seriesTable(months.data, "Month", months.series)}>
+        <Card title="How my languages shift" note={c.unit === "%" ? "share of each month, top six" : "hours per month, top six"} wide alt={c.unit === "%" ? "Each month's code split between the six languages I use most." : totalsSummary(months.data, months.series, "hours")} table={seriesTable(months.data, "Month", months.series)}>
           <LanguageRiver data={c.languageMonths} />
         </Card>
       )}
@@ -201,6 +206,7 @@ export function CodingPatterns({ s, milestones = [] }: { s: PublicStats; milesto
   const markers = placeOnMonths(milestones, c.months.map((m) => m.name))
   const months = relabel(c.months, monthName)
   const hours = c.hourOfDay.map((x) => x.value)
+  const u = unitOf(c)
   return (
     <>
       <Card title="Hours by month" note={markers.length ? "last 12 months, numbered lines are launches" : "last 12 months"} alt={rangeSummary(months, "hours")} table={tableOf(months, ["Month", "Hours"])}>
@@ -208,8 +214,8 @@ export function CodingPatterns({ s, milestones = [] }: { s: PublicStats; milesto
           <LineChart colour={AREA_COLOUR.coding} data={months} dataKey="value" xKey="name" height={200} dots valueFormatter={h} name="Hours" />
         </ChartMarkers>
       </Card>
-      <Card title="My coding clock" note="hours by hour of the day, London time">
-        <RadialClock hours={hours} height={240} valueFormatter={h} />
+      <Card title="My coding clock" note={`${u.lead} by hour of the day, London time`}>
+        <RadialClock hours={hours} height={240} valueFormatter={u.fmt} />
       </Card>
     </>
   )

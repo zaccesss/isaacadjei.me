@@ -10,3 +10,14 @@ export async function readAll<T>(table: string, columns: string, since: { column
   )
   return parts.flatMap((p) => (p.data as T[] | null) ?? [])
 }
+
+export async function readPaged<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>, max = 200_000): Promise<T[]> {
+  const out: T[] = []
+  for (let from = 0; from < max; from += 1000) {
+    const { data, error } = await page(from, from + 999)
+    if (error || !data) break
+    out.push(...data)
+    if (data.length < 1000) break
+  }
+  return out
+}

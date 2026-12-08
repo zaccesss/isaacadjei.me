@@ -105,14 +105,18 @@ export default function WakatimeStats() {
   const hourSeconds = Array.from({ length: 24 }, (_, h) => stats?.hourlyTotals.find((d) => d.hour === h)?.seconds ?? 0)
   const hourData = hourSeconds.map((seconds, h) => ({ name: String(h).padStart(2, "0"), seconds }))
 
-  const parts = (items: { name: string; total_seconds: number }[]) => items.map((i) => ({ name: i.name, value: i.total_seconds }))
+  const parts = (items: { name: string; total_seconds: number }[]) => {
+    const total = items.reduce((a, i) => a + i.total_seconds, 0) || 1
+    return items.map((i) => ({ name: i.name, value: Math.round((i.total_seconds / total) * 1000) / 10 }))
+  }
+  const share = (v: number) => `${v}%`
   const languages = parts(stats?.languages ?? [])
   const projects = parts(stats?.projects ?? [])
   const editors = parts(stats?.editors ?? [])
   const hasHours = hourSeconds.some((v) => v > 0)
   const hasLanguages = languages.length > 0
   const partsTable = (rows: { name: string; value: number }[], first: string) =>
-    rows.length > PIE_PARTS ? { columns: [first, "Time"], rows: rows.map((r) => [r.name, fmt(r.value)]) } : undefined
+    rows.length > PIE_PARTS ? { columns: [first, "Share"], rows: rows.map((r) => [r.name, share(r.value)]) } : undefined
 
   return (
     <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-5 space-y-6">
@@ -183,7 +187,7 @@ export default function WakatimeStats() {
 
             {hasLanguages && (
               <ChartFrame className={hasHours ? undefined : "md:col-span-2"} id="waka-languages" title="Languages" unit="share of time" table={partsTable(languages, "Language")}>
-                <PieChart data={languages} maxSlices={PIE_PARTS} valueFormatter={fmt} centreLabel="Coded" />
+                <PieChart data={languages} maxSlices={PIE_PARTS} valueFormatter={share} centreLabel="Share" />
               </ChartFrame>
             )}
 
@@ -200,13 +204,13 @@ export default function WakatimeStats() {
 
             {projects.length > 0 && (
               <ChartFrame id="waka-projects" title="Projects" unit="share of time" table={partsTable(projects, "Project")}>
-                <PieChart data={projects} maxSlices={PIE_PARTS} valueFormatter={fmt} centreLabel="Coded" />
+                <PieChart data={projects} maxSlices={PIE_PARTS} valueFormatter={share} centreLabel="Share" />
               </ChartFrame>
             )}
 
             {editors.length > 0 && (
               <ChartFrame id="waka-editors" title="Editors" unit="share of time" table={partsTable(editors, "Editor")}>
-                <PieChart data={editors} maxSlices={PIE_PARTS} valueFormatter={fmt} centreLabel="Coded" />
+                <PieChart data={editors} maxSlices={PIE_PARTS} valueFormatter={share} centreLabel="Share" />
               </ChartFrame>
             )}
           </div>

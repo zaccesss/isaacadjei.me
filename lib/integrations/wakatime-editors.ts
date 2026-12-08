@@ -46,6 +46,32 @@ export function publicCodingDay<T extends CodingDay>(day: T): T {
   }
 }
 
+const TERMINAL = /terminal|iterm|warp|ghostty|kitty|alacritty|wezterm/i
+
+export function isPublicEditor(name: string): boolean {
+  return !isAiClient(name) && !isNonCodingApp(name) && !TERMINAL.test(name)
+}
+
+export function withoutSiteProject<T extends CodingDay>(day: T, site: string | undefined = process.env.VERCEL_GIT_REPO_SLUG): T {
+  if (!site) return day
+  const projects = day.projects ?? []
+  const own = projects.filter((p) => p.name === site).reduce((a, p) => a + p.total_seconds, 0)
+  if (own <= 0 || day.total_seconds <= 0) return day
+  const rest = Math.max(0, day.total_seconds - own)
+  const share = rest / day.total_seconds
+  const scale = (list?: Slice[] | null) =>
+    list?.map((x) => ({ ...x, total_seconds: x.total_seconds * share })).filter((x) => x.total_seconds > 0) ?? list
+  return {
+    ...day,
+    total_seconds: rest,
+    editors: scale(day.editors),
+    languages: scale(day.languages),
+    projects: projects.filter((p) => p.name !== site),
+    operating_systems: scale(day.operating_systems),
+    hours: day.hours?.map((h) => (h ?? 0) * share) ?? day.hours,
+  }
+}
+
 const SITE_REPOSITORY = process.env.VERCEL_GIT_REPO_SLUG
 const PUBLIC_PROJECTS = new Set([
   "PythonDataScienceHandbook", "accessibility", "ai-policy", "antfu.me", "ardupilot_wiki", "astoncv", "avr-zac",

@@ -2,6 +2,13 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.138.1] - 2026-12-08
+
+### Changed
+
+- The coding stats show languages, editors, projects and the hours of the day as shares, so the spread is easier to read
+- The editor chart lists editors only
+
 ## [2.138.0] - 2026-12-08
 
 ### Changed

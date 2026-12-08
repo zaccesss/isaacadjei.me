@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { dependencyName, publicCodingDay, languageName, publicEditorName, publicProjectName } from "@/lib/integrations/wakatime-editors"
+import { dependencyName, isPublicEditor, publicCodingDay, withoutSiteProject, languageName, publicEditorName, publicProjectName } from "@/lib/integrations/wakatime-editors"
 
 describe("languageName", () => {
   it("relabels Text as Plain text and keeps real languages", () => {
@@ -58,5 +58,40 @@ describe("publicProjectName", () => {
     expect(publicProjectName("git-unlocked")).toBe("git-unlocked")
     expect(publicProjectName("some-private-repo")).toBeNull()
     expect(publicProjectName("Unknown Project")).toBeNull()
+  })
+})
+
+describe("withoutSiteProject", () => {
+  const day = {
+    total_seconds: 1000,
+    editors: [{ name: "VS Code", total_seconds: 1000 }],
+    languages: [{ name: "TypeScript", total_seconds: 800 }, { name: "Python", total_seconds: 200 }],
+    projects: [{ name: "the-site", total_seconds: 750 }, { name: "footprints", total_seconds: 250 }],
+    hours: Array(24).fill(0).map((_, i) => (i === 9 ? 1000 : 0)),
+  }
+
+  it("drops the site's own repository and scales the rest of the day by what is left", () => {
+    const d = withoutSiteProject(day, "the-site")
+    expect(d.total_seconds).toBe(250)
+    expect(d.projects).toEqual([{ name: "footprints", total_seconds: 250 }])
+    expect(d.languages?.map((l) => l.total_seconds)).toEqual([200, 50])
+    expect(d.editors?.[0].total_seconds).toBe(250)
+    expect(d.hours?.[9]).toBe(250)
+  })
+
+  it("leaves a day alone when the site was not worked on or no repository is named", () => {
+    expect(withoutSiteProject(day, "something-else")).toBe(day)
+    expect(withoutSiteProject(day, undefined)).toBe(day)
+  })
+})
+
+describe("isPublicEditor", () => {
+  it("keeps editors and drops AI clients, terminals and chat apps", () => {
+    expect(isPublicEditor("VS Code")).toBe(true)
+    expect(isPublicEditor("Zed")).toBe(true)
+    expect(isPublicEditor("Claude Code")).toBe(false)
+    expect(isPublicEditor("Terminal")).toBe(false)
+    expect(isPublicEditor("iTerm2")).toBe(false)
+    expect(isPublicEditor("Discord")).toBe(false)
   })
 })

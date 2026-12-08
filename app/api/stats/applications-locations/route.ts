@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { cdnCache } from "@/lib/core/cdn-cache"
 import { supabase } from "@/lib/core/supabase"
+import { readPaged } from "@/lib/core/supabase-read-all"
 import { publicApiLimiter, checkRateLimit, getIp } from "@/lib/core/ratelimit"
 import { cityLabel, mergeByLabel, isRemoteLocation } from "@/lib/applications/location-labels"
 
@@ -27,7 +28,7 @@ export async function GET(req: Request) {
     counts.set(location, (counts.get(location) ?? 0) + 1)
   }
 
-  const { data: geocodes } = await supabase.from("location_geocodes").select("location, lat, lng, city, country_code")
+  const geocodes = await readPaged<{ location: string; lat: number | null; lng: number | null; city: string | null; country_code: string | null }>((from, to) => supabase.from("location_geocodes").select("location, lat, lng, city, country_code").order("location").range(from, to))
   const geocodeByLocation = new Map((geocodes ?? []).map((g) => [g.location, g]))
 
   const rawPoints = Array.from(counts.entries())

@@ -47,9 +47,11 @@ export function RecordsRow({ s, show }: { s: PublicStats; show: RecordKey[] }) {
 export function SoundtrackCard({ s }: { s: PublicStats }) {
   const { data, summary } = soundtrack(s)
   if (!summary) return null
+  const share = s.coding.unit === "%"
+  const line = share ? "Coding share" : "Coding hours"
   return (
-    <Card title="Soundtrack to my code" note="plays and coding hours by hour of the day, London time, last year" wide table={seriesTable(data, "Hour", [{ key: "plays", name: "Plays" }, { key: "coding", name: "Coding hours" }])}>
-      <Composed data={data} xKey="name" barKey="plays" lineKey="coding" barName="Plays" lineName="Coding hours" barColour={AREA_COLOUR.listening} lineColour={AREA_COLOUR.coding} lineValueFormatter={(v) => `${v} h`} height={220} />
+    <Card title="Soundtrack to my code" note={`plays and ${share ? "share of coding time" : "coding hours"} by hour of the day, London time, last year`} wide table={seriesTable(data, "Hour", [{ key: "plays", name: "Plays" }, { key: "coding", name: line }])}>
+      <Composed data={data} xKey="name" barKey="plays" lineKey="coding" barName="Plays" lineName={line} barColour={AREA_COLOUR.listening} lineColour={AREA_COLOUR.coding} lineValueFormatter={(v) => (share ? `${v}%` : `${v} h`)} height={220} />
       <p className="mt-2 text-sm text-foreground">{summary}</p>
     </Card>
   )

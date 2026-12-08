@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache"
 import { supabase } from "@/lib/core/supabase"
-import { readAll } from "@/lib/core/supabase-read-all"
-import { publicCodingDay, languageName, publicEditorName, publicProjectName } from "@/lib/integrations/wakatime-editors"
+import { readAll, readPaged } from "@/lib/core/supabase-read-all"
+import { isPublicEditor, publicCodingDay, languageName, publicEditorName, publicProjectName, withoutSiteProject } from "@/lib/integrations/wakatime-editors"
 import { longestRun, isCode, utcHoursToLondon } from "@/lib/stats/stats-helpers"
 import { summarise, sessionMinutes, type GameSessionRow, type PlaytimeRow, type GenreRow, type GamingSummary } from "@/lib/stats/gaming"
 
@@ -11,6 +11,7 @@ export type Week = { name: string; coding: number; gaming: number; plays: number
 export type PublicStats = {
   weeks: Week[]
   coding: {
+    unit: "h" | "%"
     hours30: number
     activeDays30: number
     streak: number
@@ -141,7 +142,8 @@ function activeDayScores(sets: Set<string>[]): { date: string; value: number }[]
   return [...all].map((date) => ({ date, value: sets.filter((s) => s.has(date)).length })).sort((a, b) => a.date.localeCompare(b.date))
 }
 
-async function compute(): Promise<PublicStats> {
+async function compute(scope: "public" | "full"): Promise<PublicStats> {
+  const shares = scope === "public"
   const now = Date.now()
   const iso = (days: number) => new Date(now - days * DAY).toISOString()
   const date = (days: number) => iso(days).slice(0, 10)
@@ -156,11 +158,11 @@ async function compute(): Promise<PublicStats> {
     supabase.from("game_playtime").select("platform, game, minutes, last_played").order("minutes", { ascending: false }).limit(50),
     supabase.from("game_genres").select("game, genres"),
     supabase.from("github_public_contributions_days").select("date, count").gte("date", date(365)),
-    supabase.from("applications").select("location, created_at, type, category").limit(6000),
-    supabase.from("location_geocodes").select("location, country_code"),
+    readPaged<{ location: string | null; created_at: string; type: string | null; category: string | null }>((from, to) => supabase.from("applications").select("location, created_at, type, category").order("id").range(from, to)),
+    readPaged<{ location: string; country_code: string | null }>((from, to) => supabase.from("location_geocodes").select("location, country_code").order("location").range(from, to)),
   ])
 
-  const wakaRows = ((waka.data ?? []) as { date: string; total_seconds: number; languages: { name: string; total_seconds: number }[] | null; editors: { name: string; total_seconds: number }[] | null; hours: number[] | null; projects: { name: string; total_seconds: number }[] | null; operating_systems: { name: string; total_seconds: number }[] | null }[]).map(publicCodingDay)
+  const wakaRows = ((waka.data ?? []) as { date: string; total_seconds: number; languages: { name: string; total_seconds: number }[] | null; editors: { name: string; total_seconds: number }[] | null; hours: number[] | null; projects: { name: string; total_seconds: number }[] | null; operating_systems: { name: string; total_seconds: number }[] | null }[]).map(publicCodingDay).map((d) => (shares ? withoutSiteProject(d) : d))
   const lang = new Map<string, number>()
   const editor = new Map<string, number>()
   const project = new Map<string, number>()
@@ -190,7 +192,7 @@ async function compute(): Promise<PublicStats> {
       const key = `${r.date.slice(0, 7)}|${languageName(l.name)}`
       langMonth.set(key, (langMonth.get(key) ?? 0) + l.total_seconds)
     }
-    for (const e of r.editors ?? []) { const k = publicEditorName(e.name); editor.set(k, (editor.get(k) ?? 0) + e.total_seconds) }
+    for (const e of r.editors ?? []) { if (shares && !isPublicEditor(e.name)) continue; const k = publicEditorName(e.name); editor.set(k, (editor.get(k) ?? 0) + e.total_seconds) }
     for (const pr of r.projects ?? []) { const k = publicProjectName(pr.name); if (k) project.set(k, (project.get(k) ?? 0) + pr.total_seconds) }
     for (const o of r.operating_systems ?? []) system.set(o.name, (system.get(o.name) ?? 0) + o.total_seconds)
     if (r.total_seconds > 0) daily.push({ date: r.date, value: round(r.total_seconds / 3600) })
@@ -201,6 +203,15 @@ async function compute(): Promise<PublicStats> {
   let streak = 0
   for (let cur = new Date(now); activeDates.has(cur.toISOString().slice(0, 10)); cur = new Date(cur.getTime() - DAY)) streak++
   const top = (m: Map<string, number>, n = 8, div = 3600): Named[] => [...m.entries()].map(([name, v]) => ({ name, value: round(v / div) })).sort((a, b) => b.value - a.value).slice(0, n)
+
+  const sum = (values: Iterable<number>) => [...values].reduce((a, v) => a + v, 0)
+  const part = (m: Map<string, number>) => (shares ? sum(m.values()) / 100 || 1 : 3600)
+  const asShares = (m: Map<string, number>) => { const t = sum(m.values()) || 1; return new Map([...m].map(([k, v]) => [k, (v / t) * 100 * 3600])) }
+  const monthShares = (m: Map<string, number>) => {
+    const totals = new Map<string, number>()
+    for (const [k, v] of m) totals.set(k.split("|")[0], (totals.get(k.split("|")[0]) ?? 0) + v)
+    return new Map([...m].map(([k, v]) => [k, (v / (totals.get(k.split("|")[0]) || 1)) * 100 * 3600]))
+  }
 
   const fmtHour = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hour12: false })
   const fmtDay = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short" })
@@ -265,13 +276,13 @@ async function compute(): Promise<PublicStats> {
     if (w != null) weeks[w].github += r.count
   }
 
-  const codeOf = new Map(((geocodes.data ?? []) as { location: string; country_code: string | null }[]).map((g) => [g.location, g.country_code]))
+  const codeOf = new Map((geocodes as { location: string; country_code: string | null }[]).map((g) => [g.location, g.country_code]))
   const names = new Intl.DisplayNames(["en"], { type: "region" })
   const country = new Map<string, number>()
   const appMonth = new Map<string, number>()
   const regionMonth = new Map<string, Map<string, number>>()
   const regionCountry = new Map<string, number>()
-  const appRows = (apps.data ?? []) as { location: string | null; created_at: string; type: string | null; category: string | null }[]
+  const appRows = apps as { location: string | null; created_at: string; type: string | null; category: string | null }[]
   const appType = new Map<string, number>()
   const appCategory = new Map<string, number>()
   let located = 0
@@ -301,16 +312,17 @@ async function compute(): Promise<PublicStats> {
       activeDays30: active30,
       streak,
       totalHours: Math.round(total / 3600),
-      languages: top(lang),
-      editors: top(editor, 6),
-      weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((name, i) => ({ name, value: round(weekday[i] / 3600) })),
+      unit: shares ? "%" : "h",
+      languages: top(lang, 8, part(lang)),
+      editors: top(editor, 6, part(editor)),
+      weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((name, i) => ({ name, value: round(weekday[i] / (shares ? sum(weekday) / 100 || 1 : 3600)) })),
       months: sortedMonths(new Map([...month.entries()].map(([k, v]) => [k, round(v / 3600)]))),
-      hourOfDay: hourOfDay.map((v, h) => ({ name: `${h}`, value: round(v / 3600) })),
-      projects: top(project, 8),
-      systems: top(system, 4),
+      hourOfDay: hourOfDay.map((v, h) => ({ name: `${h}`, value: round(v / (shares ? sum(hourOfDay) / 100 || 1 : 3600)) })),
+      projects: top(project, 8, part(project)),
+      systems: top(system, 4, part(system)),
       daily,
-      languageMonths: languageMonths(langMonth, lang),
-      languageGroups: languageGroups(lang),
+      languageMonths: languageMonths(shares ? monthShares(langMonth) : langMonth, lang),
+      languageGroups: languageGroups(shares ? asShares(lang) : lang),
     },
     music: {
       plays30,
@@ -357,4 +369,5 @@ async function compute(): Promise<PublicStats> {
   }
 }
 
-export const getPublicStats = unstable_cache(compute, ["public-stats-v7"], { revalidate: 3600 })
+export const getPublicStats = unstable_cache(() => compute("public"), ["public-stats-v8"], { revalidate: 3600 })
+export const getFullStats = unstable_cache(() => compute("full"), ["full-stats-v1"], { revalidate: 3600 })
