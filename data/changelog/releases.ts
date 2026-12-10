@@ -10,6 +10,15 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.139.0",
+    date: "2026-12-10",
+    changed: [
+      "The placement guide now covers summer internships and spring weeks too, with the assessment rounds, asking for adjustments and following up",
+      "Two placement notes are now general advice at new addresses. The old links still work",
+      "Small wording updates on the About page and in the student rep post",
+    ],
+  },
+  {
     version: "v2.138.1",
     date: "2026-12-08",
     changed: [

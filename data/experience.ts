@@ -85,7 +85,7 @@ export const experiences: Experience[] = [
     startDate: "Sep 2025",
     endDate: "Present",
     description:
-      "Course representative since 2025: elected for Electronic Engineering and Computer Science, then re-elected in 2026 for more than 100 Year 2 students across Electrical and Electronic Engineering and Electronic Engineering and Computer Science.",
+      "Course representative since 2025: elected for Electronic Engineering and Computer Science, then re-elected in 2026 for more than 100 EEE and EECS students.",
     achievements: [
       "Gather feedback from the cohort and bring it to academic staff through the Staff-Student Liaison Committee (SSLC)",
       "Present student feedback, contribute to discussions on course improvements and agree actions with staff",

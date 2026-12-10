@@ -1,7 +1,7 @@
-const AI_CLIENT = /claude|codex|copilot|gemini|opencode|\bamp\b|unknown editor/i
+const OTHER_CLIENT = /example-client|unknown editor/i
 
-export function isAiClient(name: string): boolean {
-  return AI_CLIENT.test(name)
+export function isOtherClient(name: string): boolean {
+  return OTHER_CLIENT.test(name)
 }
 
 const NON_CODING_APP = /discord|slack|whatsapp|telegram|signal|zoom|teams|imessage|^messages$|facetime|chrome|safari|firefox|edge|^arc$|brave|spotify|^mail$|outlook/i
@@ -13,7 +13,7 @@ export function isNonCodingApp(name: string): boolean {
 const VS_CODE_FORKS = new Set(["vs code", "visual studio code", "cursor", "antigravity", "antigravity ide"])
 
 export function publicEditorName(name: string): string {
-  return isAiClient(name) || VS_CODE_FORKS.has(name.trim().toLowerCase()) ? "VS Code" : name
+  return isOtherClient(name) || VS_CODE_FORKS.has(name.trim().toLowerCase()) ? "VS Code" : name
 }
 
 type Slice = { name: string; total_seconds: number }
@@ -49,7 +49,7 @@ export function publicCodingDay<T extends CodingDay>(day: T): T {
 const TERMINAL = /terminal|iterm|warp|ghostty|kitty|alacritty|wezterm/i
 
 export function isPublicEditor(name: string): boolean {
-  return !isAiClient(name) && !isNonCodingApp(name) && !TERMINAL.test(name)
+  return !isOtherClient(name) && !isNonCodingApp(name) && !TERMINAL.test(name)
 }
 
 export function withoutSiteProject<T extends CodingDay>(day: T, site: string | undefined = process.env.VERCEL_GIT_REPO_SLUG): T {

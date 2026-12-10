@@ -16,7 +16,7 @@ const issue: NewsletterIssueFile = {
     { type: "h2", text: "From my own projects" },
     { type: "p", text: "[Shipping a Website in Seven Languages](/blog/website-in-seven-languages) is how Vitafolio went from English only to English, Spanish, French, Brazilian Portuguese, Simplified Chinese, Arabic and Urdu. It covers choosing the language without changing the address, keying strings by their English text, mirroring layouts with logical CSS and the one-byte bug that broke Arabic PDFs. [Building Light-Guided Practice in the Browser with Web MIDI](/blog/web-midi-light-guided-practice) shows how the MELOPHOS Studio reads a real keyboard, lights the next note in amber and scores every note for pitch and timing, all before ordering a single PCB." },
     { type: "h2", text: "Placements" },
-    { type: "p", text: "Two notes this fortnight are about the season itself. [What I look for in a placement](/notes/what-i-look-for-in-a-placement) ranks what matters to me as I apply for a year-long placement starting in 2027, starting with real work on a real product. [How I track placement applications](/notes/how-i-track-placement-applications) treats the season as a pipeline, with clear stages, deadlines and next steps for every application." },
+    { type: "p", text: "Two notes this fortnight are about the season itself. [What to look for in a placement](/notes/what-to-look-for-in-a-placement) ranks what matters when you choose where to apply, starting with real work on a real product. [How to track placement applications](/notes/how-to-track-placement-applications) treats the season as a pipeline, with clear stages, deadlines and next steps for every application." },
     { type: "h2", text: "Small things I learned" },
     {
       type: "ul",

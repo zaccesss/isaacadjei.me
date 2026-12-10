@@ -2,6 +2,14 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.139.0] - 2026-12-10
+
+### Changed
+
+- The placement guide now covers summer internships and spring weeks too, with the assessment rounds, asking for adjustments and following up
+- Two placement notes are now general advice at new addresses. The old links still work
+- Small wording updates on the About page and in the student rep post
+
 ## [2.138.1] - 2026-12-08
 
 ### Changed

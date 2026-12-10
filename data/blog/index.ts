@@ -112,6 +112,7 @@ import _63 from "./posts/small-multiples-charts"
 import _64 from "./posts/how-lithium-ion-batteries-work"
 import _65 from "./posts/year-2038-problem"
 import _66 from "./posts/student-rep-feedback-to-change"
+import _67 from "./posts/engineering-placements-internships-guide"
 import _69 from "./posts/isolation-forest-without-maths"
 import _71 from "./posts/monorepo-read-only-split-repos"
 import _77 from "./posts/sky-animol-screening-invite"
@@ -181,6 +182,7 @@ export const posts: BlogPost[] = [
   _64,
   _65,
   _66,
+  _67,
   _69,
   _71,
   _77,

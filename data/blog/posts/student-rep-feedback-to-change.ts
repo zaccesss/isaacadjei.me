@@ -124,20 +124,11 @@ const _student_rep_feedback_to_change: BlogPost = {
     },
     {
       type: "p",
-      text: "Writing this down helped, because the term had more to show for it than I expected. An anonymous check-in gave the cohort a way to speak without being named. I took the results to the Town Hall with senior staff and to the Staff Student Committee, then reported back to the cohort the same evening.",
+      text: "Writing this down helped, because the term had more to show for it than I expected. An anonymous check-in gave the cohort a way to speak without being named. I took the results to the staff who could act on them, then reported back to the cohort the same evening.",
     },
     {
       type: "p",
-      text: "Not everything has changed. Some of it will take longer than a term, but some of it already has:",
-    },
-    {
-      type: "ul",
-      items: [
-        "Wellbeing support is now signposted to the whole cohort, after students said they did not know where to go.",
-        "Students can book one-to-one feedback on a piece of coursework once marks are out.",
-        "Staff have committed to a more consistent layout for module pages, so material is easier to find.",
-        "Concerns about the timetable are now with the Students' Union and the university's timetabling team, which is the right place for them.",
-      ],
+      text: "Not everything has changed. Some issues were fixed within the term. Others take longer and are now with the teams who can change them.",
     },
     {
       type: "p",

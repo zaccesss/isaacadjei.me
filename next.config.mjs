@@ -46,6 +46,10 @@ const nextConfig = {
       { source: "/notes/world-cup-ai-predictor", destination: "/notes/multi-sport-ai-predictor", permanent: true },
       // the dotfiles project grew into the wider developer environment write-up
       { source: "/projects/dotfiles", destination: "/projects/dev-environment", permanent: true },
+      // the placement guide grew to cover internships and spring weeks. Two placement notes became general advice
+      { source: "/blog/placement-year-guide-engineering-students", destination: "/blog/engineering-placements-internships-guide", permanent: true },
+      { source: "/notes/what-i-look-for-in-a-placement", destination: "/notes/what-to-look-for-in-a-placement", permanent: true },
+      { source: "/notes/how-i-track-placement-applications", destination: "/notes/how-to-track-placement-applications", permanent: true },
       // research and publications were one page at /respub. Publications took a name of its own and research moved to
       // /research, so every link already shared, cited or printed on a CV still lands on the right page
       { source: "/respub", destination: "/publications", permanent: true },

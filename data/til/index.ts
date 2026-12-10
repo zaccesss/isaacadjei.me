@@ -125,6 +125,7 @@ import _86 from "./entries/css-color-mix"
 import _87 from "./entries/mermaid-security-level-strict"
 import _88 from "./entries/flyback-diode-relay-coil"
 import _89 from "./entries/kirchhoffs-current-law"
+import _90 from "./entries/unity-gain-buffer"
 import _100 from "./entries/grub-windows-first-on-fedora"
 import _103 from "./entries/substack-compose-link"
 
@@ -218,6 +219,7 @@ export const tilEntries: TILEntry[] = [
   _87,
   _88,
   _89,
+  _90,
   _100,
   _103,
 ]
