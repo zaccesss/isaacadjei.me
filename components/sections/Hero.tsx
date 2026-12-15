@@ -26,7 +26,7 @@ export default function Hero() {
         open source. I am open to internships, placements and professional opportunities.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <SocialLinks iconSize="h-5 w-5" />
+        <SocialLinks iconSize="h-5 w-5" className="-mx-3" />
         <ArrowLink href="/now">What I am working on now</ArrowLink>
       </div>
     </section>

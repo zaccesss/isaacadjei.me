@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ChevronDown } from "lucide-react"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
 import { feedAlternates } from "@/lib/content/feeds"
@@ -27,15 +28,18 @@ export default async function NewsletterPage() {
       <PageHeader
         title="Newsletter"
         actions={<FeedLink href="/newsletter/feed.xml" label="Newsletter RSS feed" />}
-        description={
-          <>
-            A letter goes out every second Friday, on what I have been building and learning, with everything I published
-            since the last one. A shorter issue goes out on Wednesdays. One week it is Midweek, which looks further out: the world, sport,
-            people and culture. The next week it is Outside, an engineering story from beyond my own work. Each letter
-            links the Wednesday issues again in case you missed one. Every issue is here to read and react to.
-          </>
-        }
+        description="A letter every other Friday about what I have been building and learning, with shorter issues on Wednesdays."
       >
+        <div className="flex flex-wrap items-start gap-x-6">
+          <a href="#recent-issues" className="inline-flex min-h-11 items-center body-link">Browse past issues</a>
+          <details className="group max-w-[60ch]">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
+              What arrives each week?
+              <ChevronDown className="h-4 w-4 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="text-base leading-relaxed">One Wednesday I write Midweek about people, sport and culture. The next I cover an engineering story in Outside. Each Friday letter includes both Wednesday issues and everything I have published since the previous letter.</p>
+          </details>
+        </div>
       </PageHeader>
 
       <SubscribeBox id="subscribe" />

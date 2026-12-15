@@ -2,6 +2,7 @@ export type ChangeEntry = {
   version: string
   date: string
   label?: string
+  feed?: false
   added?: string[]
   changed?: string[]
   fixed?: string[]
@@ -9,6 +10,41 @@ export type ChangeEntry = {
 }
 
 export const releases: ChangeEntry[] = [
+  {
+    version: "v2.140.0",
+    date: "2026-12-15",
+    label: "Changelog search and feeds",
+    added: [
+      "The changelog can be searched and filtered like the blog. Every version also has a page of its own",
+      "A changelog feed, so you can follow changes to the site in any feed reader",
+      "Site search finds changelog releases too",
+      "Tags has an A to Z index and a search you can share as a link",
+      "Recent releases can be filtered by month",
+    ],
+    changed: [
+      "All six feeds share one look, with a button that copies the feed address",
+      "Each feed on the Feeds page has a link of its own, such as /feeds#changelog",
+      "The month filter on every list only offers months that have something in the chosen year",
+      "The changelog page is much smaller, so it loads faster",
+      "The newsletter page is shorter, with the weekly schedule in a drop-down and a link straight to past issues",
+      "On the newsletter page the footer points to the newsletter feed, since the page has its own sign-up box",
+      "The homepage links to the changelog alongside the writing archives",
+      "The feed icon in the header shows when you are on the Feeds page, like the other links",
+      "Larger buttons and links in the list filters, the page controls, the newsletter form and the social links. The social icons still line up with the text above them",
+      "The Consumed page now shows everything in pages, like each category page, so it loads faster",
+      "Every Consumed page shows the same message when nothing matches, with a hint on what to try",
+      "Consumed says Audio everywhere, including the yearly summary and the link back from each entry",
+      "The kinds of change chart on the release stats uses the same colours as the changelog",
+    ],
+    fixed: [
+      "The month filter no longer shifts a post into the wrong month for readers outside the UK",
+      "Release summaries no longer show stray link brackets",
+      "Clearer colour contrast on Consumed videos and the Now page",
+      "Code blocks and wide tables can be scrolled from the keyboard",
+      "Recent releases, the security policy and the stats pages fit small phone screens",
+      "Clearer names for screen readers on Publications, the Lab and the site search box",
+    ],
+  },
   {
     version: "v2.139.0",
     date: "2026-12-10",
@@ -28,6 +64,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.138.0",
+    feed: false,
     date: "2026-12-08",
     changed: [
       "Behind-the-scenes improvements to how the site is run, with nothing new to see on the public pages",
@@ -322,6 +359,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.123.1",
+    feed: false,
     date: "2026-11-13",
     label: "Behind the scenes",
     fixed: [
@@ -621,6 +659,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.106.0",
+    feed: false,
     date: "2026-11-05",
     label: "Behind the scenes",
     changed: [
@@ -639,6 +678,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.104.0",
+    feed: false,
     date: "2026-11-03",
     label: "Behind the scenes",
     fixed: [
@@ -647,6 +687,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.103.1",
+    feed: false,
     date: "2026-11-02",
     label: "Behind the scenes",
     fixed: [
@@ -667,6 +708,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.102.2",
+    feed: false,
     date: "2026-11-02",
     label: "Behind the scenes",
     fixed: [
@@ -719,6 +761,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.100.5",
+    feed: false,
     date: "2026-10-27",
     label: "Behind the scenes",
     fixed: [
@@ -727,6 +770,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.100.4",
+    feed: false,
     date: "2026-10-27",
     label: "Behind the scenes",
     fixed: [
@@ -735,6 +779,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.100.3",
+    feed: false,
     date: "2026-10-27",
     label: "Behind the scenes",
     fixed: [
@@ -743,6 +788,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.100.2",
+    feed: false,
     date: "2026-10-26",
     label: "Behind the scenes",
     fixed: [
@@ -751,6 +797,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.100.1",
+    feed: false,
     date: "2026-10-26",
     label: "Behind the scenes",
     fixed: [
@@ -777,6 +824,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.99.0",
+    feed: false,
     date: "2026-10-23",
     label: "Behind the scenes",
     added: [
@@ -801,6 +849,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.98.0",
+    feed: false,
     date: "2026-10-23",
     label: "Behind the scenes",
     fixed: [
@@ -949,6 +998,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.88.0",
+    feed: false,
     date: "2026-10-18",
     label: "Behind the scenes",
     changed: [
@@ -1229,6 +1279,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.72.2",
+    feed: false,
     date: "2026-10-09",
     label: "Behind the scenes",
     fixed: [
@@ -1237,6 +1288,7 @@ export const releases: ChangeEntry[] = [
   },
   {
     version: "v2.72.1",
+    feed: false,
     date: "2026-10-09",
     label: "Behind the scenes",
     changed: [

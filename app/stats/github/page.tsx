@@ -30,7 +30,7 @@ export default async function StatsGitHubPage() {
           title="GitHub"
           description="A full year of contribution history, top languages and top repos, straight from my GitHub profile."
         >
-          <PeriodSelector />
+          <PeriodSelector className="max-w-full flex-wrap [&_button]:min-h-11 [&_button]:min-w-11" />
         </StatsPageHeader>
         <RecordsRow s={stats} show={["githubWeek"]} />
         <GitHubMonths s={stats} milestones={getMilestones()} />

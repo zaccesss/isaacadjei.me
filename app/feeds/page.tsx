@@ -2,16 +2,16 @@ import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
 import type { LucideIcon } from "lucide-react"
-import { Lightbulb, Newspaper, NotebookPen, PenLine, Rss } from "lucide-react"
+import { History, Lightbulb, Newspaper, NotebookPen, PenLine, Rss } from "lucide-react"
 import { FEEDS, feedAlternates, type FeedInfo } from "@/lib/content/feeds"
 import PageHeader from "@/components/layout/PageHeader"
 
 export const metadata: Metadata = sharePage({
   title: "Feeds",
-  description: "Follow the blog, TIL, notes and newsletter from isaacadjei.me in any RSS or Atom reader.",
+  description: "Follow my writing or the site changelog in your RSS or Atom reader.",
   alternates: {
     canonical: "https://isaacadjei.me/feeds",
-    types: feedAlternates("all", "blog", "til", "notes", "newsletter"),
+    types: feedAlternates(...FEEDS.map((feed) => feed.id)),
   },
 }, { image: pageCard("/feeds") })
 
@@ -20,6 +20,7 @@ const ICONS: Record<FeedInfo["id"], LucideIcon> = {
   til: Lightbulb,
   notes: NotebookPen,
   newsletter: Newspaper,
+  changelog: History,
   all: Rss,
 }
 
@@ -30,9 +31,8 @@ export default function FeedsPage() {
         title="Feeds"
         description={
           <>
-            Follow new writing without social media or an inbox. Paste any feed URL below into a feed reader and new
-            posts show up there as they go live. Every entry also links to its reactions and its comments on this
-            site. On a TIL the second link is a reply.
+            Paste a feed address into your reader to follow my writing. The changelog has its own feed
+            if you want to follow changes to the site.
           </>
         }
       >
@@ -52,7 +52,7 @@ export default function FeedsPage() {
         {FEEDS.map((feed) => {
           const Icon = ICONS[feed.id]
           return (
-            <li key={feed.id}>
+            <li key={feed.id} id={feed.id} className="scroll-mt-24 [&:target>a]:border-primary">
               <a
                 href={feed.href}
                 aria-label={`${feed.title} feed: ${feed.description}`}
@@ -64,9 +64,9 @@ export default function FeedsPage() {
                   </span>
                   <h2 className="text-lg font-semibold group-hover:text-primary transition-colors">{feed.title}</h2>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{feed.description}</p>
-                <p className="mt-auto break-all font-mono text-xs text-muted-foreground">
-                  isaacadjei.me{feed.href}
+                <p className="text-base leading-relaxed">{feed.description}</p>
+                <p className="mt-auto [overflow-wrap:anywhere] font-mono text-[0.8125rem] text-muted-foreground">
+                  isaacadjei.me<wbr />{feed.href}
                 </p>
               </a>
             </li>

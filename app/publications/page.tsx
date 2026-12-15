@@ -73,7 +73,7 @@ export default function PublicationsPage() {
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              <Icon className="h-5 w-5 shrink-0" />
+              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span className="text-primary hover:underline">{label}</span>
             </Link>
           ))}

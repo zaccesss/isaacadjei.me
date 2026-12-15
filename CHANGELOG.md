@@ -2,6 +2,43 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.140.0] - 2026-12-15
+
+_Changelog search and feeds_
+
+### Added
+
+- The changelog can be searched and filtered like the blog. Every version also has a page of its own
+- A changelog feed, so you can follow changes to the site in any feed reader
+- Site search finds changelog releases too
+- Tags has an A to Z index and a search you can share as a link
+- Recent releases can be filtered by month
+
+### Changed
+
+- All six feeds share one look, with a button that copies the feed address
+- Each feed on the Feeds page has a link of its own, such as /feeds#changelog
+- The month filter on every list only offers months that have something in the chosen year
+- The changelog page is much smaller, so it loads faster
+- The newsletter page is shorter, with the weekly schedule in a drop-down and a link straight to past issues
+- On the newsletter page the footer points to the newsletter feed, since the page has its own sign-up box
+- The homepage links to the changelog alongside the writing archives
+- The feed icon in the header shows when you are on the Feeds page, like the other links
+- Larger buttons and links in the list filters, the page controls, the newsletter form and the social links. The social icons still line up with the text above them
+- The Consumed page now shows everything in pages, like each category page, so it loads faster
+- Every Consumed page shows the same message when nothing matches, with a hint on what to try
+- Consumed says Audio everywhere, including the yearly summary and the link back from each entry
+- The kinds of change chart on the release stats uses the same colours as the changelog
+
+### Fixed
+
+- The month filter no longer shifts a post into the wrong month for readers outside the UK
+- Release summaries no longer show stray link brackets
+- Clearer colour contrast on Consumed videos and the Now page
+- Code blocks and wide tables can be scrolled from the keyboard
+- Recent releases, the security policy and the stats pages fit small phone screens
+- Clearer names for screen readers on Publications, the Lab and the site search box
+
 ## [2.139.0] - 2026-12-10
 
 ### Changed

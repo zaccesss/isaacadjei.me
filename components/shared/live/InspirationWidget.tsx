@@ -53,7 +53,7 @@ export default function InspirationWidget() {
             <p className="text-xs text-muted-foreground">- {quote.author}</p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground font-mono animate-pulse">loading quote...</p>
+          <p className="text-sm text-muted-foreground">Loading quote…</p>
         )}
       </div>
 
@@ -77,7 +77,7 @@ export default function InspirationWidget() {
             <p className="text-xs text-muted-foreground">- {bible.reference}</p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground font-mono animate-pulse">loading verse...</p>
+          <p className="text-sm text-muted-foreground">Loading verse…</p>
         )}
       </div>
     </div>

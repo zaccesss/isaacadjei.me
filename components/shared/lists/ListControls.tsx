@@ -55,7 +55,7 @@ export default function ListControls({
   const panelId = `${baseId}-filters`
   const headingId = `${baseId}-filters-heading`
 
-  const visibleGroups = groups.filter((g) => g.options.length > 1)
+  const visibleGroups = groups.filter((g) => g.options.length > 1 || query.getAll(g.key).length > 0)
   const defaultSort = sortOptions[0]
 
   const activeChips = visibleGroups.flatMap((g) =>
@@ -121,7 +121,7 @@ export default function ListControls({
   return (
     <div className={cn("space-y-3", className)}>
       <div className="relative flex items-stretch gap-2">
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             type="search"
@@ -129,7 +129,7 @@ export default function ListControls({
             placeholder={searchPlaceholder}
             value={query.search}
             onChange={(e) => query.setSearch(e.target.value)}
-            className="h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30 sm:h-10"
+            className="h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-base placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
           />
         </div>
         <button
@@ -140,7 +140,7 @@ export default function ListControls({
           aria-haspopup="dialog"
           onClick={() => (open ? close() : openPanel())}
           className={cn(
-            "inline-flex h-11 shrink-0 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors sm:h-10",
+            "inline-flex h-11 shrink-0 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
             activeCount > 0 ? "border-primary text-foreground" : "border-border text-foreground hover:border-foreground/40",
           )}
@@ -177,7 +177,7 @@ export default function ListControls({
                   type="button"
                   onClick={() => close()}
                   aria-label="Close filters"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground sm:h-8 sm:w-8"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -200,7 +200,7 @@ export default function ListControls({
                           placeholder={`Search ${g.label.toLowerCase()}…`}
                           value={optionSearch[g.key] ?? ""}
                           onChange={(e) => setOptionSearch((s) => ({ ...s, [g.key]: e.target.value }))}
-                          className="h-11 w-full rounded-md border border-border bg-background px-3 text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30 sm:h-9"
+                          className="h-11 w-full rounded-md border border-border bg-background px-3 text-base placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         />
                       )}
                       <div className={cn("space-y-0.5", g.kind === "multi" && "max-h-56 overflow-y-auto pr-1")}>
@@ -258,15 +258,15 @@ export default function ListControls({
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
                 <button
                   type="button"
-                  onClick={() => query.clearAll(visibleGroups.map((g) => g.key))}
-                  className="min-h-11 text-sm font-medium text-primary underline underline-offset-2 sm:min-h-8"
+                  onClick={() => query.clearAll(groups.map((g) => g.key))}
+                  className="min-h-11 text-sm font-medium text-primary underline underline-offset-2"
                 >
                   Clear all
                 </button>
                 <button
                   type="button"
                   onClick={() => close()}
-                  className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:min-h-9"
+                  className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                 >
                   Show {countText}
                 </button>
@@ -286,7 +286,7 @@ export default function ListControls({
                 query.update({ [group.key]: query.getAll(group.key).filter((v) => v !== value) })
               }
               aria-label={`Remove ${group.label.toLowerCase()} filter ${label}`}
-              className={cn(CHIP_CLASS, "min-h-11 gap-1 border border-border hover:border-primary focus-visible:outline-2 focus-visible:outline-primary sm:min-h-0")}
+              className={cn(CHIP_CLASS, "min-h-11 gap-1 border border-border hover:border-primary focus-visible:outline-2 focus-visible:outline-primary")}
             >
               <span className="text-muted-foreground">{group.label}:</span> {label}
               <X className="h-3 w-3" aria-hidden="true" />
@@ -297,7 +297,7 @@ export default function ListControls({
               type="button"
               onClick={() => query.update({ sort: null }, { keepPage: true })}
               aria-label={`Remove sort ${SORT_LABELS[query.sort]}`}
-              className={cn(CHIP_CLASS, "min-h-11 gap-1 border border-border hover:border-primary focus-visible:outline-2 focus-visible:outline-primary sm:min-h-0")}
+              className={cn(CHIP_CLASS, "min-h-11 gap-1 border border-border hover:border-primary focus-visible:outline-2 focus-visible:outline-primary")}
             >
               <span className="text-muted-foreground">Sort:</span> {SORT_LABELS[query.sort]}
               <X className="h-3 w-3" aria-hidden="true" />
@@ -305,15 +305,15 @@ export default function ListControls({
           )}
           <button
             type="button"
-            onClick={() => query.clearAll(visibleGroups.map((g) => g.key))}
-            className="min-h-11 px-1 text-xs font-medium text-primary underline underline-offset-2 sm:min-h-0"
+            onClick={() => query.clearAll(groups.map((g) => g.key))}
+            className="min-h-11 px-1 text-xs font-medium text-primary underline underline-offset-2"
           >
             Clear all
           </button>
         </div>
       )}
 
-      <p className="font-mono text-xs text-muted-foreground" aria-live="polite" aria-atomic="true">
+      <p className="text-sm tabular-nums text-muted-foreground" aria-live="polite" aria-atomic="true">
         {countText}
       </p>
     </div>
@@ -332,7 +332,7 @@ interface OptionRowProps {
 
 function OptionRow({ type, name, label, count, chip, checked, onChange }: OptionRowProps) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-sm hover:bg-muted/60 sm:min-h-8">
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-sm hover:bg-muted/60">
       <input
         type={type}
         name={name}
@@ -343,7 +343,7 @@ function OptionRow({ type, name, label, count, chip, checked, onChange }: Option
       <span className="flex-1">
         <span className={cn(chip && CHIP_CLASS, checked && "font-semibold")}>{label}</span>
       </span>
-      {count !== undefined && <span className="font-mono text-xs text-muted-foreground">{count}</span>}
+      {count !== undefined && <span className="text-sm tabular-nums text-muted-foreground">{count}</span>}
     </label>
   )
 }

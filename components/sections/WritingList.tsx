@@ -30,6 +30,7 @@ const ARCHIVES = [
   { href: "/newsletter", label: "Newsletter" },
   { href: "/til", label: "TIL" },
   { href: "/notes", label: "Notes" },
+  { href: "/changelog", label: "Changelog" },
 ]
 
 export default async function WritingList() {
@@ -62,7 +63,7 @@ export default async function WritingList() {
           </li>
         ))}
       </ol>
-      <nav aria-label="Writing archives" className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+      <nav aria-label="Archives" className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
         {ARCHIVES.map((a) => (
           <ArrowLink key={a.href} href={a.href}>{a.label}</ArrowLink>
         ))}

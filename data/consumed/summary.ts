@@ -137,7 +137,7 @@ export type ConsumedYearSummary = {
 }
 
 const PLURAL: Record<ConsumedCategory, string> = {
-  books: "Books", videos: "Videos", podcasts: "Podcasts", articles: "Articles", resources: "Resources", others: "Others",
+  books: "Books", videos: "Videos", podcasts: "Audio", articles: "Articles", resources: "Resources", others: "Others",
 }
 
 export function consumedYearSummary(log: ConsumedLog = LOG): ConsumedYearSummary {

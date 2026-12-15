@@ -31,6 +31,7 @@ export default function Header() {
   const isScrolled = useScrolledPast(10)
   const pathname = usePathname()
   const isHome = pathname === "/"
+  const onFeeds = pathname === "/feeds"
   const { sign, settle } = useSignOnce()
   const { modLabel } = useModKey()
 
@@ -69,9 +70,10 @@ export default function Header() {
           >
             <Search className="h-4 w-4" aria-hidden="true" />
           </Button>
-          <Button asChild variant="ghost" size="icon" className={ICON_TARGET}>
-            <Link href="/feeds" aria-label="RSS feeds" title="RSS feeds">
+          <Button asChild variant="ghost" size="icon" className={cn(ICON_TARGET, onFeeds && "text-primary hover:text-primary")}>
+            <Link href="/feeds" aria-label="RSS feeds" title="RSS feeds" aria-current={onFeeds ? "page" : undefined}>
               <Rss className="h-4 w-4" aria-hidden="true" />
+              {onFeeds && <span aria-hidden="true" className="absolute bottom-1.5 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary" />}
             </Link>
           </Button>
           <ThemeToggle className={ICON_TARGET} />

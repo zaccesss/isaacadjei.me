@@ -20,7 +20,7 @@ export default function StatsWritingPage() {
     <AnalyticsPeriodProvider defaultPeriod="1y">
       <div className="container max-w-3xl py-24 space-y-8">
         <StatsPageHeader title="Writing and projects" description="What I publish, what I write about, what I build and what I read and watch, counted from my own content.">
-          <PeriodSelector />
+          <PeriodSelector className="max-w-full flex-wrap [&_button]:min-h-11 [&_button]:min-w-11" />
         </StatsPageHeader>
         <WritingHistory posts={posts} til={til} projects={projects} notes={notes} issues={issues} consumed={consumed} milestones={getMilestones()} />
       </div>

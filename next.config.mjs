@@ -79,7 +79,8 @@ const nextConfig = {
       })),
       // the feeds are not here: each URL answers with HTML or XML by Accept and Cloudflare ignores Vary, so they are
       // cached on Vercel's CDN instead (feedEdgeCache in lib/content/rss.ts)
-      ...["/robots.txt", "/sitemap.xml"].map((source) => ({
+      // the changelog index for site search is built at deploy and every deploy purges the zone, so it is held here too
+      ...["/robots.txt", "/sitemap.xml", "/changelog/search.json"].map((source) => ({
         source,
         headers: [{ key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
       })),

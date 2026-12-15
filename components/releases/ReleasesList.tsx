@@ -2,7 +2,9 @@
 import Link from "next/link"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
 import { Pagination } from "@/components/shared/lists/Pagination"
-import { countedOptions, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
+import { useDatedQuery } from "@/components/shared/lists/useDatedQuery"
+import { monthOf } from "@/lib/content/archive-dates"
+import { countedOptions, yearOptions } from "@/components/shared/lists/useListQuery"
 
 export type ReleaseRow = {
   id: string
@@ -29,15 +31,15 @@ const link = "inline-flex min-h-11 items-center underline-offset-2 hover:underli
 const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
 export default function ReleasesList({ rows, showProjects = true }: { rows: ReleaseRow[]; showProjects?: boolean }) {
-  const query = useListQuery("newest")
+  const { query, year, month, choices } = useDatedQuery(rows.map(r => r.month))
   const projects = query.getAll("project")
-  const year = query.get("year")
   const kind = query.get("kind")
   const terms = query.search.toLowerCase().trim().split(/\s+/).filter(Boolean)
 
   const matches = rows
     .filter((r) => projects.length === 0 || projects.includes(r.name))
     .filter((r) => !year || String(r.year) === year)
+    .filter((r) => !month || monthOf(r.month) === month)
     .filter((r) => !kind || slug(r.kind) === kind)
     .filter((r) => {
       if (terms.length === 0) return true
@@ -62,6 +64,7 @@ export default function ReleasesList({ rows, showProjects = true }: { rows: Rele
     ...(showProjects ? [{ key: "project", label: "Projects", kind: "multi" as const, options: countedOptions(rows.map((r) => r.name)) }] : []),
     { key: "kind", label: "Kind", kind: "single", options: kinds.map((k) => ({ value: slug(k), label: k, count: rows.filter((r) => r.kind === k).length })) },
     { key: "year", label: "Year", kind: "single", options: yearOptions(rows.map((r) => r.year)) },
+    { key: "month", label: "Month", kind: "single", options: choices },
   ]
 
   return (
@@ -83,7 +86,7 @@ export default function ReleasesList({ rows, showProjects = true }: { rows: Rele
             <h2 id={`month-${g.month}`} className="scroll-mt-24 text-sm font-semibold text-muted-foreground">{g.name}</h2>
             <ul>
               {g.rows.map((r) => (
-                <li key={r.id} className="flex items-start gap-4 py-4">
+                <li key={r.id} className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-4 py-4 [overflow-wrap:anywhere] sm:grid-cols-[3rem_minmax(0,1fr)_auto]">
                   <img src={`https://github.com/${r.owner}.png?size=96`} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded-lg border border-border bg-muted" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm leading-none text-muted-foreground">{r.owner}/</p>
@@ -97,7 +100,7 @@ export default function ReleasesList({ rows, showProjects = true }: { rows: Rele
                     )}
                     {r.summary && <p className="line-clamp-2 max-w-[60ch] text-sm leading-snug text-muted-foreground">{r.summary}</p>}
                   </div>
-                  <div className="shrink-0 text-right">
+                  <div className="col-start-2 min-w-0 sm:col-start-3 sm:text-right">
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className={`${link} font-mono text-base font-semibold text-foreground`}>
                       {r.tag.slice(0, r.from)}
                       {r.from < r.tag.length && <span className="rounded bg-primary/10 px-0.5 text-primary">{r.tag.slice(r.from)}</span>}
@@ -116,6 +119,7 @@ export default function ReleasesList({ rows, showProjects = true }: { rows: Rele
       </div>
 
       <Pagination
+        publicList
         page={page}
         totalPages={totalPages}
         onChange={query.setPage}

@@ -159,6 +159,11 @@ export function releaseSummary(notes: string): string | undefined {
     .replace(/^\s*#{1,6} .*$/gm, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/^\s*[-*] /gm, " ")
+    // a Markdown link keeps its words. Notes can arrive cut short, so a link missing its address or its closing
+    // bracket loses the brackets too rather than showing "[Zacess Themes 1.2.0]" on the page
+    .replace(/!\[[^\]]*\]\([^)]*\)?/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)?/g, "$1")
+    .replace(/\[([^\]]+)\]/g, "$1")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
     .replace(/[`*_]/g, "")
     .replace(/\s+/g, " ")

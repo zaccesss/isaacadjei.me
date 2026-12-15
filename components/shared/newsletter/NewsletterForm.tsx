@@ -55,17 +55,18 @@ export default function NewsletterForm({ variant = "default" }: NewsletterFormPr
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 w-full max-w-sm">
         <input
           type="email"
+          aria-label="Email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="your@email.com"
           required
           disabled={state === "loading"}
-          className="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+          className="min-h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-primary disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={state === "loading"}
-          className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 whitespace-nowrap"
+          className="min-h-11 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 whitespace-nowrap"
         >
           {state === "loading" ? "Subscribing..." : "Subscribe"}
         </button>
@@ -81,17 +82,18 @@ export default function NewsletterForm({ variant = "default" }: NewsletterFormPr
       <div className="flex flex-col sm:flex-row gap-2">
         <input
           type="email"
+          aria-label="Email address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="your@email.com"
           required
           disabled={state === "loading"}
-          className="flex-1 rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
+          className="min-h-11 min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-primary disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={state === "loading"}
-          className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 whitespace-nowrap"
+          className="min-h-11 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50 whitespace-nowrap"
         >
           {state === "loading" ? "Subscribing..." : "Subscribe"}
         </button>

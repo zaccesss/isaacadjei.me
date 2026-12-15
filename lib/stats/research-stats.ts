@@ -3,6 +3,7 @@ import { publications, type Publication } from "@/data/respub"
 import { zenodoRecordId } from "@/data/respub/cite"
 import { keyPapers, researchInterests, researchLines, type ResearchStatus } from "@/data/respub/research"
 import { zenodoStats } from "@/lib/integrations/zenodo"
+import { isRoutine } from "@/lib/content/archive"
 
 type Named = { name: string; value: number }
 
@@ -10,13 +11,9 @@ const KINDS = ["added", "changed", "fixed", "security"] as const
 const KIND_NAME: Record<(typeof KINDS)[number], string> = { added: "Added", changed: "Changed", fixed: "Fixed", security: "Security" }
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-const QUIET = /^small behind-the-scenes improvements?$/i
 
 const linesOf = (r: ChangeEntry) => KINDS.flatMap((kind) => r[kind] ?? [])
-export const isQuietRelease = (r: ChangeEntry) => {
-  const lines = linesOf(r)
-  return lines.length > 0 && lines.every((line) => QUIET.test(line.trim()))
-}
+export const isQuietRelease = (r: ChangeEntry) => linesOf(r).length > 0 && isRoutine(r)
 const monthName = (key: string) => `${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(2, 4)}`
 
 export type ReleaseStats = {

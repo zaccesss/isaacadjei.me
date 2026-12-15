@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { type ResourceEntry, type ConsumedTotals } from "@/data/consumed/types"
 import ListControls from "@/components/shared/lists/ListControls"
+import { NoMatches } from "@/components/shared/lists/NoMatches"
 import { Pagination } from "@/components/shared/lists/Pagination"
 import { CONSUMED_PAGE_SIZES, useConsumedList } from "@/components/consumed/useConsumedList"
 import { ConsumedCategoryTabs } from "@/components/consumed/ConsumedCategoryTabs"
@@ -52,7 +53,7 @@ export default function ResourcesContent({ resources, totals }: { resources: Res
       <ConsumedCategoryTabs active="resources" counts={{ ...totals, resources: filtered.length }} />
 
       {filtered.length === 0 ? (
-        <p className="text-sm text-muted-foreground py-8 text-center">No resources match these filters.</p>
+        <NoMatches title="No resources match these filters." />
       ) : (
         <div id="consumed-list" className="scroll-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {paginated.map((r) => (
@@ -61,7 +62,7 @@ export default function ResourcesContent({ resources, totals }: { resources: Res
         </div>
       )}
 
-      <Pagination
+      <Pagination publicList
         page={page}
         totalPages={totalPages}
         onChange={query.setPage}

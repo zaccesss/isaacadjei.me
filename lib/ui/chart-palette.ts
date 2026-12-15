@@ -28,6 +28,13 @@ export const chartVar = (token: ChartToken) => `var(--${token})`
 export const CHART_COLOURS = (["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6", "chart-7", "chart-8"] as const).map(chartVar)
 export const CHART_NEUTRAL = chartVar("chart-neutral")
 
+export const CHANGE_KIND_COLOURS: Record<string, string> = {
+  Added: chartVar("chart-2"),
+  Changed: chartVar("chart-3"),
+  Fixed: chartVar("chart-6"),
+  Security: chartVar("chart-4"),
+}
+
 export function chartHex(dark: boolean): string[] {
   const set = dark ? CHART_DARK : CHART_LIGHT
   return (["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6", "chart-7", "chart-8"] as const).map((k) => set[k])

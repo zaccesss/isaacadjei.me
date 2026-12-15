@@ -11,10 +11,12 @@ import { researchLines } from "@/data/respub/research"
 import { books as allBooks, videos as allVideos, podcasts as allPodcasts, articles as allArticles, resources as allResources, others as allOthers, liveConsumed } from "@/data/consumed"
 import { consumedSlug } from "@/lib/content/tags"
 import SearchClient from "@/components/search/SearchClient"
+import { releases } from "@/data/changelog/releases"
+import { liveReleases } from "@/lib/content/archive"
 
 export const metadata: Metadata = sharePage({
   title: "Search",
-  description: "Search across blog posts, TIL entries, projects, publications, research, open source contributions, releases, notes and newsletter issues.",
+  description: "Search across blog posts, TIL entries, projects, publications, research, open source contributions, project releases, the changelog, notes and newsletter issues.",
   alternates: { canonical: "https://isaacadjei.me/search" },
 }, { image: pageCard("/search") })
 
@@ -68,6 +70,7 @@ export default function SearchPage() {
       research={researchLines.map((l) => ({ href: `/research#${l.id}`, title: l.name, body: `${l.question} ${l.method} ${l.found}` }))}
       notes={buildNotesIndex()}
       consumed={buildConsumedIndex()}
+      siteReleaseCount={liveReleases(releases).length}
     />
     </Suspense>
   )

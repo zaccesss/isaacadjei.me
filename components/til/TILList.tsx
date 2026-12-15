@@ -5,9 +5,11 @@ import Link from "@/components/shared/IntentLink"
 import { computeReadingTime } from "@/lib/utils"
 import type { TILEntry } from "@/data/til"
 import { relevanceScore } from "@/lib/content/search"
-import { Pagination, usePageSize, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { Pagination, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { useDatedQuery, useWritingSize } from "@/components/shared/lists/useDatedQuery"
+import { monthOf, yearOf } from "@/lib/content/archive-dates"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
-import { countedOptions, monthOptions, sortItems, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
+import { countedOptions, sortItems, yearOptions } from "@/components/shared/lists/useListQuery"
 import Tag, { tilCategoryLabelClass } from "@/components/shared/lists/Tag"
 import { ukShortDate } from "@/lib/time/short-date"
 import { stripCode, stripLinks } from "@/lib/content/markdown-links"
@@ -77,13 +79,11 @@ function highlight(text: string, q: string): React.ReactNode {
 }
 
 export default function TILList({ entries }: Props) {
-  const query = useListQuery("newest")
-  const [perPage, setPerPage] = usePageSize("til", LIST_PAGE_SIZES)
+  const { query, year, month, choices } = useDatedQuery(entries.map((e) => e.date))
+  const [perPage, setPerPage] = useWritingSize("til", query)
   const search = query.search
   const category = query.get("category") || "all"
   const tags = query.getAll("tag")
-  const year = query.get("year")
-  const month = query.get("month")
   const sortParam = query.get("sort")
 
   const categories = useMemo(() => {
@@ -97,8 +97,8 @@ export default function TILList({ entries }: Props) {
     const matches = entries.filter(e => {
       if (category !== "all" && e.category !== category) return false
       if (tags.length > 0 && !tags.every(t => (e.tags ?? []).includes(t))) return false
-      if (year && String(new Date(e.date).getFullYear()) !== year) return false
-      if (month && String(new Date(e.date).getMonth() + 1) !== month) return false
+      if (year && yearOf(e.date) !== year) return false
+      if (month && monthOf(e.date) !== month) return false
       if (q) {
         const plain = stripCode(stripLinks(e.body))
         return e.title.toLowerCase().includes(q) || plain.toLowerCase().includes(q) || (e.tags ?? []).some(t => t.toLowerCase().includes(q))
@@ -120,8 +120,8 @@ export default function TILList({ entries }: Props) {
   const groups: FilterGroup[] = [
     { key: "category", label: "Category", kind: "single", options: categories.map(c => ({ value: c, label: c })) },
     { key: "tag", label: "Tags", kind: "multi", options: countedOptions(entries.flatMap(e => e.tags ?? [])) },
-    { key: "year", label: "Year", kind: "single", options: yearOptions(entries.map(e => new Date(e.date).getFullYear())) },
-    { key: "month", label: "Month", kind: "single", options: monthOptions(entries.map(e => new Date(e.date).getMonth())) },
+    { key: "year", label: "Year", kind: "single", options: yearOptions(entries.map(e => Number(yearOf(e.date)))) },
+    { key: "month", label: "Month", kind: "single", options: choices },
   ]
 
   return (
@@ -178,16 +178,14 @@ export default function TILList({ entries }: Props) {
       </div>
 
       <Pagination
+        publicList
         page={page}
         totalPages={totalPages}
         onChange={query.setPage}
         totalItems={filtered.length}
         pageSize={perPage}
         pageSizeOptions={LIST_PAGE_SIZES}
-        onPageSizeChange={(n) => {
-          setPerPage(n)
-          query.setPage(1)
-        }}
+        onPageSizeChange={setPerPage}
         scrollTargetId={LIST_ID}
         itemLabel="entries"
         label="TIL entry pages"

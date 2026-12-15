@@ -93,6 +93,7 @@ import _40 from "./posts/moving-a-production-database-to-tidb"
 import _41 from "./posts/ariane-5-flight-501-overflow"
 import _42 from "./posts/calibrating-anomaly-scores"
 import _43 from "./posts/alerts-that-do-not-cry-wolf"
+import _44 from "./posts/gps-denied-navigation-lidar-terrain-matching"
 import _46 from "./posts/how-the-transistor-got-small"
 import _47 from "./posts/git-hooks-that-saved-me"
 import _48 from "./posts/hubble-mirror-flaw"
@@ -113,6 +114,7 @@ import _64 from "./posts/how-lithium-ion-batteries-work"
 import _65 from "./posts/year-2038-problem"
 import _66 from "./posts/student-rep-feedback-to-change"
 import _67 from "./posts/engineering-placements-internships-guide"
+import _68 from "./posts/phaemos-rust-edge-gateway"
 import _69 from "./posts/isolation-forest-without-maths"
 import _71 from "./posts/monorepo-read-only-split-repos"
 import _77 from "./posts/sky-animol-screening-invite"
@@ -163,6 +165,7 @@ export const posts: BlogPost[] = [
   _41,
   _42,
   _43,
+  _44,
   _46,
   _47,
   _48,
@@ -183,6 +186,7 @@ export const posts: BlogPost[] = [
   _65,
   _66,
   _67,
+  _68,
   _69,
   _71,
   _77,

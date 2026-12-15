@@ -26,7 +26,7 @@ export const PAGE_CARDS = {
   "/copyright": { title: "Copyright", description: "Who owns the content here, the licence for the site's code and the third-party material it uses." },
   "/disclaimer": { title: "Disclaimer", description: "Personal views, information rather than advice and live data that can lag." },
   "/experience": { title: "Experience", description: "My work experience, leadership roles, ventures and volunteering." },
-  "/feeds": { title: "Feeds", description: "Follow the blog, TIL, notes and newsletter in any feed reader." },
+  "/feeds": { title: "Feeds", description: "Follow my writing or the site changelog in your RSS or Atom reader." },
   "/friends": { title: "Friends", description: "Personal websites of people I know online." },
   "/guestbook": { title: "Guestbook", description: "Leave me a message and read what other visitors have written." },
   "/hall-of-fame": { title: "Hall of Fame", description: "The people I am most grateful for and the security researchers who have helped improve this site." },

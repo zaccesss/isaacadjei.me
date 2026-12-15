@@ -1,7 +1,9 @@
 import { SITE_URL } from "@/lib/constants"
 import { buildFeedHtml, kindHue, type Hue } from "@/lib/content/feed-view"
+import type { Group } from "@/lib/content/archive"
 
 export interface RssItem {
+  groups?: Group[]
   title: string
   url: string
   date: string
@@ -123,6 +125,7 @@ export function buildRssHtml(channel: RssChannel, items: RssItem[], baseUrl: str
     perPage: channel.perPage,
     items: sortNewest(items).map((item) => ({
       title: item.title,
+      groups: item.groups,
       url: absolute(item.url, baseUrl),
       date: item.date,
       summary: item.description,

@@ -7,19 +7,13 @@ import { Archive, ArrowLeft, Calendar, Clock } from "lucide-react"
 import Tag, { postTypeLabelClass } from "@/components/shared/lists/Tag"
 import { POST_TYPES, RENAMED_POST_TYPES, type BlogCard } from "@/data/blog/meta"
 import type { PostType } from "@/data/blog"
-import { Pagination, usePageSize, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { Pagination, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { useDatedQuery, useWritingSize } from "@/components/shared/lists/useDatedQuery"
+import { monthOf, writtenDate, yearOf } from "@/lib/content/archive-dates"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
 import PageHeader from "@/components/layout/PageHeader"
 import FeedLink from "@/components/shared/FeedLink"
-import { countedOptions, monthOptions, sortItems, useListQuery, withRenamedValues, yearOptions } from "@/components/shared/lists/useListQuery"
-
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  })
-}
+import { countedOptions, sortItems, withRenamedValues, yearOptions } from "@/components/shared/lists/useListQuery"
 
 const LIST_ID = "blog-post-list"
 
@@ -35,8 +29,8 @@ export default function BlogPage({
   archiveCount: number
 }) {
   const isArchive = view === "archive"
-  const urlQuery = useListQuery("newest")
-  const [perPage, setPerPage] = usePageSize("blog", LIST_PAGE_SIZES)
+  const { query: urlQuery, year: activeYear, month: activeMonth, choices } = useDatedQuery(posts.map((p) => p.date))
+  const [perPage, setPerPage] = useWritingSize("blog", urlQuery)
 
   const renamedTo = RENAMED_POST_TYPES.get(urlQuery.get("type"))
   const { update } = urlQuery
@@ -46,15 +40,13 @@ export default function BlogPage({
   const query = withRenamedValues(urlQuery, "type", RENAMED_POST_TYPES)
   const activeType = (query.get("type") || "all") as PostType | "all"
   const activeTags = query.getAll("tag")
-  const activeYear = query.get("year")
-  const activeMonth = query.get("month")
   const q = query.search.toLowerCase().trim()
 
   const time = (p: BlogCard) => new Date(p.date).getTime()
   const matches = posts
     .filter((p) => activeType === "all" || p.type === activeType)
-    .filter((p) => !activeYear || String(new Date(p.date).getFullYear()) === activeYear)
-    .filter((p) => !activeMonth || String(new Date(p.date).getMonth() + 1) === activeMonth)
+    .filter((p) => !activeYear || yearOf(p.date) === activeYear)
+    .filter((p) => !activeMonth || monthOf(p.date) === activeMonth)
     .filter((p) => activeTags.length === 0 || activeTags.every((t) => p.tags.includes(t)))
     .filter((p) => !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags.some((t) => t.toLowerCase().includes(q)))
   const filtered =
@@ -75,8 +67,8 @@ export default function BlogPage({
       options: POST_TYPES.filter((t) => t.value !== "all" && typesPresent.has(t.value)).map((t) => ({ value: t.value, label: t.label })),
     },
     { key: "tag", label: "Tags", kind: "multi", options: countedOptions(posts.flatMap((p) => p.tags)) },
-    { key: "year", label: "Year", kind: "single", options: yearOptions(posts.map((p) => new Date(p.date).getFullYear())) },
-    { key: "month", label: "Month", kind: "single", options: monthOptions(posts.map((p) => new Date(p.date).getMonth())) },
+    { key: "year", label: "Year", kind: "single", options: yearOptions(posts.map((p) => Number(yearOf(p.date)))) },
+    { key: "month", label: "Month", kind: "single", options: choices },
   ]
 
   return (
@@ -144,7 +136,7 @@ export default function BlogPage({
               <div className="flex items-center gap-4 text-xs text-muted-foreground tabular-nums">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="h-3 w-3" />
-                  {formatDate(post.date)}
+                  {writtenDate(post.date)}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="h-3 w-3" />
@@ -165,16 +157,14 @@ export default function BlogPage({
           })}
 
           <Pagination
+            publicList
             page={page}
             totalPages={totalPages}
             onChange={query.setPage}
             totalItems={filtered.length}
             pageSize={perPage}
             pageSizeOptions={LIST_PAGE_SIZES}
-            onPageSizeChange={(n) => {
-              setPerPage(n)
-              query.setPage(1)
-            }}
+            onPageSizeChange={setPerPage}
             scrollTargetId={LIST_ID}
             itemLabel="posts"
             label="Blog post pages"

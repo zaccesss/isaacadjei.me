@@ -156,7 +156,7 @@ export default async function PublicationSlugPage({
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            <SiZenodo className="h-4 w-4" />
+            <SiZenodo aria-hidden="true" className="h-4 w-4" />
             View on Zenodo
           </Link>
         )}
@@ -167,7 +167,7 @@ export default async function PublicationSlugPage({
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            <SiGooglescholar className="h-4 w-4" />
+            <SiGooglescholar aria-hidden="true" className="h-4 w-4" />
             Google Scholar
           </Link>
         )}

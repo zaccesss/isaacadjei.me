@@ -1,6 +1,9 @@
 import { SITE_URL } from "@/lib/constants"
+import { pageWindow } from "./page-window"
+import { summaryGroups, type Group } from "./archive"
 
 export interface FeedViewItem {
+  groups?: Group[]
   title: string
   url: string
   date: string
@@ -61,7 +64,7 @@ export const TIL_CATEGORY_HUE: Record<string, Hue> = {
   "Fitness": "teal", "Cooking": "rose", "Faith": "amber", "Life": "indigo", "Culture": "purple",
 }
 
-export const KIND_HUE: Record<string, Hue> = { Blog: "blue", TIL: "emerald", Notes: "amber", Newsletter: "pink" }
+export const KIND_HUE: Record<string, Hue> = { Blog: "blue", TIL: "emerald", Notes: "amber", Newsletter: "pink", Changelog: "violet" }
 
 export const postTypeHue = (type: string): Hue => POST_TYPE_HUE[type] ?? "blue"
 export const tilCategoryHue = (category: string): Hue => TIL_CATEGORY_HUE[category] ?? "blue"
@@ -92,13 +95,33 @@ function hueCss() {
       }`
 }
 
+const CHANGE_STYLE = {
+  added: { hue: "green", path: "M12 5v14M5 12h14" },
+  changed: { hue: "amber", path: "M13 2 3 14h9l-1 8 10-12h-9l1-8z" },
+  fixed: { hue: "sky", path: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" },
+  security: { hue: "rose", path: "M12 2 4 5v6c0 6 4 9 8 11 4-2 8-5 8-11V5z" },
+} as const
+
+function renderChanges(groups: Group[]) {
+  const { visible, rest, remaining } = summaryGroups(groups)
+  const section = (list: Group[]) => list.map((g) => `
+            <div class="changes">
+              <p class="change-kind hue-${CHANGE_STYLE[g.kind].hue}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${CHANGE_STYLE[g.kind].path}"/></svg>${esc(g.label)}</p>
+              <ul>${g.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+            </div>`).join("")
+  const more = remaining
+    ? `<details><summary>Show ${remaining} more ${remaining === 1 ? "change" : "changes"}</summary>${section(rest)}</details>`
+    : ""
+  return section(visible) + more
+}
+
 function renderItem(item: FeedViewItem) {
   const label = item.label
     ? `<span class="label hue-${item.label.hue}">${esc(item.label.text)}</span>`
     : ""
   const showSub = item.sublabel && item.sublabel.toLowerCase() !== item.label?.text.toLowerCase()
   const sublabel = showSub ? `<span class="sublabel">${esc(item.sublabel as string)}</span>` : ""
-  const tags = (item.tags ?? []).map((t) => `<li class="tag">${esc(t)}</li>`).join("")
+  const tags = (item.groups ? [] : item.tags ?? []).map((t) => `<li class="tag">${esc(t)}</li>`).join("")
   const source = item.source
     ? `<p class="source">Source: <a href="${esc(item.source.url)}" rel="noopener noreferrer">${esc(item.source.label)}</a></p>`
     : ""
@@ -111,7 +134,7 @@ function renderItem(item: FeedViewItem) {
           <article class="item-body">
             ${label || sublabel ? `<p class="labels">${label}${sublabel}</p>` : ""}
             <h2 class="item-title"><a href="${esc(item.url)}">${esc(item.title)}</a></h2>
-            ${item.summary ? `<p class="summary">${esc(item.summary)}</p>` : ""}
+            ${item.groups ? renderChanges(item.groups) : item.summary ? `<p class="summary">${esc(item.summary)}</p>` : ""}
             <p class="meta"><time datetime="${esc(item.date)}">${formatDate(item.date)}</time><span class="author">Isaac Adjei</span></p>
             ${tags ? `<ul class="tags" aria-label="Tags">${tags}</ul>` : ""}
             ${source}
@@ -126,9 +149,11 @@ function renderPagination(current: number, total: number, count: number, perPage
     disabled
       ? `<span class="page-btn disabled" aria-hidden="true">${text}</span>`
       : `<a class="page-btn" href="?page=${p}" aria-label="${label}">${text}</a>`
-  const numbers = Array.from({ length: total }, (_, i) => i + 1)
+  const numbers = pageWindow(current, total)
     .map((p) =>
-      p === current
+      p === "gap"
+        ? `<span class="page-gap" aria-hidden="true">&#8230;</span>`
+        : p === current
         ? `<span class="page-btn active" aria-current="page">${p}</span>`
         : `<a class="page-btn" href="?page=${p}" aria-label="Page ${p}">${p}</a>`,
     )
@@ -215,7 +240,11 @@ export function buildFeedHtml(view: FeedView) {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       }
       .raw-btn:hover { border-color: var(--muted); text-decoration: underline; }
-      .header-links .text-link { font-size: 0.875rem; }
+      .raw-btn, .header-links .text-link { min-height: 2.75rem; }
+      .header-links .text-link { display: inline-flex; align-items: center; font-size: 0.875rem; }
+      .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.625rem; }
+      button.raw-btn { cursor: pointer; font: inherit; font-size: 0.875rem; }
+      [hidden] { display: none !important; }
       ol, ul { list-style: none; }
       .item { border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
       .item:last-child { border-bottom: none; }
@@ -245,6 +274,13 @@ export function buildFeedHtml(view: FeedView) {
         padding: 0.0625rem 0.5rem; font-size: 0.75rem; font-weight: 500; line-height: 1.25rem; color: var(--chip-fg);
       }
       .tag::before { content: "#"; margin-right: 0.125rem; color: var(--muted); }
+      .changes { margin-top: 0.625rem; }
+      .change-kind { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+      .change-kind svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .changes ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.25rem; font-size: 0.9375rem; }
+      .changes li + li { margin-top: 0.25rem; }
+      details summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; color: var(--link); font-size: 0.875rem; }
+      .page-gap { display: inline-flex; align-items: center; color: var(--muted); padding: 0 0.25rem; }
       .source { font-size: 0.8125rem; color: var(--muted); margin-top: 0.5rem; }
       .discussion { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.8125rem; margin-top: 0.125rem; }
       .discussion a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
@@ -283,6 +319,7 @@ export function buildFeedHtml(view: FeedView) {
           </p>
           <p>Copy this address into any RSS or Atom reader to get new ${esc(view.noun)} as they go live:</p>
           <a class="feed-url" href="${esc(publicFeedUrl)}">${esc(publicFeedUrl)}</a>
+          <p class="copy-row"><button hidden id="copy-feed" class="raw-btn" type="button">Copy feed link</button><span id="copy-status" role="status"></span></p>
           <p>New to feeds? A reader such as NetNewsWire, Feedly or Inoreader checks the feed for you, with no account on this site.</p>
         </section>
         <div class="header-links">
@@ -291,6 +328,7 @@ export function buildFeedHtml(view: FeedView) {
           <a class="text-link" href="/feeds">See every feed</a>
         </div>
       </header>
+      <script src="/feed-copy.js" defer></script>
       <main>
       ${list}
       ${renderPagination(current, total, view.items.length, perPage, view.noun)}

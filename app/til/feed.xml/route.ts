@@ -6,5 +6,5 @@ import { cacheUntilMidnight } from "@/lib/time/schedule"
 export const dynamic = "force-dynamic"
 
 export function GET(request: Request) {
-  return rssResponse(request, tilChannel, tilItems(getPublishedTILEntries(), true), cacheUntilMidnight())
+  return rssResponse(request, tilChannel, tilItems(getPublishedTILEntries()), cacheUntilMidnight())
 }

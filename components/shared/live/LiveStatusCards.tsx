@@ -593,7 +593,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               ) : (
                 <WifiOff className="h-3 w-3 text-muted-foreground shrink-0" />
               )}
-              <span className={cn("text-xs", online ? "text-blue-500" : "text-muted-foreground")}>
+              <span className={cn("text-xs", online ? "text-primary" : "text-muted-foreground")}>
                 {seenText}
               </span>
               {mac.battery !== null && <BatteryGauge level={mac.battery} charging={mac.charging === true && !isStale(mac.lastSeen)} />}
@@ -616,7 +616,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   ) : (
                     <WifiOff className="h-3 w-3 text-muted-foreground shrink-0" />
                   )}
-                  <span className={cn("text-xs", lOnline ? "text-blue-500" : "text-muted-foreground")}>
+                  <span className={cn("text-xs", lOnline ? "text-primary" : "text-muted-foreground")}>
                     {lSeenText}
                   </span>
                   {lenovo.battery !== null && <BatteryGauge level={lenovo.battery} charging={lenovo.charging === true && !isStale(lenovo.lastSeen)} />}
@@ -641,7 +641,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   ) : (
                     <WifiOff className="h-3 w-3 text-muted-foreground shrink-0" />
                   )}
-                  <span className={cn("text-xs", gOnline ? "text-blue-500" : "text-muted-foreground")}>
+                  <span className={cn("text-xs", gOnline ? "text-primary" : "text-muted-foreground")}>
                     {gamingPC.lastSeen ? gSeenText : "offline"}
                   </span>
                 </div>
@@ -712,7 +712,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   ) : (
                     <WifiOff className="h-3 w-3 text-muted-foreground shrink-0" />
                   )}
-                  <span className={cn("text-xs", pOnline ? "text-blue-500" : "text-muted-foreground")}>
+                  <span className={cn("text-xs", pOnline ? "text-primary" : "text-muted-foreground")}>
                     {ps5Data.lastSeen ? pSeenText : "offline"}
                   </span>
                   {ps5Data.busy && (

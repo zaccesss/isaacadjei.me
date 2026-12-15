@@ -28,7 +28,7 @@ export default async function StatsCodingPage() {
           title="Coding"
           description="Live WakaTime data - how much I code, in what, in which editor and when."
         >
-          <PeriodSelector />
+          <PeriodSelector className="max-w-full flex-wrap [&_button]:min-h-11 [&_button]:min-w-11" />
         </StatsPageHeader>
         <CodingMore s={stats} milestones={getMilestones()} afterTiles={<><WakatimeStats /><RecordsRow s={stats} show={["streak", "codingDay"]} /></>} />
         <div className="grid gap-4 sm:grid-cols-2"><SoundtrackCard s={stats} /></div>

@@ -301,6 +301,12 @@
   "w": 1200,
   "ht": 800
  },
+ "/images/blog/covers/gps-denied-navigation-lidar-terrain-matching.webp": {
+  "h": "30ee74823a",
+  "t": "img",
+  "w": 1200,
+  "ht": 800
+ },
  "/images/blog/covers/how-gps-works-relativity.webp": {
   "h": "7a6a482397",
   "t": "img",
@@ -441,6 +447,18 @@
  },
  "/images/blog/covers/phaemos-engineering-decisions.webp": {
   "h": "8ea4bbfaa5",
+  "t": "img",
+  "w": 1200,
+  "ht": 800
+ },
+ "/images/blog/covers/phaemos-rust-edge-gateway-shot-dark.webp": {
+  "h": "8cd430638a",
+  "t": "img",
+  "w": 1200,
+  "ht": 800
+ },
+ "/images/blog/covers/phaemos-rust-edge-gateway-shot.webp": {
+  "h": "927d5f62c0",
   "t": "img",
   "w": 1200,
   "ht": 800

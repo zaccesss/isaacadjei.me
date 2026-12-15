@@ -24,10 +24,8 @@ const entryFor = (path: string) => entries.find((e) => e.includes(`rel="alternat
 describe("feed items", () => {
   it("gives every kind of writing its reactions and its place to answer", () => {
     expect(blogItems([post])[0].discussion).toBe("comments")
-    expect(blogItems([post], true)[0].discussion).toBe("comments")
     expect(noteItems([note])[0].discussion).toBe("comments")
     expect(tilItems([til])[0].discussion).toBe("reply")
-    expect(tilItems([til], true)[0].discussion).toBe("reply")
     expect(newsletterItems(issues).map((i) => i.discussion)).toEqual(["comments", "comments", "comments"])
   })
 

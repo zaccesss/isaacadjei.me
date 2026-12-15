@@ -3,9 +3,11 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import Tag from "@/components/shared/lists/Tag"
 import { relevanceScore } from "@/lib/content/search"
-import { Pagination, usePageSize, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { Pagination, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { useDatedQuery, useWritingSize } from "@/components/shared/lists/useDatedQuery"
+import { monthOf, yearOf } from "@/lib/content/archive-dates"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
-import { countedOptions, monthOptions, sortItems, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
+import { countedOptions, sortItems, yearOptions } from "@/components/shared/lists/useListQuery"
 
 export interface NotePostCard {
   slug: string
@@ -26,22 +28,17 @@ function formatNoteDate(date: string): string {
   })
 }
 
-const yearOf = (date: string) => Number(date.slice(0, 4))
-const monthOf = (date: string) => Number(date.slice(5, 7)) - 1
-
 export default function NotePostsBrowser({ notes }: { notes: NotePostCard[] }) {
-  const query = useListQuery("newest")
-  const [perPage, setPerPage] = usePageSize("notes", LIST_PAGE_SIZES)
+  const { query, year, month, choices } = useDatedQuery(notes.map((n) => n.date))
+  const [perPage, setPerPage] = useWritingSize("notes", query)
 
   const tags = query.getAll("tag")
-  const year = query.get("year")
-  const month = query.get("month")
   const q = query.search.toLowerCase().trim()
 
   const matches = notes
     .filter((n) => tags.length === 0 || tags.every((t) => n.tags.includes(t)))
-    .filter((n) => !year || String(yearOf(n.date)) === year)
-    .filter((n) => !month || String(monthOf(n.date) + 1) === month)
+    .filter((n) => !year || yearOf(n.date) === year)
+    .filter((n) => !month || monthOf(n.date) === month)
     .filter((n) => !q || n.title.toLowerCase().includes(q) || n.description.toLowerCase().includes(q) || n.tags.some((t) => t.toLowerCase().includes(q)))
   const filtered =
     q && !query.get("sort")
@@ -54,8 +51,8 @@ export default function NotePostsBrowser({ notes }: { notes: NotePostCard[] }) {
 
   const groups: FilterGroup[] = [
     { key: "tag", label: "Tags", kind: "multi", options: countedOptions(notes.flatMap((n) => n.tags)) },
-    { key: "year", label: "Year", kind: "single", options: yearOptions(notes.map((n) => yearOf(n.date))) },
-    { key: "month", label: "Month", kind: "single", options: monthOptions(notes.map((n) => monthOf(n.date))) },
+    { key: "year", label: "Year", kind: "single", options: yearOptions(notes.map((n) => Number(yearOf(n.date)))) },
+    { key: "month", label: "Month", kind: "single", options: choices },
   ]
 
   return (
@@ -104,16 +101,14 @@ export default function NotePostsBrowser({ notes }: { notes: NotePostCard[] }) {
       )}
 
       <Pagination
+        publicList
         page={page}
         totalPages={totalPages}
         onChange={query.setPage}
         totalItems={filtered.length}
         pageSize={perPage}
         pageSizeOptions={LIST_PAGE_SIZES}
-        onPageSizeChange={(n) => {
-          setPerPage(n)
-          query.setPage(1)
-        }}
+        onPageSizeChange={setPerPage}
         scrollTargetId={LIST_ID}
         itemLabel="notes"
         label="Note pages"

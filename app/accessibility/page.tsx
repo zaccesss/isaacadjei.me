@@ -178,6 +178,7 @@ export default function AccessibilityPage() {
             page lists them all in plain text.
           </li>
           <li>Images carry alt text. Code, commands and output are shown as text, never as screenshots.</li>
+          <li>Code examples and wide tables can be scrolled from the keyboard.</li>
         </ul>
         <Callout kind="warning" className="my-0">
           Known limitations: the maps and 3D views on the lab and stats pages are visual by nature.

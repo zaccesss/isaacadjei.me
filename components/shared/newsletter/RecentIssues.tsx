@@ -3,9 +3,11 @@
 import { ArrowRight } from "lucide-react"
 import Tag from "@/components/shared/lists/Tag"
 import { fieldScore } from "@/lib/content/search"
-import { Pagination, usePageSize, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { Pagination, LIST_PAGE_SIZES } from "@/components/shared/lists/Pagination"
+import { useDatedQuery, useWritingSize } from "@/components/shared/lists/useDatedQuery"
+import { monthOf, yearOf } from "@/lib/content/archive-dates"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
-import { countedOptions, monthOptions, sortItems, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
+import { countedOptions, sortItems, yearOptions } from "@/components/shared/lists/useListQuery"
 import type { NewsletterIssue } from "@/lib/newsletter/newsletter"
 
 const LIST_ID = "newsletter-issue-list"
@@ -19,12 +21,10 @@ function formatDate(iso: string) {
 }
 
 export default function RecentIssues({ issues }: { issues: NewsletterIssue[] }) {
-  const query = useListQuery("newest")
-  const [perPage, setPerPage] = usePageSize("newsletter", LIST_PAGE_SIZES)
+  const { query, year, month, choices } = useDatedQuery(issues.map((i) => i.publishDate))
+  const [perPage, setPerPage] = useWritingSize("newsletter", query)
 
   const search = query.search.trim().toLowerCase()
-  const year = query.get("year")
-  const month = query.get("month")
   const activeTags = query.getAll("tag")
   const activeKind = query.get("kind")
   const time = (i: NewsletterIssue) => new Date(i.publishDate).getTime()
@@ -37,8 +37,8 @@ export default function RecentIssues({ issues }: { issues: NewsletterIssue[] }) 
         (i.subtitle ?? "").toLowerCase().includes(search) ||
         i.tags.some((t) => t.toLowerCase().includes(search)),
     )
-    .filter((i) => !year || String(new Date(i.publishDate).getFullYear()) === year)
-    .filter((i) => !month || String(new Date(i.publishDate).getMonth() + 1) === month)
+    .filter((i) => !year || yearOf(i.publishDate) === year)
+    .filter((i) => !month || monthOf(i.publishDate) === month)
     .filter((i) => activeTags.length === 0 || activeTags.every((t) => i.tags.includes(t)))
     .filter((i) => !activeKind || i.kind === activeKind)
   const filtered =
@@ -62,8 +62,8 @@ export default function RecentIssues({ issues }: { issues: NewsletterIssue[] }) 
       ].filter((o) => issues.some((i) => (i.kind ?? "letter") === o.value)),
     },
     { key: "tag", label: "Tags", kind: "multi", options: countedOptions(issues.flatMap((i) => i.tags)) },
-    { key: "year", label: "Year", kind: "single", options: yearOptions(issues.map((i) => new Date(i.publishDate).getFullYear())) },
-    { key: "month", label: "Month", kind: "single", options: monthOptions(issues.map((i) => new Date(i.publishDate).getMonth())) },
+    { key: "year", label: "Year", kind: "single", options: yearOptions(issues.map((i) => Number(yearOf(i.publishDate)))) },
+    { key: "month", label: "Month", kind: "single", options: choices },
   ]
 
   return (
@@ -132,16 +132,14 @@ export default function RecentIssues({ issues }: { issues: NewsletterIssue[] }) 
           ))}
 
           <Pagination
+            publicList
             page={page}
             totalPages={totalPages}
             onChange={query.setPage}
             totalItems={filtered.length}
             pageSize={perPage}
             pageSizeOptions={LIST_PAGE_SIZES}
-            onPageSizeChange={(n) => {
-              setPerPage(n)
-              query.setPage(1)
-            }}
+            onPageSizeChange={setPerPage}
             scrollTargetId={LIST_ID}
             itemLabel="issues"
             label="Newsletter issue pages"

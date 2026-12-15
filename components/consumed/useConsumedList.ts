@@ -1,7 +1,8 @@
 "use client"
 import { usePageSize, GRID_PAGE_SIZES } from "@/components/shared/lists/Pagination"
 import type { FilterGroup } from "@/components/shared/lists/ListControls"
-import { countedOptions, monthOptions, sortItems, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
+import { useDatedQuery } from "@/components/shared/lists/useDatedQuery"
+import { countedOptions, sortItems, yearOptions } from "@/components/shared/lists/useListQuery"
 import { MONTH_NUMBER, isMonthAvailable, type Month } from "@/data/consumed/types"
 
 type Dated = { title: string; month: Month; year: number; day?: number }
@@ -16,16 +17,16 @@ interface Options<T> {
 }
 
 export function useConsumedList<T extends Dated>(items: T[], { storageKey, preview, text, facet }: Options<T>) {
-  const query = useListQuery("newest")
+  const live = items.filter((i) => isMonthAvailable(i.month, i.year, preview, i.day))
+  const { query, year, month, choices } = useDatedQuery(
+    live.map(i => String(i.year) + "-" + String(MONTH_NUMBER[i.month] + 1).padStart(2, "0"))
+  )
   const [perPage, setPerPage] = usePageSize(`consumed-${storageKey}`, CONSUMED_PAGE_SIZES)
 
-  const year = query.get("year")
-  const month = query.get("month")
   const facetValues = facet ? query.getAll(facet.key) : []
   const q = query.search.toLowerCase().trim()
 
   const time = (i: T) => Date.UTC(i.year, MONTH_NUMBER[i.month], i.day ?? 1)
-  const live = items.filter((i) => isMonthAvailable(i.month, i.year, preview, i.day))
   const filtered = sortItems(
     live
       .filter((i) => !year || String(i.year) === year)
@@ -46,7 +47,7 @@ export function useConsumedList<T extends Dated>(items: T[], { storageKey, previ
   const groups: FilterGroup[] = [
     ...(facet ? [{ key: facet.key, label: facet.label, kind: facet.kind, options: countedOptions(live.flatMap(facet.values)) }] : []),
     { key: "year", label: "Year", kind: "single", options: yearOptions(live.map((i) => i.year)) },
-    { key: "month", label: "Month", kind: "single", options: monthOptions(live.map((i) => MONTH_NUMBER[i.month])) },
+    { key: "month", label: "Month", kind: "single", options: choices },
   ]
 
   return { query, groups, filtered, paginated, page, totalPages, perPage, setPerPage }

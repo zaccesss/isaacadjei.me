@@ -67,21 +67,12 @@ export default function SecurityPolicyPage() {
           <li>Sensitive data exposure</li>
           <li>Server-side injection vulnerabilities</li>
         </ul>
-        <p className="text-muted-foreground leading-relaxed">
-          Vitafolio, PHAEMOS and MELOPHOS each have their own policy: 
-          <a href="https://github.com/zaccesss/vitafolio/blob/main/SECURITY.md" className="body-link" target="_blank" rel="noopener noreferrer">
-            Vitafolio
-          </a>
-          , 
-          <a href="https://github.com/phaemos/.github/blob/main/SECURITY.md" className="body-link" target="_blank" rel="noopener noreferrer">
-            PHAEMOS
-          </a> 
-          and 
-          <a href="https://github.com/melophos/.github/blob/main/SECURITY.md" className="body-link" target="_blank" rel="noopener noreferrer">
-            MELOPHOS
-          </a>
-          . Report issues in those projects there.
-        </p>
+        <p className="text-muted-foreground leading-relaxed">Use the security policy for the project you want to report an issue with.</p>
+        <ul className="flex flex-wrap gap-x-5">
+          <li><a href="https://github.com/zaccesss/vitafolio/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">Vitafolio</a></li>
+          <li><a href="https://github.com/phaemos/.github/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">PHAEMOS</a></li>
+          <li><a href="https://github.com/melophos/.github/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">MELOPHOS</a></li>
+        </ul>
       </section>
 
       <Separator />

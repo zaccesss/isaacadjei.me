@@ -82,13 +82,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           rel="alternate"
           type="application/atom+xml"
-          title="Isaac Adjei"
+          title="Isaac Adjei: Blog"
           href="/blog/feed.xml"
         />
         <link
           rel="alternate"
           type="application/atom+xml"
-          title="Isaac Adjei: everything"
+          title="Isaac Adjei: All writing"
           href="/feed.xml"
         />
         <script

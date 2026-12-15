@@ -64,8 +64,16 @@ export function useListQuery(defaultSort: SortKey = "newest"): ListQuery {
   const [draft, setDraft] = useState<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current)
+  useEffect(() => {
+    const restore = () => {
+      if (timer.current) clearTimeout(timer.current)
+      setDraft(null)
+    }
+    window.addEventListener("popstate", restore)
+    return () => {
+      window.removeEventListener("popstate", restore)
+      if (timer.current) clearTimeout(timer.current)
+    }
   }, [])
 
   const setSearch = useCallback((value: string) => {
@@ -78,12 +86,18 @@ export function useListQuery(defaultSort: SortKey = "newest"): ListQuery {
   }, [])
 
   const update = useCallback((changes: QueryChanges, opts?: { replace?: boolean; keepPage?: boolean }) => {
-    writeUrl(changes, opts)
-  }, [])
+    if (draft === null) {
+      writeUrl(changes, opts)
+      return
+    }
+    if (timer.current) clearTimeout(timer.current)
+    writeUrl({ q: draft.trim() ? draft : null, ...changes }, opts)
+    setDraft(null)
+  }, [draft])
 
   const setPage = useCallback((page: number) => {
-    writeUrl({ page: page > 1 ? String(page) : null })
-  }, [])
+    update({ page: page > 1 ? String(page) : null })
+  }, [update])
 
   const clearAll = useCallback((keys: string[]) => {
     if (timer.current) clearTimeout(timer.current)

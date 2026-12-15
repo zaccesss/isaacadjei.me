@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
+import { pageWindow } from "@/lib/content/page-window"
 import { cn } from "@/lib/utils"
 
 type PaginationProps = {
@@ -12,6 +13,7 @@ type PaginationProps = {
   totalItems?: number
   pageSize?: number
   itemLabel?: string
+  publicList?: boolean
   className?: string
   pageSizeOptions?: number[]
   onPageSizeChange?: (size: number) => void
@@ -23,19 +25,6 @@ const BASE =
   "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors sm:min-h-9 sm:min-w-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 const IDLE = "border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground"
 const CURRENT = "border-2 border-primary bg-primary font-bold text-primary-foreground underline underline-offset-4"
-
-function pageWindow(page: number, total: number): (number | "gap")[] {
-  const keep = new Set([1, total, page - 1, page, page + 1].filter((p) => p >= 1 && p <= total))
-  const sorted = [...keep].sort((a, b) => a - b)
-  const out: (number | "gap")[] = []
-  sorted.forEach((p, i) => {
-    const prev = sorted[i - 1]
-    if (prev !== undefined && p - prev === 2) out.push(prev + 1)
-    else if (prev !== undefined && p - prev > 2) out.push("gap")
-    out.push(p)
-  })
-  return out
-}
 
 function scrollToList(id?: string) {
   if (!id) return
@@ -55,6 +44,7 @@ export function Pagination({
   totalItems,
   pageSize,
   itemLabel = "items",
+  publicList,
   className,
   pageSizeOptions,
   onPageSizeChange,
@@ -99,7 +89,7 @@ export function Pagination({
   const to = totalItems !== undefined && pageSize !== undefined ? Math.min(page * pageSize, totalItems) : 0
 
   return (
-    <nav aria-label={label ?? `${itemLabel.charAt(0).toUpperCase()}${itemLabel.slice(1)} pages`} className={cn("flex flex-col items-center gap-3", className)}>
+    <nav aria-label={label ?? `${itemLabel.charAt(0).toUpperCase()}${itemLabel.slice(1)} pages`} className={cn("flex flex-col items-center gap-3", publicList && "[&_a]:min-h-11 [&_a]:min-w-11 [&_button]:min-h-11 [&_button]:min-w-11 [&_select]:min-h-11 [&>div]:flex-wrap", className)}>
       {totalPages > 1 && (
         <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-center">
           {step("prev", page - 1, page === 1, "Previous", <ChevronLeft className="h-4 w-4" aria-hidden="true" />, true)}

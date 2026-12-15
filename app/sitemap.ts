@@ -1,4 +1,6 @@
 import { MetadataRoute } from "next"
+import { releases } from "@/data/changelog/releases"
+import { liveReleases } from "@/lib/content/archive"
 import { getPublishedPosts } from "@/data/blog"
 import { getPublishedTILEntries } from "@/data/til"
 import { getPublishedNotes } from "@/data/notes"
@@ -18,6 +20,7 @@ function projectDate(dateStr: string): Date {
 import { CONSUMED_COLLECTIONS } from "@/data/consumed/collections"
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const versions = liveReleases(releases)
   const books = liveConsumed(allBooks)
   const videos = liveConsumed(allVideos)
   const podcasts = liveConsumed(allPodcasts)
@@ -63,7 +66,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/bio`,                           lastModified: new Date("2026-12-06"), changeFrequency: "monthly", priority: 0.5  },
     { url: `${SITE_URL}/uses`,                          lastModified: new Date("2026-05-29"), changeFrequency: "monthly", priority: 0.5  },
     { url: `${SITE_URL}/ai`,                            lastModified: new Date("2026-11-12"), changeFrequency: "yearly",  priority: 0.4  },
-    { url: `${SITE_URL}/changelog`,                     lastModified: new Date("2026-05-29"), changeFrequency: "weekly",  priority: 0.5  },
+    { url: `${SITE_URL}/changelog`, lastModified: versions[0]?.date, changeFrequency: "weekly", priority: 0.5 },
+    ...versions.map(r => ({ url: `${SITE_URL}/changelog/${r.version}`, lastModified: r.date })),
     { url: `${SITE_URL}/colophon`,                      lastModified: new Date("2026-05-29"), changeFrequency: "yearly",  priority: 0.4  },
     { url: `${SITE_URL}/all-pages`,                     lastModified: new Date("2026-11-10"), changeFrequency: "monthly", priority: 0.4  },
     { url: `${SITE_URL}/security-policy`,               lastModified: new Date("2026-11-02"), changeFrequency: "yearly",  priority: 0.3  },

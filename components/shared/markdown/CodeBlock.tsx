@@ -33,16 +33,16 @@ export default function CodeBlock({ lang, text, html, label }: CodeBlockProps) {
           type="button"
           onClick={copy}
           aria-label={copied ? `Copied ${name} code` : `Copy ${name} code`}
-          className="flex min-h-6 items-center gap-1 rounded-md border border-current/30 px-2 py-0.5 text-xs transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="flex min-h-11 items-center gap-1 rounded-md border border-current/30 px-2 py-0.5 text-xs transition-colors hover:border-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {copied ? <Check className="h-3 w-3" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </figcaption>
       {html ? (
-        <div className="code-frame-body overflow-x-auto text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />
+        <div tabIndex={0} role="region" aria-label={name + " code example"} className="code-frame-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary overflow-x-auto text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
-        <pre className="code-frame-body overflow-x-auto p-4 text-sm font-mono leading-relaxed">
+        <pre tabIndex={0} aria-label={name + " code example"} className="code-frame-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary overflow-x-auto p-4 text-sm font-mono leading-relaxed">
           <code className={lang ? `language-${lang}` : undefined}>{text}</code>
         </pre>
       )}

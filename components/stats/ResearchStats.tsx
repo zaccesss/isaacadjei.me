@@ -6,6 +6,7 @@ import { seriesTable, tableOf } from "@/components/analytics/chart-table"
 import { Card } from "@/components/stats/StatsCharts"
 import { listSummary, rangeSummary, topSummary, totalSummary, weekdaySummary } from "@/components/stats/chart-data"
 import type { ResearchStats as Stats } from "@/lib/stats/research-stats"
+import { CHANGE_KIND_COLOURS } from "@/lib/ui/chart-palette"
 
 const fmt = new Intl.NumberFormat("en-GB")
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -151,7 +152,7 @@ export function ReleaseStats({ releases }: { releases: Stats["releases"] }) {
             <LineChart data={releases.growth} dataKey="value" xKey="name" height={200} dots name="Releases so far" />
           </Card>
           <Card title="Kinds of change" note="lines in the changelog" alt={listSummary(releases.kinds, "lines")} table={releases.kinds.length > 6 ? tableOf(releases.kinds, ["Kind", "Lines"]) : undefined}>
-            <PieChart data={releases.kinds} centreLabel="Lines" />
+            <PieChart data={releases.kinds.map((k) => ({ ...k, colour: CHANGE_KIND_COLOURS[k.name] }))} centreLabel="Lines" />
           </Card>
           <Card title="Size of release" note="releases, from the version number" alt={listSummary(releases.sizes, "releases")}>
             <PieChart data={releases.sizes} centreLabel="Releases" sort={false} />

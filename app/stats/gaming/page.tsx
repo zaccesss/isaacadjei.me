@@ -28,7 +28,7 @@ export default async function StatsGamingPage() {
           title="Gaming"
           description="Live status for my PS5 and gaming PC, plus how I have been playing lately."
         >
-          <PeriodSelector />
+          <PeriodSelector className="max-w-full flex-wrap [&_button]:min-h-11 [&_button]:min-w-11" />
         </StatsPageHeader>
         <RecordsRow s={stats} show={["gamingSession"]} />
         <GamingPanel />

@@ -93,6 +93,8 @@ describe("the line a release shows from its notes", () => {
     expect(releaseSummary("<h3>Fixed</h3>\n<ul>\n<li>The scene pane starts again. More follows here…</li>\n</ul>")).toBe("The scene pane starts again.")
     expect(releaseSummary("### Added\n\n- `footprints prune`, which removes old history. It prints more")).toBe("footprints prune, which removes old history.")
     expect(releaseSummary("<p>Uses <code>&lt;IDE&gt;</code> paths &amp; more…</p>")).toBe("Uses <IDE> paths & more…")
+    expect(releaseSummary("The embedded palette moves to [Zacess Themes 1.2.0](https://example.test/r). More")).toBe("The embedded palette moves to Zacess Themes 1.2.0.")
+    expect(releaseSummary("The games draw in the colours of [Zacess Themes 1.2.0]…")).toBe("The games draw in the colours of Zacess Themes 1.2.0…")
     expect(releaseSummary("")).toBeUndefined()
     expect(releaseSummary("<h3>Changed</h3>")).toBeUndefined()
     expect(releaseSummary(`<p>${"word ".repeat(60)}</p>`)!.length).toBeLessThanOrEqual(160)

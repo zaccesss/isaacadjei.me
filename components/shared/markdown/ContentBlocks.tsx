@@ -222,7 +222,7 @@ export function renderBlock(
     case "table":
       return (
         <figure key={i} className="my-4 space-y-2">
-          <div className="overflow-x-auto rounded-lg border border-border/60">
+          <div role="region" aria-label={block.caption || block.headers.join(", ")} tabIndex={0} className="overflow-x-auto rounded-lg border border-border/60 focus-visible:outline-2 focus-visible:outline-primary">
             <table className="w-full text-sm">
               <thead className="bg-muted/40">
                 <tr>

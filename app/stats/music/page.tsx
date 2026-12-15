@@ -28,7 +28,7 @@ export default async function StatsMusicPage() {
           title="Music"
           description="What I listen to, from my top tracks and artists down to when in the day I actually play them."
         >
-          <PeriodSelector />
+          <PeriodSelector className="max-w-full flex-wrap [&_button]:min-h-11 [&_button]:min-w-11" />
         </StatsPageHeader>
         <RecordsRow s={stats} show={["playsDay"]} />
         <MusicMore s={stats} />

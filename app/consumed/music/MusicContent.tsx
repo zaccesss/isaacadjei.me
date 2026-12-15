@@ -40,16 +40,16 @@ export default function MusicContent() {
           {artists.map((a) => (
             <div key={a.name} className="group rounded-xl border border-border/60 bg-card p-4 space-y-1.5 hover:border-primary/40 transition-colors">
               <div className="flex items-start justify-between gap-2">
-                <div>
+                <div className="flex flex-col">
                   <Link
                     href={`/consumed/music/${consumedSlug(a.name)}`}
-                    className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors"
+                    className="inline-flex min-h-11 items-center text-base font-semibold text-foreground group-hover:text-primary transition-colors"
                   >
                     {a.name}
                   </Link>
                   <Link
                     href={`/tags/${normTag(a.genre)}`}
-                    className="block text-xs text-muted-foreground hover:text-foreground transition-colors w-fit"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground hover:text-foreground hover:underline w-fit"
                   >
                     {a.genre}
                   </Link>

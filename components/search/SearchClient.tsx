@@ -14,6 +14,7 @@ import { matchesQuery, type ContributionHit } from "@/lib/opensource/open-source
 import { installTools } from "@/data/install"
 import PageHeader from "@/components/layout/PageHeader"
 import { formatLabel } from "@/lib/ui/labels"
+import type { ReleaseIndexRow } from "@/app/changelog/search.json/route"
 
 const BADGE_WORDS: Record<string, string> = { iot: "IoT" }
 
@@ -39,6 +40,7 @@ interface Props {
   research: { href: string; title: string; body: string }[]
   notes: NoteEntry[]
   consumed: ConsumedEntry[]
+  siteReleaseCount: number
 }
 
 function fmtDate(dateStr: string) {
@@ -72,7 +74,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   )
 }
 
-export default function SearchClient({ posts, tils, projects, publications, research, notes, consumed }: Props) {
+export default function SearchClient({ posts, tils, projects, publications, research, notes, consumed, siteReleaseCount }: Props) {
   const initial = useSearchParams().get("q") ?? ""
   const [query, setQuery] = useState(initial)
   const [debounced, setDebounced] = useState(initial.trim())
@@ -81,6 +83,7 @@ export default function SearchClient({ posts, tils, projects, publications, rese
   const [contributions, setContributions] = useState<ContributionHit[] | null>(null)
   const contributionsAsked = useRef(false)
   const [releases, setReleases] = useState<ContributionHit[] | null>(null)
+  const [siteReleases, setSiteReleases] = useState<ReleaseIndexRow[] | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -110,8 +113,23 @@ export default function SearchClient({ posts, tils, projects, publications, rese
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => setReleases(Array.isArray(data) ? data : []))
       .catch(() => setReleases([]))
+    fetch("/changelog/search.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data) => setSiteReleases(Array.isArray(data) ? data : []))
+      .catch(() => setSiteReleases([]))
   }, [hasQuery])
   const contributionsLoading = hasQuery && contributions === null
+
+  const term = debounced.trim().toLowerCase()
+  const siteMatches = (siteReleases ?? []).filter((r) =>
+    r.title.toLowerCase().includes(term) || r.lines.some((line) => line.toLowerCase().includes(term)))
+  const versions = siteReleases && {
+    count: siteMatches.length,
+    items: siteMatches.slice(0, 5).map((r) => ({
+      ...r,
+      summary: r.lines.find((line) => line.toLowerCase().includes(term)) ?? r.lines[0] ?? "",
+    })),
+  }
 
   const q = debounced.toLowerCase()
 
@@ -241,6 +259,7 @@ export default function SearchClient({ posts, tils, projects, publications, rese
 
   const hasResults =
     matchedContributions.length > 0 ||
+    !!versions?.count ||
     matchedReleases.length > 0 ||
     matchedTools.length > 0 ||
     matchedPosts.length > 0 ||
@@ -265,17 +284,18 @@ export default function SearchClient({ posts, tils, projects, publications, rese
         <input
           ref={inputRef}
           autoFocus
+          aria-label="Search the site"
           type="search"
           placeholder="Search everything..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-lg border border-border bg-background pl-9 pr-4 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30"
+          className="min-h-11 w-full rounded-lg border border-border bg-background pl-9 pr-4 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/30"
         />
       </div>
 
       {hasQuery && (
         <div className="space-y-10">
-          {!hasResults && !issuesLoading && !contributionsLoading && (
+          {!hasResults && versions && releases && !issuesLoading && !contributionsLoading && (
             <p className="text-sm text-muted-foreground">
               No results for{" "}
               <span className="text-foreground font-medium">&ldquo;{debounced}&rdquo;</span>.
@@ -377,8 +397,20 @@ export default function SearchClient({ posts, tils, projects, publications, rese
             </ResultSection>
           )}
 
+          {versions && versions.count > 0 && (
+            <ResultSection heading={`Changelog (${versions.count})`}>
+              {versions.items.map(item => (
+                <ResultCard key={item.version} href={"/changelog/" + item.version} badge="Site release"
+                  title={item.title} body={item.summary} date={item.date} query={debounced} />
+              ))}
+              <Link href={"/changelog?q=" + encodeURIComponent(debounced.trim())} className="body-link inline-flex min-h-11 items-center text-sm">
+                View {versions.count === 1 ? "this match" : "all " + versions.count + " matches"} in the changelog
+              </Link>
+            </ResultSection>
+          )}
+
           {matchedReleases.length > 0 && (
-            <ResultSection heading={`Releases (${matchedReleases.length})`}>
+            <ResultSection heading={`Project releases (${matchedReleases.length})`}>
               {matchedReleases.slice(0, 10).map((r) => (
                 <ResultCard key={r.href} href={r.href} badge={r.project} title={r.title} body={r.summary} date={fmtMonth(r.month)} query={debounced} />
               ))}
@@ -475,7 +507,7 @@ export default function SearchClient({ posts, tils, projects, publications, rese
           {posts.length} blog posts, {tils.length} TIL entries, {projects.length} projects,{" "}
           {publications.length} {publications.length === 1 ? "publication" : "publications"},{" "}
           {research.length} research lines,{" "}
-          {consumed.length} consumed items, {notes.length} notes and {newsletterHint}.
+          {consumed.length} consumed items, {notes.length} notes, {newsletterHint} and {siteReleaseCount} site releases.
         </p>
       )}
     </div>

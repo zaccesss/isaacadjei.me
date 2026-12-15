@@ -97,7 +97,7 @@ export default function ProjectGrid({ projects }: Props) {
         )}
       </div>
 
-      <Pagination
+      <Pagination publicList
         page={page}
         totalPages={totalPages}
         onChange={query.setPage}

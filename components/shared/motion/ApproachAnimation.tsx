@@ -97,7 +97,7 @@ export default function ApproachAnimation() {
       <figcaption className="code-frame-header border-b border-border px-4 py-1.5 font-mono text-xs font-semibold tracking-wide">
         C
       </figcaption>
-      <pre className="p-5 overflow-x-auto font-mono text-xs leading-relaxed">
+      <pre tabIndex={0} aria-label="Code example" className="p-5 overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary font-mono text-xs leading-relaxed">
         <code>
           {LINES.map((line, i) => (
             <span key={i} className="block">

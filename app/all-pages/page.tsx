@@ -36,7 +36,7 @@ const PAGE_GROUPS = [
       { href: "/til", label: "TIL", description: "Short notes on things I discover while coding and building" },
       { href: "/notes", label: "Notes", description: "What I am thinking" },
       { href: "/newsletter", label: "Newsletter", description: "Subscribe for updates" },
-      { href: "/feeds", label: "Feeds", description: "Follow the blog, TIL, notes and newsletter in a feed reader" },
+      { href: "/feeds", label: "Feeds", description: "Follow the blog, TIL, notes, newsletter and changelog in a feed reader" },
     ],
   },
   {

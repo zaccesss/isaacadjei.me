@@ -36,7 +36,7 @@ function liveLinks(links: LedToLink[] | undefined): LedToLink[] {
 const CATEGORY_META = {
   books:     { label: "Books",     back: "/consumed/books"     },
   videos:    { label: "Videos",    back: "/consumed/videos"    },
-  podcasts:  { label: "Podcasts",  back: "/consumed/podcasts"  },
+  podcasts:  { label: "Audio",     back: "/consumed/podcasts"  },
   articles:  { label: "Articles",  back: "/consumed/articles"  },
   resources: { label: "Resources", back: "/consumed/resources" },
   others:    { label: "Others",    back: "/consumed/others"    },
