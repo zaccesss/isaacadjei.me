@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.141.0] - 2026-12-17
+
+### Changed
+
+- Behind-the-scenes improvements to how the site is run, with nothing new to see on the public pages
+
 ## [2.140.0] - 2026-12-15
 
 _Changelog search and feeds_

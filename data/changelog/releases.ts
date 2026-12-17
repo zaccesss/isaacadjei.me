@@ -11,6 +11,14 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.141.0",
+    feed: false,
+    date: "2026-12-17",
+    changed: [
+      "Behind-the-scenes improvements to how the site is run, with nothing new to see on the public pages",
+    ],
+  },
+  {
     version: "v2.140.0",
     date: "2026-12-15",
     label: "Changelog search and feeds",
