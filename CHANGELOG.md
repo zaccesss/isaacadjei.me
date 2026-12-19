@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.141.1] - 2026-12-19
+
+### Fixed
+
+- Error reports no longer include noise from a script that some in-app browsers add to every page
+
 ## [2.141.0] - 2026-12-17
 
 ### Changed

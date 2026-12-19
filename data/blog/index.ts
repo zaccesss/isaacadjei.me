@@ -94,6 +94,7 @@ import _41 from "./posts/ariane-5-flight-501-overflow"
 import _42 from "./posts/calibrating-anomaly-scores"
 import _43 from "./posts/alerts-that-do-not-cry-wolf"
 import _44 from "./posts/gps-denied-navigation-lidar-terrain-matching"
+import _45 from "./posts/reading-a-drone-flight-log-with-pymavlink"
 import _46 from "./posts/how-the-transistor-got-small"
 import _47 from "./posts/git-hooks-that-saved-me"
 import _48 from "./posts/hubble-mirror-flaw"
@@ -167,6 +168,7 @@ export const posts: BlogPost[] = [
   _42,
   _43,
   _44,
+  _45,
   _46,
   _47,
   _48,
