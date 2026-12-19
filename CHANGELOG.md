@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.141.3] - 2026-12-19
+
+### Fixed
+
+- Addresses that are only used behind the scenes no longer answer on the public site
+
 ## [2.141.2] - 2026-12-19
 
 ### Fixed

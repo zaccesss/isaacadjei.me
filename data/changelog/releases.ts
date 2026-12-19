@@ -11,6 +11,12 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.141.3",
+    feed: false,
+    date: "2026-12-19",
+    fixed: ["Addresses that are only used behind the scenes no longer answer on the public site"],
+  },
+  {
     version: "v2.141.2",
     feed: false,
     date: "2026-12-19",
