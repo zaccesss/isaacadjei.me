@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.141.2] - 2026-12-19
+
+### Fixed
+
+- Error reports no longer include noise from automated visitors requesting addresses that only work part-way through a form
+
 ## [2.141.1] - 2026-12-19
 
 ### Fixed

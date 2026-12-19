@@ -11,6 +11,12 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.141.2",
+    feed: false,
+    date: "2026-12-19",
+    fixed: ["Error reports no longer include noise from automated visitors requesting addresses that only work part-way through a form"],
+  },
+  {
     version: "v2.141.1",
     feed: false,
     date: "2026-12-19",
