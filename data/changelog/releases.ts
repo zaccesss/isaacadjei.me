@@ -11,6 +11,12 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.142.1",
+    feed: false,
+    date: "2026-12-22",
+    security: ["Private calendar links are kept on the server and never sent to the browser"],
+  },
+  {
     version: "v2.142.0",
     feed: false,
     date: "2026-12-22",
