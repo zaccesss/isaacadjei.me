@@ -129,6 +129,8 @@ import _90 from "./entries/unity-gain-buffer"
 import _91 from "./entries/rust-ownership-data-races"
 import _92 from "./entries/isolation-forest-short-paths"
 import _93 from "./entries/ws2812b-level-shifter"
+import _94 from "./entries/git-subtree-split"
+import _95 from "./entries/redis-incr-expire-rate-limit"
 import _100 from "./entries/grub-windows-first-on-fedora"
 import _103 from "./entries/substack-compose-link"
 
@@ -226,6 +228,8 @@ export const tilEntries: TILEntry[] = [
   _91,
   _92,
   _93,
+  _94,
+  _95,
   _100,
   _103,
 ]

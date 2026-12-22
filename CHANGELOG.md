@@ -2,6 +2,16 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.142.0] - 2026-12-22
+
+### Changed
+
+- Behind-the-scenes improvements to how the site is run, with nothing new to see on the public pages
+
+### Security
+
+- Error reports now keep only the site name of a request the server makes, never its full address
+
 ## [2.141.3] - 2026-12-19
 
 ### Fixed

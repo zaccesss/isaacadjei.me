@@ -11,6 +11,13 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.142.0",
+    feed: false,
+    date: "2026-12-22",
+    changed: ["Behind-the-scenes improvements to how the site is run, with nothing new to see on the public pages"],
+    security: ["Error reports now keep only the site name of a request the server makes, never its full address"],
+  },
+  {
     version: "v2.141.3",
     feed: false,
     date: "2026-12-19",
