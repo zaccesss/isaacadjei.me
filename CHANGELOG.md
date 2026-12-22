@@ -2,6 +2,13 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.142.2] - 2026-12-22
+
+### Changed
+
+- The Footprints, PHAEMOS, Zacess and MELOPHOS project pages cover their latest releases: Footprints 0.5.0, PHAEMOS v2.9.0, the Zacess reader 0.8.0 with the newest themes, scenes, games and profile and MELOPHOS v0.2.0
+- The PHAEMOS page describes the anomaly model as it works today, with its measured results on simulated machines
+
 ## [2.142.0] - 2026-12-22
 
 ### Changed

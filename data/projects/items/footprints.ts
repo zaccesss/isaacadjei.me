@@ -9,7 +9,7 @@ const _footprints: Project = {
     description:
       "A local ledger of what AI coding agents do on your machine: every file change, shell command and network call, with a diff and a one-step undo for each file change. Open source for macOS, Linux and Windows.",
     longDescription:
-      "Footprints is a local ledger of what AI coding agents do on a machine: every file they write, create or delete, every shell command they run and every network call their tools report. Each file change keeps a copy of the file before and after, so any one step can be shown as a diff and undone. It records Claude Code, Cursor, Codex CLI and Gemini CLI through their own hooks and any other agent through a wrapper or a daemon.\n\nAn agent can touch dozens of files in a minute and version control only sees what was committed. I wanted a record of every step as it happens, whichever agent took it, so a bad step can be found and taken back without losing the good ones around it. It also had to be safe to trust. An undo refuses when the file has changed since the agent touched it, so it never overwrites later work without being told to.\n\nIt is written in Rust. A SQLite ledger records each action and a blob store keeps every file image once under its BLAKE3 hash, compressed with zstd. On top of that sit the command line, an MCP server, an OpenTelemetry export and a small Tauri menu bar app. Four releases, 0.1.0 to 0.4.0, came out on 5 November 2026. It installs today through Homebrew, Cargo and release binaries for macOS, Linux and Windows, while the winget package is pending review. It is still an early developer tool and the roadmap says what comes next.",
+      "Footprints is a local ledger of what AI coding agents do on a machine: every file they write, create or delete, every shell command they run and every network call their tools report. Each file change keeps a copy of the file before and after, so any one step can be shown as a diff and undone. It records Claude Code, Cursor, Codex CLI and Gemini CLI through their own hooks and any other agent through a wrapper or a daemon.\n\nAn agent can touch dozens of files in a minute and version control only sees what was committed. I wanted a record of every step as it happens, whichever agent took it, so a bad step can be found and taken back without losing the good ones around it. It also had to be safe to trust. An undo refuses when the file has changed since the agent touched it, so it never overwrites later work without being told to.\n\nIt is written in Rust. A SQLite ledger records each action and a blob store keeps every file image once under its BLAKE3 hash, compressed with zstd. On top of that sit the command line, an MCP server, an OpenTelemetry export and a small Tauri menu bar app. Four releases, 0.1.0 to 0.4.0, came out on 5 November 2026. The fifth, 0.5.0 on 22 December 2026, added a size budget that keeps the data folder in check by itself, an install command that writes an agent's hooks after asking and a round of security hardening. It installs today through Homebrew, Cargo and release binaries for macOS, Linux and Windows, while the winget package is pending review. It is still an early developer tool and the roadmap says what comes next.",
     technologies: [
       "Rust",
       "SQLite",
@@ -35,10 +35,11 @@ const _footprints: Project = {
     highlights: [
       "Native hooks for four agents (Claude Code, Cursor, Codex CLI and Gemini CLI), a wrapper for anything started from a terminal and a daemon for everything else, with 14 agent setup guides plus one for any other agent",
       "Three platforms and five release builds: macOS on arm64 and x86_64, Linux on x86_64 and aarch64 and Windows on x86_64, all three tested in CI with a real end-to-end run",
-      "Every release since 0.2.0 ships five binaries with SHA-256 sums and goes to crates.io and a Homebrew tap",
+      "Every release since 0.2.0 ships five binaries with SHA-256 sums and goes to crates.io and a Homebrew tap. Since 0.5.0 every release file also carries a signed build provenance attestation",
+      "574 tests at 0.5.0, up from 131 at 0.4.0, each run with its own temporary home folder and Trash",
       "An undo that refuses with exit status 3 when the file changed since, plus a session undo that simulates every step first and changes nothing if one fails",
       "Every file image stored once under its BLAKE3 hash and compressed with zstd, with files up to 32 MiB reversible by default",
-      "An MCP server with three tools and no force option, so an agent can check and undo its own steps but never overwrite newer work or prune its own trail",
+      "An MCP server with three tools and no force option, so an agent can check and undo its own steps but never overwrite newer work, prune its own trail or change its own hooks or size budget",
       "A menu bar app on macOS, Windows and Linux with 44 pixel buttons, states written in words and the system's own colours",
     ],
     releaseRepos: [{ name: "Footprints", repo: "zaccesss/footprints" }],
@@ -119,6 +120,10 @@ const _footprints: Project = {
         text: "Every undo checks the file first. It only goes ahead when the file still matches what the agent left, compared by BLAKE3 hash. Otherwise it refuses with exit status 3 and changes nothing. A session undo simulates every step before it touches any file, so one problem means nothing changes. Each undo is recorded as its own entry, so undoing an undo puts the agent's change back.",
       },
       {
+        type: "p",
+        text: "Since 0.5.0 an undo on macOS and Linux works through one handle on the file's folder, reached without following symlinks, so a folder swapped for a link cannot send a restore or a delete anywhere else. A session undo also reads back every stored copy before it touches a file, so a damaged copy refuses the whole undo up front. On Windows the read-only attribute is recorded with each change and put back on undo.",
+      },
+      {
         type: "table",
         headers: ["Recorded", "Undo"],
         rows: [
@@ -136,7 +141,7 @@ const _footprints: Project = {
       {
         type: "callout",
         tone: "note",
-        text: "Footprints is an early developer tool. The undo guide in the repository lists every limit, including the Windows read-only attribute that an undo does not restore yet.",
+        text: "Footprints is an early developer tool. The undo guide in the repository lists every limit, such as symlinks, directories and a change to a file's mode alone.",
       },
       { type: "h2", text: "Agents can check themselves" },
       {
@@ -150,7 +155,11 @@ const _footprints: Project = {
       { type: "h2", text: "Data and privacy" },
       {
         type: "p",
-        text: "Everything stays on the machine. There is no telemetry, no account and no network code beyond what an agent itself does. The data lives in `~/.local/share/footprints` on macOS and Linux and in `%LOCALAPPDATA%\\footprints` on Windows. On macOS and Linux its folders are `0700` and its files `0600`, so copies of a private file are never readable by other accounts.",
+        text: "Everything stays on the machine. There is no telemetry, no account and no network code beyond what an agent itself does. The data lives in `~/.local/share/footprints` on macOS and Linux and in `%LOCALAPPDATA%\\footprints` on Windows. On macOS and Linux every folder is created as `0700` and every file as `0600` by explicit mode, whatever the umask, so copies of a private file are never readable by other accounts.",
+      },
+      {
+        type: "p",
+        text: "File names, commands, notes and file contents all come from the agent, so since 0.5.0 Footprints escapes every one of them before printing it. Recorded text cannot control the terminal or pass itself off as one of Footprints' own lines. `footprints import` checks a whole archive before it writes anything and refuses one Footprints could not have written.",
       },
       {
         type: "table",
@@ -159,13 +168,18 @@ const _footprints: Project = {
           ["`ledger.db`", "A SQLite database with one row per action: time, agent, session, kind, target, the agent's stated intent and the hashes of the file before and after"],
           ["`blobs/`", "Every file image once under its BLAKE3 hash, compressed with zstd"],
           ["`staging/`", "The wrapper's copy of a watched folder while a run is in progress"],
-          ["`locks/`", "One lock per running wrapper plus the ledger lock every process holds while it has the ledger open"],
+          ["`locks/`", "One lock per running wrapper, the ledger lock every process holds while it has the ledger open and locks that let only one prune, one import, one daemon and one budget change run at a time"],
+          ["`budget.json`", "The size budget set with `footprints budget` and what its last check did"],
         ],
         caption: "The data directory",
       },
       {
         type: "p",
         text: "The blob store keeps copies of every file an agent touched, secrets included, so the folder has to stay private. Old history goes with `footprints prune`, by age, date, session, agent or a size budget. It prints what it would remove and changes nothing without `--yes`. The pruned actions and their file copies go to the Trash (the Recycle Bin on Windows) as one archive that `footprints import` restores with every original id. Prune is never offered over MCP, so an agent can never erase its own trail.",
+      },
+      {
+        type: "p",
+        text: "`footprints budget 2GB` does the same by itself. After a command a person runs, at most once a day, it moves the oldest history (only actions finished more than 24 hours ago) into one archive in the Trash until the folder fits. It never runs from an agent's hook and `footprints budget off` turns it off.",
       },
       { type: "h2", text: "Install" },
       {
@@ -174,7 +188,7 @@ const _footprints: Project = {
         rows: [
           ["Homebrew on macOS and Linux", "`brew install zaccesss/tap/footprints`"],
           ["Cargo (Rust 1.89 or later)", "`cargo install footprints`"],
-          ["Release binaries", "Five archives on each GitHub release since 0.2.0, each with a SHA-256 sum"],
+          ["Release binaries", "Five archives on each GitHub release since 0.2.0, each with a SHA-256 sum. Since 0.5.0 `gh attestation verify <file> --repo zaccesss/footprints` checks where a file was built"],
           ["winget on Windows", "`winget install zaccesss.Footprints` once the package is accepted. The first submission is pending review in the winget repository"],
           ["Menu bar app", "A universal macOS zip, a Windows installer, a Linux `.deb` and an AppImage on each release since 0.4.0. They are not signed yet, so macOS and Windows warn the first time"],
         ],
@@ -187,7 +201,7 @@ const _footprints: Project = {
       },
       {
         type: "p",
-        text: "That wraps one agent run, lists what it did, shows one change as a diff and takes it back. For an agent with native hooks, `footprints install claude-code --print` prints the settings to merge. Footprints never edits an agent's settings itself.",
+        text: "That wraps one agent run, lists what it did, shows one change as a diff and takes it back. For an agent with native hooks, `footprints install claude-code` shows the change to the agent's settings file as a diff and writes it only after a yes. It keeps a dated backup of the original and leaves every other byte of the file alone. `--uninstall` takes the hooks out again and `--print` only prints the snippet to merge by hand.",
       },
       { type: "h2", text: "How it has grown" },
       {
@@ -198,8 +212,9 @@ const _footprints: Project = {
           ["0.2.0", "Windows support, the daemon, hooks for Cursor, Codex CLI and Gemini CLI, the first menu bar app and release binaries published to crates.io"],
           ["0.3.0", "`footprints prune` and `footprints import`, plus the Homebrew tap and the winget packaging"],
           ["0.4.0", "The menu bar app on Windows and Linux, with its installers attached to every release"],
+          ["0.5.0", "`footprints budget`, an `install` that writes the hooks after asking, the Windows read-only attribute on undo, escaped terminal output, symlink-safe undo, checked archives and signed release attestations"],
         ],
-        caption: "Four releases, all on 5 November 2026",
+        caption: "0.1.0 to 0.4.0 on 5 November 2026 and 0.5.0 on 22 December 2026",
       },
       { type: "h2", text: "What is next" },
       {
@@ -209,12 +224,9 @@ const _footprints: Project = {
       {
         type: "ul",
         items: [
-          "An automatic size budget. `footprints prune --max-size` applies one when it is run, but nothing runs it on a schedule yet.",
           "A signed and notarised menu bar app. Signing needs an Apple Developer account and a Windows code signing certificate, which the project does not have yet.",
           "The menu bar app on GTK 4 for Linux, once Tauri's Linux backend moves to it.",
-          "`footprints install <agent>` that writes the hook block into an agent's settings after showing the change and asking. Today every install command only prints.",
           "The winget package, whose first version is pending review.",
-          "Restoring the Windows read-only attribute on undo.",
         ],
       },
       {

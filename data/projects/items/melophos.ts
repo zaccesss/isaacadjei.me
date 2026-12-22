@@ -6,9 +6,9 @@ const _melophos: Project = {
     id: "melophos",
     title: "MELOPHOS: Light-Guided Instrument Learning",
     description:
-      "An open instrument learning platform: a hub that lights the next notes above a keyboard or along a fretboard, scores what is played and keeps practice data on your own server. Early stage, with a working browser Studio for melody practice.",
+      "An open instrument learning platform: a hub that lights the next notes above a keyboard or along a fretboard, scores what is played and keeps practice data on your own server. The software is released. The boards are designed and waiting to be made.",
     longDescription:
-      "MELOPHOS (pronounced MEL-oh-fos, from the Greek for song and light) is a light-guided practice system I am designing. A small hub reads notes from an instrument over USB-MIDI, Bluetooth MIDI, a MIDI jack or an audio input, lights the notes to play on LED bars sized to real key spacing and logs every note against a practice session. The tagline is song made visible.\n\nLight-up keyboards already exist, but the ones I found were locked to one brand's app, one instrument and a subscription. MELOPHOS is built around instrument profiles, so a 61, 76 or 88 key keyboard or a guitar is a configuration change rather than a rebuild. The server is self-hosted with one Docker Compose command, so practice history stays on hardware you own.\n\nIt is early. The monorepo scaffold is in place for every component and the browser Studio already runs melody practice, with a simulated player standing in for a real performer. The hub board and the light bars are designed in KiCad and have passed the manufacturer's design review. Having them made and tested on the bench is next.",
+      "MELOPHOS (pronounced MEL-oh-fos, from the Greek for song and light) is a light-guided practice system I am designing. A small hub reads notes from an instrument over USB-MIDI, Bluetooth MIDI, a MIDI jack or an audio input, lights the notes to play on LED bars sized to real key spacing and logs every note against a practice session. The tagline is song made visible.\n\nLight-up keyboards already exist, but the ones I found were locked to one brand's app, one instrument and a subscription. MELOPHOS is built around instrument profiles, so a 61, 76 or 88 key keyboard or a guitar is a configuration change rather than a rebuild. The server is self-hosted with one Docker Compose command, so practice history stays on hardware you own.\n\nThe software is released as v0.2.0 (22 December 2026). One Rust scoring engine follows a live performance and builds to WebAssembly for the browser and to a Python module for the server. The self-hosted server installs with one command from signed images. The hub firmware is tested on a computer and the browser Studio has practice, progress, a rhythm game, offline use, remote lesson rooms and hub profiles over USB. The hub board and the light bars are designed in KiCad and have passed the manufacturer's design review. Nothing has run on real hardware yet: having the boards made and tested on the bench is next.",
     technologies: [
       "TypeScript",
       "Vite",
@@ -27,6 +27,17 @@ const _melophos: Project = {
       "FastLED",
       "KiCad",
       "Docker",
+      "React",
+      "React Aria",
+      "Next.js",
+      "Mosquitto",
+      "Prometheus",
+      "Grafana",
+      "NimBLE",
+      "maturin",
+      "WebRTC",
+      "WebSocket",
+      "Web Serial",
     ],
     category: "iot",
     featured: false,
@@ -44,12 +55,13 @@ const _melophos: Project = {
     getInvolved: { discussions: true, roadmap: "https://github.com/orgs/melophos/projects/1" },
     date: "2026",
     highlights: [
-      "Browser Studio with melody practice: an amber light shows the next note with the two after it dimmed, each note is checked for pitch and timing and a summary reports accuracy, timing and best streak",
-      "A Play demo button runs a song with a simulated player that drives the same scoring logic as a real MIDI keyboard",
-      "Rust scoring engine that matches each expected note with the closest press inside a 150 ms window and counts hits, misses and wrong notes",
+      "One Rust scoring engine that follows each hand on its own line with one shared tempo, built to WebAssembly for the Studio and to Python for the server with results identical bit for bit",
+      "A press the engine cannot place with confidence is marked not judged and counts neither for nor against the player",
+      "Browser Studio with practice, progress, a rhythm game with personal bests, MIDI import, offline use and remote lesson rooms, plus a Play demo that drives the same scoring as a real keyboard",
+      "A self-hosted server with accounts, hub pairing by a short code, MQTT from hubs, signed webhooks and a song library, installed with one command from signed amd64 and arm64 images",
+      "Hub firmware for the ESP32-S3 with USB-MIDI, Bluetooth MIDI, Melody, Rhythm and Listen modes, sessions over MQTT and Wi-Fi updates, tested on a computer and waiting for a board",
       "Instrument profiles with a JSON schema for 61, 76 and 88 key keyboards and a six-string guitar, shared by every component",
-      "Hub firmware scaffold for the ESP32-S3 with a 31250 baud MIDI input, a lock-free note bus and FastLED rendering, tested on the host",
-      "Monorepo of eight components, each published to its own read-only repository, with software under AGPL-3.0 and hardware under CERN-OHL-S-2.0",
+      "Monorepo of nine published components, with software under AGPL-3.0 and hardware under CERN-OHL-S-2.0",
     ],
     cover: "/images/projects/melophos/cover-studio.webp",
     order: 6,
@@ -58,6 +70,9 @@ const _melophos: Project = {
       { label: "MELOPHOS on GitHub", url: "https://github.com/melophos" },
       { label: "Roadmap", url: "https://github.com/melophos/melophos/blob/main/docs/roadmap.md" },
       { label: "Documentation", url: "https://github.com/melophos/melophos/tree/main/docs" },
+      { label: "Releases", url: "https://github.com/melophos/melophos/releases" },
+      { label: "Changelog", url: "https://github.com/melophos/melophos/blob/main/CHANGELOG.md" },
+      { label: "Self-hosting guide", url: "https://github.com/melophos/melophos/blob/main/docs/self-hosting.md" },
     ],
     sections: [
       {
@@ -70,7 +85,7 @@ const _melophos: Project = {
       {
         type: "callout",
         tone: "note",
-        text: "MELOPHOS is in early development. Everything shown here runs in the browser with a simulated player or a MIDI keyboard. The hub hardware is still in design.",
+        text: "The MELOPHOS software is released and the boards are designed and waiting to be made. Nothing has run on real hardware yet. Everything shown here runs in the browser with a simulated player or a MIDI keyboard.",
       },
       { type: "h2", text: "What it is for" },
       {
@@ -79,7 +94,7 @@ const _melophos: Project = {
       },
       {
         type: "p",
-        text: "Three practice modes are planned. Melody waits for the right note, Rhythm holds a set tempo and Listen plays the piece through. Later versions add remote lessons where a teacher's playing lights up a student's instrument over WebRTC, song import from audio and room lighting through WLED and Home Assistant.",
+        text: "The hub has three practice modes. Melody waits for the right note, Rhythm holds a set tempo and Listen plays the piece through. v0.2.0 adds the first parts of the platform: lesson rooms where two Studios connect over WebRTC through the player's own server, song import from audio, a Spotify learn list matched to the song library and room lighting through WLED and Home Assistant. Each has been tried with the software only and still needs proving with real calls, models and devices.",
       },
       { type: "h2", text: "Architecture" },
       {
@@ -102,7 +117,7 @@ const _melophos: Project = {
     CORE -- "WebAssembly" --> STUDIO["Studio<br/>browser app"]
     STUDIO <-- "HTTPS and WebSocket" --> SRV
     INST -. "Web MIDI" .-> STUDIO`,
-        caption: "The design the scaffold grows into. The PyO3 and WebAssembly builds of the scoring engine are still to come.",
+        caption: "How the parts fit. The hub side is tested on a computer and waits for a board.",
       },
       {
         type: "p",
@@ -110,12 +125,12 @@ const _melophos: Project = {
       },
       {
         type: "p",
-        text: "The server is FastAPI with Postgres and TimescaleDB. Note events live in a hypertable because one session can produce thousands of rows. Hubs publish to Mosquitto on per-device topics in batches every 250 ms. Redis and a worker handle slow imports away from the request path and MinIO stores recordings and imported files.",
+        text: "The server is FastAPI with Postgres and TimescaleDB. Note events live in a hypertable because one session can produce thousands of rows. Hubs publish to Mosquitto on per-device topics in batches every 250 ms and each hub may send 10 messages a second with 2,400 in hand. That leaves room for a backlog after an outage. A worker handles slow imports away from the request path and recordings go to any S3-compatible store. Prometheus and Grafana watch the stack. Every service drops its privileges and runs with a read-only root.",
       },
       { type: "h2", text: "The Studio and melody practice" },
       {
         type: "p",
-        text: "The Studio is the first piece people can use. It is a static TypeScript app built with Vite that talks to a keyboard directly through the Web MIDI API, so plain practice needs no server at all. Pick a song and a light strip above the on-screen keyboard shows the next note in amber, with the two after it glowing dimly, the same way the hub's LEDs will. Each played note is checked for pitch and for how far from the beat it landed. A wrong note is marked while the light waits on the right one, as a teacher would.",
+        text: "The Studio is the first piece people can use. It is React 19 with React Aria Components on Vite, installs and works offline from a service worker and talks to a keyboard directly through the Web MIDI API, so plain practice needs no server at all. Pick a song and a light strip above the on-screen keyboard shows the next note in amber, with the two after it glowing dimly, the same way the hub's LEDs will. Each played note is checked for pitch and for how far from the beat it landed. A wrong note is marked while the light waits on the right one, as a teacher would.",
       },
       {
         type: "p",
@@ -144,12 +159,12 @@ const _melophos: Project = {
       },
       {
         type: "p",
-        text: "Three public-domain pieces ship with it: Ode to Joy, Twinkle, Twinkle, Little Star and a C major scale. Web MIDI works in Chrome, Edge and desktop Firefox 108 and later. Safari and Firefox for Android cannot reach MIDI devices, so the Studio checks for Web MIDI support before it asks for access.",
+        text: "Four public-domain pieces ship with it: Ode to Joy, Twinkle, Twinkle, Little Star, a C major scale and Brother John with both hands. Other MIDI files can be imported and their hands corrected. Web MIDI works in Chrome, Edge and desktop Firefox 108 and later. Safari and Firefox for Android cannot reach MIDI devices, so the Studio checks for Web MIDI support before it asks for access.",
       },
       { type: "h2", text: "The scoring engine" },
       {
         type: "p",
-        text: "The Studio's live scoring follows one note at a time. For a whole stored performance I wrote a Rust crate that matches each expected note with the closest unused press of the same pitch inside a timing window, 150 ms by default, then counts what is left as misses and wrong notes. Wrong presses count against accuracy so mashing every key cannot score 100%. The plan is to compile this one crate to WebAssembly for the Studio and to a Python module through PyO3 for the server, so the same performance gets the same score in both places. Tempo tracking with dynamic time warping comes next, so a steady but slower performance is not scored as late.",
+        text: "The Studio's live scoring follows one note at a time. For a whole stored performance I wrote a Rust crate that matches each expected note with the closest unused press of the same pitch inside a timing window, 150 ms by default, then counts what is left as misses and wrong notes. Wrong presses count against accuracy so mashing every key cannot score 100%. The same crate now builds to WebAssembly for the Studio and to a Python module through PyO3 for the server. Both match the native build bit for bit on shared fixtures. A performance gets the same score everywhere. On top of it sits a follower that treats each hand as its own line with one shared tempo. A steady but slower performance is not scored as late. A press it cannot place with confidence is marked not judged. The follower is still in progress and every figure for it comes from synthetic performances: on an unseen set it called 33 of 86,197 right notes wrong, against 109 of 62,959 for the earlier design.",
       },
       { type: "h2", text: "The hub and the light bar" },
       {
@@ -217,13 +232,13 @@ const _melophos: Project = {
         type: "table",
         headers: ["Component", "Built so far", "Still to come"],
         rows: [
-          ["Studio", "Melody practice, Play demo, Web MIDI keyboard view and profiles", "Web Bluetooth, song library and progress views"],
-          ["Scoring engine", "The Rust score function and its tests", "WebAssembly and PyO3 bindings, tempo tracking"],
-          ["Hub firmware", "MIDI jack input, note bus, FastLED bars and session capture", "USB-MIDI host, Bluetooth MIDI, audio input and MQTT"],
-          ["Server", "Health check, sessions API with summaries, MQTT topic validation", "Postgres storage, MQTT subscriber and WebSocket feed"],
-          ["Hardware", "Hub board and octave LED bar rev A in design in KiCad 9, power budget and draft bill of materials", "First boards manufactured, enclosure and mounting rail"],
+          ["Studio", "Practice with falling notes, looping, slow-down and one-hand practice, progress views, a rhythm game, MIDI import, offline use, lesson rooms and hub profiles over Web Serial", "The hub screens: control, the fit wizard and the firmware installer"],
+          ["Scoring engine", "The Rust engine with its WebAssembly and Python builds and the tempo-following design", "Measuring it on recordings of real players"],
+          ["Hub firmware", "USB-MIDI, Bluetooth MIDI, the three modes, sessions over MQTT and Wi-Fi updates, tested on a computer", "Running on a real board"],
+          ["Server", "Accounts, pairing, Postgres storage, MQTT ingestion, webhooks, the song library and signed images with a one-command install", "Pairing checked against a real hub and a run on a Raspberry Pi 5"],
+          ["Hardware", "Hub board, octave bar and end bars rev A, the hub case, bar clips and diffusers, all designed", "First boards made and assembled, the printed enclosure and rail"],
         ],
-        caption: "Status from the project's architecture notes and roadmap.",
+        caption: "Status from the roadmap in the repository on 22 December 2026. v1 targets February 2027.",
       },
     ],
     references: [
@@ -255,7 +270,7 @@ const _melophos: Project = {
       {
         title: "PyO3 user guide",
         url: "https://pyo3.rs/",
-        note: "How the Rust scoring engine will be exposed to the Python server.",
+        note: "How the Rust scoring engine is exposed to the Python server.",
       },
     ],
   }

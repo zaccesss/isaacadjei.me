@@ -7,9 +7,9 @@ const _zacess: Project = {
     id: "zacess",
     title: "Zacess: Make Every Page Accessible",
     description:
-      "A free, open-source reader that turns PDFs, scans and web pages into notes in your own reading profile, plus an accessibility profile for every terminal, editor and web page, code themes, terminal scenes and games, all from one contrast-checked palette.",
+      "A free, open-source reader that turns PDFs, slides, scans, web pages and lecture projectors into notes in your own reading profile, plus an accessibility profile for every terminal, editor and web page, code themes, terminal scenes and games, all from one contrast-checked palette.",
     longDescription:
-      "Zacess (said like success, from the Latin cēdō, the root of both access and success) is a reader I am building for people who find standard documents hard to read. You open a PDF, a photo of a handout, a Word file or a web page and it comes back as notes in a reading profile you set once: font, size up to 96 points, line and letter spacing, column width, a contrast theme and a reading ruler. It can read the page aloud with the voices already on the device and export clean HTML or EPUB 3.\n\nI read with one eye, so contrast, size and spacing are practical needs for me. Much of what I study arrives as slides, PDFs with no text layer and photos of whiteboards, which are the formats that are hardest to read. The tools that help are scattered and some keep your files on someone else's server. Zacess is the single tool I wanted: it does the work in the browser, never uploads a file, needs no account and tracks nothing.\n\nThe heart of it is a core written in Rust and compiled to WebAssembly, which lays out text, finds the reading order, marks every doubtful word and writes the document. The same code runs in the browser version at app.zacess.com now and will run inside the desktop and mobile apps later. pdf.js reads PDFs, Tesseract recognises pictures on the device and mammoth turns Word files into HTML before the core takes over. The interface is React with shadcn/ui on Radix. It is checked with axe and on WebKit as well as Chromium so it works by touch on phones and tablets.\n\nThe contrast themes also became ten code themes for ten editors and eight terminals. Eight of them keep every code colour at 7 to 1 on the background and the gentler Warm pair keeps 4.5 to 1. The same themes colour two terminal products: Zacess Scenes, calm animated scenes that show how a Rust build stands, plus Zacess Games, fourteen original games built on Scenes. Zacess Profile carries the same idea to terminals and editors: you state your needs once in a small file and the zprf command writes a palette for seven apps, checked against WCAG 2.2 and under simulated colour vision deficiencies.",
+      "Zacess (said like success, from the Latin cēdō, the root of both access and success) is a reader I am building for people who find standard documents hard to read. You open a PDF, a photo of a handout, a Word file or a web page and it comes back as notes in a reading profile you set once: font, size up to 96 points, line and letter spacing, column width, a contrast theme and a reading ruler. It can read the page aloud with the voices already on the device and export clean HTML or EPUB 3.\n\nI read with one eye, so contrast, size and spacing are practical needs for me. Much of what I study arrives as slides, PDFs with no text layer and photos of whiteboards, which are the formats that are hardest to read. The tools that help are scattered and some keep your files on someone else's server. Zacess is the single tool I wanted: it does the work in the browser, never uploads a file, needs no account and tracks nothing.\n\nThe heart of it is a core written in Rust and compiled to WebAssembly, which lays out text, finds the reading order, marks every doubtful word and writes the document. The same code runs in the browser version at app.zacess.com now and will run inside the desktop and mobile apps later. pdf.js reads PDFs, Tesseract recognises pictures on the device and mammoth turns Word files into HTML before the core takes over. Since December, Rust readers in their own WebAssembly modules open PowerPoint, OpenDocument, RTF, EPUB and spreadsheets and read QR codes, chart values and equations. Eight releases later the browser version works offline and has a library, study cards, audio recording and a lecture mode that reads slides from the projector through the camera. The latest is 0.8.0 on 22 December 2026. The interface is React with shadcn/ui on Radix. It is checked with axe and on WebKit as well as Chromium so it works by touch on phones and tablets.\n\nThe contrast themes also became ten code themes for ten editors and eight terminals. Eight of them keep every code colour at 7 to 1 on the background and the gentler Warm pair keeps 4.5 to 1. The same themes colour two terminal products: Zacess Scenes, calm animated scenes that show how a Rust build stands, plus Zacess Games, fourteen original games built on Scenes. Zacess Profile carries the same idea to terminals and editors: you state your needs once in a small file and the zprf command writes a palette for seven apps, checked against WCAG 2.2 and under simulated colour vision deficiencies.",
     technologies: [
       "Rust",
       "WebAssembly",
@@ -33,6 +33,15 @@ const _zacess: Project = {
       "Playwright",
       "axe-core",
       "GitHub Actions",
+      "JSZip",
+      "IndexedDB",
+      "MathML",
+      "rxing",
+      "calamine",
+      "lopdf",
+      "ONNX Runtime Web",
+      "Oxlint",
+      "WebExtensions",
     ],
     category: "software",
     featured: false,
@@ -69,7 +78,9 @@ const _zacess: Project = {
       "Text recognition on the device, with a confidence for every word and the doubtful ones marked so you can check them",
       "Read aloud that starts from a tap, so it works on iPhone and iPad, using on-device voices unless online ones are switched on",
       "Links inside documents become real links with a list of them. No address is ever fetched",
-      "A 440 KB Rust core compiled to WebAssembly, shared by the browser version and the apps to come",
+      "A Rust core compiled to WebAssembly (884 KB, 346 KB compressed), shared by the browser version and the apps to come, with each extra reader loaded only when a file needs it",
+      "Lecture mode: point the camera at the projector and each new slide or step is read once and saved as a page, with the pictures kept on the device",
+      "Works offline after one visit, with a library, study cards that export to Anki and Notion, recording that saves as it goes and translations side by side",
       "Zero axe violations at WCAG 2.2 A and AA, 44 pixel touch targets and checks on WebKit as well as Chromium",
       "Ten code themes for ten editors and eight terminals, generated from one palette with every code colour at 7 to 1 or more on the background (4.5 to 1 in the gentler Warm pair), in the VS Code, Open VSX, JetBrains, Zed and Obsidian stores and as Chrome and Firefox themes",
       "A selection, current line and find match that always stand out, measured by the same check as the colours",
@@ -78,6 +89,7 @@ const _zacess: Project = {
       "Zacess Profile: needs stated once and written as checked settings for seven apps (Ghostty, kitty, WezTerm, Alacritty, tmux, Neovim and VS Code), with each of the ten starter profiles measuring 224 colour pairs, plus a browser extension in the Chrome, Firefox and Edge stores",
     ],
     releaseRepos: [
+      { name: "Zacess reader", repo: "zacesshq/zacess" },
       { name: "Zacess Themes", repo: "zacesshq/themes" },
       { name: "Zacess Profile", repo: "zacesshq/profile" },
       { name: "Zacess Scenes", repo: "zacesshq/scenes" },
@@ -85,6 +97,8 @@ const _zacess: Project = {
     ],
     links: [
       { label: "Install every Zacess tool", url: "/install" },
+      { label: "Reader releases", url: "https://github.com/zacesshq/zacess/releases" },
+      { label: "Reader changelog", url: "https://github.com/zacesshq/zacess/blob/main/CHANGELOG.md" },
       { label: "Code themes", url: "https://zacess.com/themes/" },
       { label: "Zacess Themes on the VS Code Marketplace", url: "https://marketplace.visualstudio.com/items?itemName=zacess.zacess-themes" },
       { label: "Zacess Scenes", url: "https://zacess.com/scenes/" },
@@ -107,10 +121,17 @@ const _zacess: Project = {
           ["PDF page with no text", "Drawn to a canvas and recognised with Tesseract", "Works"],
           ["Photo or scan", "Tesseract in a worker, with the photo's rotation respected and large images capped at 12 million pixels", "Works"],
           ["Word file (.docx)", "mammoth turns it into HTML and the core reads that", "Works"],
-          ["Web page, Markdown, text and pasted text", "Read directly by the core", "Works"],
-          ["HTML and EPUB 3 export", "Written by the core in the current reading profile", "Works"],
+          ["PowerPoint, OpenDocument text and slides", "A Rust reader for Office and OpenDocument packages, with SmartArt read as nested lists and chart values as tables", "Works"],
+          ["RTF and EPUB", "Rust readers that keep headings, lists and bold text", "Works"],
+          ["Spreadsheets, CSV and TSV", "Excel and OpenDocument sheets open as tables with captions and column headers", "Works"],
+          ["QR codes and barcodes", "Read in images, PDFs and slide pictures. The contents are shown and the address is never followed", "Works"],
+          ["Equations", "From Word, PowerPoint, OpenDocument, EPUB, web pages and Markdown, shown as real mathematics and read aloud. Printed equations in photos are read on the device after a one-off download of about 134 MB", "Works"],
+          ["Moodle and Common Cartridge course files", "A course outline with each page inside", "Works"],
+          ["A lecture projector", "The camera spots a new slide or step and reads it once", "Works"],
+          ["PDF accessibility check", "Tags, title, language, text, heading levels and reading order, with page references and repair steps", "Works"],
+          ["Web page, Markdown, text and pasted text", "Read directly by the core. Paste text reads the clipboard in one press", "Works"],
+          ["HTML and EPUB 3 export", "Written by the core in the current reading profile, with a translation beside the original if you have one", "Works"],
           ["Braille-ready export", "Exists in the core and needs liblouis built for WebAssembly", "Not in the browser yet"],
-          ["PowerPoint", "Not read yet", "Not yet"],
         ],
         caption: "What the browser version opens and writes",
       },
@@ -122,7 +143,7 @@ const _zacess: Project = {
       {
         type: "diagram",
         code: `flowchart LR
-    F["A file, a photo or pasted text"] --> R["Readers in the browser<br/>pdf.js, Tesseract, mammoth"]
+    F["A file, a photo, the camera or pasted text"] --> R["Readers in the browser<br/>pdf.js, Tesseract, mammoth<br/>and Rust readers in WebAssembly"]
     R --> C["Zacess core<br/>Rust compiled to WebAssembly"]
     C --> D["Document<br/>blocks, runs and confidence"]
     P["Your reading profile"] --> V["Reading view"]
@@ -271,7 +292,8 @@ const _zacess: Project = {
         headers: ["What", "Where it lives", "Leaves the device"],
         rows: [
           ["The file you open", "In memory while the page is open", "Never"],
-          ["Recognised text and the document", "In memory while the page is open", "Never"],
+          ["Recognised text and the document", "In memory while the page is open. In this browser's IndexedDB once you save it to the library", "Never"],
+          ["Recordings, study cards and lecture slides", "This browser's IndexedDB, saved a few seconds at a time", "Never, unless you export a backup yourself"],
           ["Reading profile", "This browser's local storage under zacess.profile", "Never"],
           ["Colour mode and panel choice", "Local storage under zacess.theme and zacess.panel", "Never"],
           ["Voices", "The ones already on the device", "Only if online voices are switched on and then only the text being read"],
@@ -280,7 +302,7 @@ const _zacess: Project = {
       },
       {
         type: "p",
-        text: "The page's content security policy lets it connect only to its own origin, the recogniser, the PDF reader and every font are served from the app itself and the app has no account, cookie or analytics. The policy and the other security headers are sent by the host, so the browser enforces them.",
+        text: "The page's content security policy lets it connect only to its own origin. The recogniser, the PDF reader, the equation model and every font are served from the app itself and the equation model is checked against a fixed checksum before it runs. The app has no account, cookie or analytics. The host sends the policy with HSTS and a Permissions-Policy that allows only the camera, the microphone and the screen wake lock for the app itself. A backup or a Word file built to unpack to far more than its size is refused before it can fill the device's memory.",
       },
       { type: "h2", text: "Where it runs" },
       {
@@ -370,14 +392,16 @@ const _zacess: Project = {
         type: "table",
         headers: ["Check", "What it covers"],
         rows: [
-          ["Core tests", "About 300 tests across import, layout, the reading model, exports and the library"],
-          ["WebAssembly tests", "20 tests of the functions the browser calls"],
-          ["Browser app tests", "57 tests with Vitest, Testing Library and axe"],
+          ["Rust tests", "566 across the core, the readers, the WebAssembly functions and the command line"],
+          ["Browser app tests", "611 tests in 55 files with Vitest, Testing Library and axe"],
+          ["Browser extension", "30 tests of its hand-over to the reader"],
+          ["Browser checks", "Playwright in Chromium and WebKit, covering lecture mode, recording, offline use, equations in photos, 400 percent zoom and nothing moving with reduced motion"],
           ["Accessibility", "Zero axe violations at WCAG 2.2 A and AA on every screen plus AAA contrast in the reading view"],
           ["Touch and layout", "15 device profiles on WebKit and Chromium, in light and dark, with no control under 44 pixels and no sideways scroll at 320 pixels or at 200 percent zoom"],
-          ["Document quality", "A fixed set of documents is scored on every change for characters, numbers, reading order and headings, so a change can never quietly make a document harder to read"],
+          ["Document quality", "A fixed set of documents is scored on every change for characters, numbers, reading order, headings, line spacing, equations and codes, so a change can never quietly make a document harder to read"],
+          ["Supply chain", "Every workflow action pinned to a commit, a dependency review on every pull request and a Rust advisory audit"],
         ],
-        caption: "What runs on every change",
+        caption: "What runs on every change. Counts from the 0.8.0 tree on 22 December 2026",
       },
       { type: "h2", text: "The demos" },
       {
@@ -454,25 +478,30 @@ const _zacess: Project = {
           ["29 October 2026", "Code themes 0.6.1 with eight themes in six stores and Zacess Games 0.1.0 and 0.2.0"],
           ["30 October 2026", "Scenes 0.5.0 with a follow mode that reacts to every command in a shell"],
           ["1 November 2026", "Scenes 0.5.1, which keeps follow mode running on Windows when a long log is emptied"],
-          ["3 November 2026", "Scenes 0.6.0 on crates.io, Homebrew and winget; Games 0.3.0 with Learn to Code levels edited in place"],
+          ["3 November 2026", "Scenes 0.6.0 on crates.io, Homebrew and winget; Games 0.3.0 with Learn to Code levels edited in place; the reader's first tagged release, 0.1.0, with the Deep Contrast reading themes"],
           ["4 November 2026", "Games 0.4.0 with the Homebrew and winget packages kept at each release"],
           ["5 November 2026", "Zacess Profile 0.1.0 to 0.2.1, one accessibility profile for terminals, editors and the browser"],
           ["6 November 2026", "Profile 0.2.2 with the browser extension in the Chrome, Firefox and Edge stores"],
+          ["8 November 2026", "The reader 0.2.0 with the Warm reading themes. Code themes 1.0.0 with the Warm pair, which took the family to ten, plus all ten as Chrome and Firefox themes. Scenes 1.0.0 in solid pixel art with 26 new scenes, 65 in all. Games 1.0.0 with pixel art boards. Profile 1.0.0 with ten starter profiles"],
+          ["6 and 7 December 2026", "Code themes 1.1.0 to 1.3.0: every theme passing an independent colour vision audit, Obsidian accent variables and a status bar button in VS Code that switches theme. Scenes and Games 1.1.1 in the new colours"],
+          ["15 December 2026", "The reader 0.3.0 with PowerPoint, OpenDocument, RTF, EPUB, spreadsheets, QR codes, chart tables, 14 document languages and a PDF accessibility check. Code themes 1.4.0 with Zellij"],
+          ["16 December 2026", "The reader 0.4.0 to 0.6.0 with a browser extension, the library, study cards, recording, equations, translations side by side and offline reading"],
+          ["22 December 2026", "The reader 0.7.0 with lecture mode, one-press paste and a security and accessibility audit, then 0.8.0 with equations read from photos and course files and SmartArt in the browser"],
         ],
         caption: "Dates from each repository's releases",
       },
       { type: "h2", text: "What is next" },
       {
         type: "p",
-        text: "The core already has lecture capture, study tools, bilingual reading, universal capture, questions answered only from your own material and a local-first sync engine. They need interfaces, so the roadmap works through them in phases, each useful on its own and each tested with people who have different access needs before it ships.",
+        text: "Much of the first two phases now works in the browser: lecture mode, recording, the extension, study cards, translations side by side, QR codes and equations. What is left of them needs real devices: a projector in a real lecture theatre, recording that survives a phone's screen lock and the apps. The core also has questions answered only from your own material and a local-first sync engine, which still need interfaces. The roadmap works through it all in phases, each useful on its own and each tested with people who have different access needs before it ships.",
       },
       {
         type: "table",
         headers: ["Phase", "What it brings"],
         rows: [
           ["v0", "A two-week test build on real devices, used by people who rely on screen readers every day"],
-          ["v1", "Lecture mode: slides captured from the projector with repeats skipped, plus lecture audio recorded on the device"],
-          ["v2", "Universal capture with a browser extension, study and bilingual reading, QR codes, maths and more file formats"],
+          ["v1", "Lecture mode and lecture audio on the device. Both work in the browser and wait for testing in real lectures and on phones"],
+          ["v2", "Universal capture with a browser extension, study and bilingual reading, QR codes, maths and more file formats. The browser parts shipped in December and the apps are left"],
           ["v3", "Lecturer mode with a live slide feed for every student, accessible collaboration and connections to learning platforms and storage"],
           ["v4", "Optional helpers that describe a diagram or explain a block more simply, always labelled and kept affordable with batching and prompt caching"],
         ],
@@ -480,7 +509,7 @@ const _zacess: Project = {
       },
       {
         type: "p",
-        text: "Alongside the phases come the apps for Windows, macOS, Linux, iOS and Android on the same core, an interface ready for translation, reading documents in more languages and research into a Zacess typeface for low vision. The roadmap lives in the issues of the repository and anyone is welcome to join in. Beside the reader, [Zacess Games](https://zacess.com/games/) takes ideas for new games through a game idea form in its repository and extra Trace, Relay and Learn to Code levels can be written in Lua without building anything.",
+        text: "Alongside the phases come the apps for Windows, macOS, Linux, iOS and Android on the same core, an interface ready for translation (English is the only interface language for now) and research into a Zacess typeface for low vision. The roadmap lives in the issues of the repository and anyone is welcome to join in. Beside the reader, [Zacess Games](https://zacess.com/games/) takes ideas for new games through a game idea form in its repository and extra Trace, Relay and Learn to Code levels can be written in Lua without building anything.",
       },
     ],
 }

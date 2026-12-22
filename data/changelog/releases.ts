@@ -11,6 +11,14 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.142.2",
+    date: "2026-12-22",
+    changed: [
+      "The Footprints, PHAEMOS, Zacess and MELOPHOS project pages cover their latest releases: Footprints 0.5.0, PHAEMOS v2.9.0, the Zacess reader 0.8.0 with the newest themes, scenes, games and profile and MELOPHOS v0.2.0",
+      "The PHAEMOS page describes the anomaly model as it works today, with its measured results on simulated machines",
+    ],
+  },
+  {
     version: "v2.142.1",
     feed: false,
     date: "2026-12-22",
