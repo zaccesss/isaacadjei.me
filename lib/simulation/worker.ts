@@ -1,4 +1,4 @@
-import type { FromWorker, ToWorker } from "./messages"
+import type { FromWorker, LiftCommand, MillCommand, ToWorker } from "./messages"
 import type { LiftRig } from "./lift"
 import type { MillRig } from "./mill"
 
@@ -10,6 +10,15 @@ let timer: ReturnType<typeof setTimeout> | undefined
 let last = 0
 let owed = 0
 let pace = 1
+
+const COMMANDS: ReadonlySet<string> = new Set<(LiftCommand | MillCommand)["do"]>([
+  "callDown", "callUp", "callFor", "startDown", "startUp", "startFor", "turn", "hang", "cutPower",
+])
+
+function obey(command: LiftCommand | MillCommand) {
+  const method = COMMANDS.has(command.do) ? rig?.[command.do as keyof typeof rig] : undefined
+  if (typeof method === "function") (method as (...args: unknown[]) => void).apply(rig, command.with)
+}
 
 const say = (message: FromWorker) => self.postMessage(message)
 
@@ -63,7 +72,7 @@ self.onmessage = ({ data }: MessageEvent<ToWorker>) => {
     .then(async () => {
       if ("start" in data) await start(data.start)
       else if ("run" in data) run(data.run)
-      else if (rig) (rig[data.command.do as keyof typeof rig] as (...args: unknown[]) => void)(...data.command.with)
+      else obey(data.command)
     })
     .catch((error: unknown) => say({ failed: String(error) }))
 }

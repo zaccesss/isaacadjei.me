@@ -10,7 +10,7 @@ import { ratioLabel } from "@/lib/content/contrast"
 
 const page = (id: string) => renderToStaticMarkup(createElement(ProjectDetail, { project: projects.find((p) => p.id === id)! }))
 const pages = new Map(projects.map((p) => [p.id, page(p.id)]))
-const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+const text = (html: string) => html.split(/<[^>]*>/).join("").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

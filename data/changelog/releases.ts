@@ -11,6 +11,12 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.143.1",
+    date: "2026-12-25",
+    feed: false,
+    security: ["The goods lift and CNC simulations only accept the commands their own buttons send"],
+  },
+  {
     version: "v2.143.0",
     date: "2026-12-25",
     changed: [

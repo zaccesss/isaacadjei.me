@@ -101,6 +101,7 @@ import _13 from "./issues/issue-13"
 import _14 from "./issues/issue-14"
 import _15 from "./issues/issue-15"
 import _16 from "./issues/issue-16"
+import _17 from "./issues/issue-17"
 import _o1 from "./issues/outside-01"
 import _o2 from "./issues/outside-02"
 import _o3 from "./issues/outside-03"
@@ -134,7 +135,7 @@ import _m14 from "./issues/midweek-14"
 import _m15 from "./issues/midweek-15"
 import _m16 from "./issues/midweek-16"
 
-const files: NewsletterIssueFile[] = [_0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _12_1, _13, _14, _15, _16, _o1, _o2, _o3, _o4, _o5, _o6, _o7, _o8, _o9, _o10, _o11, _o12, _o13, _o14, _o15, _o16, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11, _m12, _m13, _m14, _m15, _m16]
+const files: NewsletterIssueFile[] = [_0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _12_1, _13, _14, _15, _16, _17, _o1, _o2, _o3, _o4, _o5, _o6, _o7, _o8, _o9, _o10, _o11, _o12, _o13, _o14, _o15, _o16, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11, _m12, _m13, _m14, _m15, _m16]
 
 function dayAfter(date: string): string {
   const [y, m, d] = date.split("-").map(Number)

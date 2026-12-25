@@ -2,6 +2,12 @@
 
 Release notes for the public site, generated from its changelog page. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.143.1] - 2026-12-25
+
+### Security
+
+- The goods lift and CNC simulations only accept the commands their own buttons send
+
 ## [2.143.0] - 2026-12-25
 
 ### Changed
