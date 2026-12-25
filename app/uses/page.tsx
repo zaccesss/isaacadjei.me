@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import { Monitor, Code2, Terminal, Wrench, Globe, Gamepad2, BookOpen } from "lucide-react"
 import PageHeader from "@/components/layout/PageHeader"
+import { BrandIcon } from "@/components/shared/media/BrandIcon"
 
 export const metadata: Metadata = sharePage({
   title: "Uses",
@@ -219,7 +220,7 @@ const sections: Array<{
         name: "Zacess themes",
         icon: "/images/ventures/zacess.png",
         href: "https://zacess.com",
-        detail: <>Every terminal and editor I use wears the Zacess themes: ten themes, light and dark, that grew out of the contrast settings in <Link href="/projects/zacess" className="body-link">Zacess</Link>, my accessible document reader. Eight are high contrast, with every code colour at 7:1 or more against its background. Warm Dark and Warm Light are a gentler pair at 4.5:1 for anyone who finds high contrast too intense. One command, zt, switches every terminal, editor and app on a machine at once. Zacess Deep Contrast Dark is my default.</>,
+        detail: <>Every terminal and editor I use wears the Zacess themes: ten themes, light and dark, that grew out of the contrast settings in <Link href="/projects/zacess" className="body-link">Zacess</Link>, my app for reading any document. Eight are high contrast, with every code colour at 7:1 or more against its background. Warm Dark and Warm Light are a gentler pair at 4.5:1 for anyone who finds high contrast too intense. One command, zt, switches every terminal, editor and app on a machine at once. Zacess Deep Contrast Dark is my default.</>,
       },
       {
         name: "High contrast terminal palette",
@@ -579,24 +580,13 @@ export default function UsesPage() {
               {items.map(({ name, detail, icon, href }) => (
                 <li key={name} className="space-y-1">
                   <div className="flex items-center gap-2">
-                    {icon && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={icon}
-                        alt=""
-                        aria-hidden="true"
-                        width={16}
-                        height={16}
-                        className="w-4 h-4 object-contain shrink-0"
-                        loading="lazy"
-                      />
-                    )}
+                    {icon && <BrandIcon src={icon} size={16} className="w-4 h-4" />}
                     {href ? (
                       <a
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-medium body-link"
+                        className="tap text-sm font-medium body-link"
                       >
                         {name}
                       </a>

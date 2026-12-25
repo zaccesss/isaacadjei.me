@@ -41,6 +41,15 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Vercel gives the project an address of its own, which served the whole site past Cloudflare. Every page read
+      // there was billed. It sends readers to the real address now. The API and Next's own files stay as they are, since
+      // Vercel's scheduled jobs call them there
+      {
+        source: "/:path((?!api/|_next/).*)",
+        has: [{ type: "host", value: "example-portfolio.vercel.app" }],
+        destination: "https://isaacadjei.me/:path",
+        permanent: true,
+      },
       // renamed the posts analytics route from blog-analytics to post-analytics; keep old links working.
       // the World Cup predictor note generalised into a multi-sport platform; keep the old link working.
       { source: "/notes/world-cup-ai-predictor", destination: "/notes/multi-sport-ai-predictor", permanent: true },
@@ -85,16 +94,23 @@ const nextConfig = {
         headers: [{ key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
       })),
       // public pages on isaacadjei.me no longer pass through middleware (it is billed as Fluid Active CPU on every run), so
-      // the two headers it used to add come from here. Cloudflare may hold a public page for two hours: deploys, the
-      // midnight refresh, the 08:00 newsletter release and maintenance switches purge the zone. An open source, guestbook or
-      // friends change purges its own pages. The pattern leaves out the private and one-off pages, the API, Next's
-      // assets and any file
+      // the two headers it used to add come from here. Cloudflare may hold a public page for a day: deploys, the
+      // midnight refresh, the 08:00 newsletter release and maintenance switches purge the zone. No copy outlives the
+      // day anyway. An open source, guestbook or friends change purges its own pages. Two hours meant each of
+      // Cloudflare's locations asked Vercel again up to twelve times a day for a page that had not changed and a
+      // crawler reading the 500 tag pages found almost none of them held. The first pattern leaves out the private and
+      // one-off pages, the API, Next's assets, any file and the pages whose figures move every hour, which keep two
       ...[
         {
-          source: "/((?!dashboard(?:/|$)|api/|_next/|maintenance(?:/|$)|cv(?:/|$)|newsletter/confirm)(?!.*\\.).*)",
+          source: "/((?!dashboard(?:/|$)|api/|_next/|maintenance(?:/|$)|cv(?:/|$)|newsletter/confirm|stats(?:/|$)|open-source(?:/|$))(?!.*\\.).*)",
+          has: [{ type: "host", value: "isaacadjei.me" }],
+          headers: [{ key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=86400, stale-while-revalidate=3600" }],
+        },
+        ...["/stats/:path*", "/open-source/:path*"].map((source) => ({
+          source,
           has: [{ type: "host", value: "isaacadjei.me" }],
           headers: [{ key: "Cloudflare-CDN-Cache-Control", value: "public, max-age=7200, stale-while-revalidate=600" }],
-        },
+        })),
         // the pages a dashboard change can alter carry a Cache-Tag (lib/ops/public-cache-tags.mjs), so the change empties
         // every version Cloudflare holds of them, the RSC payloads included (refreshPublicPages in lib/ops/public-pages.ts).
         // Cloudflare reads the header and never passes it on

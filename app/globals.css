@@ -6,6 +6,10 @@
 @utility container {
   margin-inline: auto;
   padding-inline: 2rem;
+  /* a small phone or one with its display zoomed in has no room for wide margins */
+  @media (width < --theme(--breakpoint-xs)) {
+    padding-inline: 1.25rem;
+  }
   @media (width >= --theme(--breakpoint-sm)) {
     max-width: none;
   }
@@ -18,6 +22,9 @@
 }
 
 @theme {
+  /* 360 pixels. An iPhone with its display zoomed in is 320 wide */
+  --breakpoint-xs: 22.5rem;
+
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -208,10 +215,22 @@ html.apple {
 }
 
 @layer base {
+  /* a paragraph across a whole monitor is hard to follow back to the start of its next line. This sits in the base layer,
+     so any width a page sets still wins and centred text keeps the full box it is centred in */
+  .dashboard-page :is(p, figcaption):not(.text-center, .text-center *) {
+    max-width: 80ch;
+  }
   /* v4 stopped giving buttons a pointer cursor, so this keeps the v3 behaviour */
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+  /* a browser draws these at 13 pixels, where the mark inside is hard to see */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
   }
   * {
     border-color: hsl(var(--border));
@@ -219,6 +238,8 @@ html.apple {
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    /* a word too long for its line, such as a function name, breaks and never widens the page */
+    overflow-wrap: break-word;
   }
   /* every heading takes the heading face; body text, labels and figures stay in the body face. The value is written
      out rather than read from --font-heading, which lives on :root where the next/font variable on <body> does not
@@ -259,9 +280,17 @@ html.apple {
   p, li, blockquote {
     text-wrap: pretty;
   }
+  /* the span is where the chart library measures a label before it places it. Measured in other figures, a label such as
+     "21 Dec" came out too narrow and lost its end at the edge of the drawing */
   .recharts-text,
-  .recharts-legend-item-text {
+  .recharts-legend-item-text,
+  #recharts_measurement_span {
     font-variant-numeric: tabular-nums;
+  }
+  /* a key's words stay in the text colour. The chart library writes them in the colour of their series and a few of those
+     are too pale to read. The mark beside each keeps its colour */
+  .recharts-legend-item-text {
+    color: hsl(var(--foreground)) !important;
   }
 }
 
@@ -299,6 +328,35 @@ html.apple {
 
   @media (prefers-reduced-motion: no-preference) {
     transition: color 150ms ease, text-decoration-color 150ms ease;
+  }
+}
+
+/* a small button in a row of them. It stays as small as it looks with a mouse and grows to 44 by 44 pixels under a
+   finger. The button itself grows and not an area around it so an edit and a delete side by side never share a press */
+@utility press {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (pointer: coarse) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+/* a small link or icon on its own that is pressed over at least 44 by 44 pixels, with nothing around it moving. For a block
+   or a flex box only: a link that wraps inside a sentence has no single middle */
+@utility tap {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
   }
 }
 
@@ -401,6 +459,26 @@ html.apple {
   animation: marquee-scroll 14s linear infinite;
 }
 
+/* on a phone a table whose cells are too long for narrow columns is read as one block for each row, whose first cell is
+   its heading (lib/content/table-columns.ts picks the tables and the look) */
+@media (max-width: 639px) {
+  [data-blocks],
+  [data-blocks] :is(thead, tbody, tr, th, td) { display: block; }
+  [data-blocks] tr { padding: 0.875rem 1rem; }
+  [data-blocks] :is(th, td) { padding: 0; }
+  [data-blocks] :is(th, td):first-child { font-weight: 600; }
+  [data-blocks] td + td { margin-top: 0.375rem; }
+  /* three columns or more: every value after the heading follows the name of its column */
+  [data-blocks]:not([data-blocks="pair"]) thead { display: none; }
+  [data-blocks]:not([data-blocks="pair"]) td + td::before { content: attr(data-head) ": "; font-weight: 500; color: hsl(var(--foreground)); }
+  /* rows that are numbered: the number and the cell beside it are the heading together */
+  [data-blocks="numbered"] :is(td:first-child, td:nth-child(2)) { display: inline; font-weight: 600; }
+  [data-blocks="numbered"] td:first-child::after { content: ". "; }
+  [data-blocks="numbered"] td:nth-child(2)::before { content: none; }
+  /* two columns: their names stay at the top as the key to every block, in the weight of what they name */
+  [data-blocks="pair"] th + th { margin-top: 0.125rem; font-weight: 400; }
+}
+
 /* skills icon grid: rows of fixed-width cards, centred. It wraps like text, so a last row with fewer cards sits in
    the middle and not against the left edge */
 .skills-grid {
@@ -434,9 +512,57 @@ html.apple {
 .animate-fade-up.stagger-8  { animation-delay: 0.56s; animation-fill-mode: both; }
 .animate-fade-up.stagger-9  { animation-delay: 0.63s; animation-fill-mode: both; }
 
-/* TipTap rich text editor (notes + diary). The prose classes handle headings, lists and code block
-   layout; I add only what prose does not cover - the empty-state placeholder, task-list checkboxes and
-   the lowlight syntax-highlight token colours. Scoped to .ProseMirror so nothing else is affected. */
+/* written text: notes, the diary, guides, project notes and the Assistant's replies, both read and while it is written. The
+   classes carry the names of a Tailwind plugin this site never installed so for a long time a heading looked like a line of
+   bold, a list had no bullets and a table had no lines. Everything sits in the components layer and inside :where() so a
+   utility class always wins. Sizes are in em, which lets one set of rules serve the page and a small card */
+@layer components {
+  .prose { font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .prose-sm { font-size: 1rem; line-height: 1.65; }
+  .prose-xs { font-size: var(--text-sm); line-height: 1.6; }
+
+  .prose :where(p, ul, ol, blockquote, table, .tableWrapper, .written-table, pre, img, hr):not(:where(.not-prose, .not-prose *)) { margin-block: 0.85em; }
+  .prose :where(h1, h2, h3, h4, h5, h6):not(:where(.not-prose, .not-prose *)) { font-family: var(--font-heading, inherit); font-weight: 600; line-height: 1.3; color: hsl(var(--foreground)); text-wrap: balance; margin-block: 1.6em 0.5em; }
+  .prose :where(h1) { font-size: 1.5em; }
+  .prose :where(h2) { font-size: 1.28em; }
+  .prose :where(h3) { font-size: 1.12em; }
+  .prose :where(h4, h5, h6) { font-size: 1em; }
+  /* a small card has a title of its own, which the headings inside its text must not outgrow */
+  .prose-xs :where(h1, h2) { font-size: 1.12em; }
+  .prose-xs :where(h3, h4, h5, h6) { font-size: 1em; }
+
+  .prose :where(ul):not(:where(.not-prose, .not-prose *)) { list-style: disc; padding-inline-start: 1.5em; }
+  .prose :where(ul ul):not(:where(.not-prose, .not-prose *)) { list-style: circle; }
+  .prose :where(ol):not(:where(.not-prose, .not-prose *)) { list-style: decimal; padding-inline-start: 1.75em; }
+  .prose :where(li):not(:where(.not-prose, .not-prose *)) { margin-block: 0.3em; }
+  .prose :where(li)::marker { color: hsl(var(--muted-foreground)); }
+  .prose :where(li > p, li > ul, li > ol):not(:where(.not-prose, .not-prose *)) { margin-block: 0.3em; }
+  .prose :where(ul.contains-task-list, ul[data-type="taskList"]) { list-style: none; padding-inline-start: 0.15em; }
+  .prose :where(input[type="checkbox"]) { width: 1.15em; height: 1.15em; margin: 0 0.5em 0 0; vertical-align: -0.2em; accent-color: hsl(var(--primary)); }
+
+  .prose :where(strong, th) { font-weight: 600; color: hsl(var(--foreground)); }
+  .prose :where(em) { font-style: italic; }
+  .prose :where(u) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose :where(mark) { background: #fde68a; color: #1c1917; border-radius: 0.2em; padding: 0.05em 0.2em; }
+  .prose :where(a) { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose :where(code):not(:where(pre *, .not-prose *)) { font-family: var(--font-geist-mono, ui-monospace), ui-monospace, Menlo, monospace; font-size: 0.9em; background: hsl(var(--muted)); border-radius: 0.3em; padding: 0.12em 0.35em; color: hsl(var(--foreground)); }
+  .prose :where(blockquote) { border-inline-start: 3px solid hsl(var(--border)); padding-inline-start: 1em; }
+  .prose :where(hr) { border: 0; border-top: 1px solid hsl(var(--border)); margin-block: 1.6em; }
+  .prose :where(img) { max-width: 100%; height: auto; border-radius: 0.5rem; }
+
+  .prose :where(table):not(:where(.not-prose *)) { width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.5; }
+  .prose :where(.tableWrapper, .written-table) { overflow-x: auto; }
+  .prose :where(.tableWrapper, .written-table) > table { margin-block: 0; }
+  .prose :where(th, td):not(:where(.not-prose *)) { border: 1px solid hsl(var(--border)); padding: 0.5em 0.7em; text-align: start; vertical-align: top; min-width: 6rem; overflow-wrap: break-word; }
+  .prose :where(th):not(:where(.not-prose *)) { background: hsl(var(--muted)); }
+  .prose :where(th, td) > p { margin-block: 0; }
+
+  .prose > :first-child:first-child, .prose li > :first-child { margin-block-start: 0; }
+  .prose > :last-child:last-child, .prose li > :last-child { margin-block-end: 0; }
+}
+
+/* the editor's own needs: the words shown while it is empty, its tick boxes, the cells picked out in a table and the colours
+   of code. Scoped to .ProseMirror so nothing else is affected */
 .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   color: hsl(var(--muted-foreground));
@@ -444,21 +570,17 @@ html.apple {
   height: 0;
   pointer-events: none;
 }
-.ProseMirror ul[data-type="taskList"] {
-  list-style: none;
-  padding-left: 0.25rem;
-}
 .ProseMirror ul[data-type="taskList"] li {
   display: flex;
-  gap: 0.5rem;
   align-items: flex-start;
-}
-.ProseMirror ul[data-type="taskList"] li > label {
-  margin-top: 0.2rem;
 }
 .ProseMirror ul[data-type="taskList"] li > div {
   flex: 1 1 0%;
+  min-width: 0;
 }
+.ProseMirror img.ProseMirror-selectednode { outline: 3px solid hsl(var(--ring)); outline-offset: 2px; }
+.ProseMirror .selectedCell { background: hsl(var(--primary) / 0.14); }
+.ProseMirror pre { background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); border-radius: 0.5rem; padding: 0.75rem; overflow-x: auto; font-size: 0.875em; }
 .ProseMirror .hljs-comment, .ProseMirror .hljs-quote { color: #6b7280; font-style: italic; }
 .ProseMirror .hljs-keyword, .ProseMirror .hljs-selector-tag, .ProseMirror .hljs-built_in { color: #8b5cf6; }
 .ProseMirror .hljs-string, .ProseMirror .hljs-attr { color: #10b981; }
@@ -552,6 +674,26 @@ html {
   --text-sm--line-height: calc(1.375 / 0.9375);
 }
 
+/*
+  Safari on an iPhone zooms the whole page in when a box with text under 16px is pressed and leaves it zoomed. Small text is fine
+  to read there but not to type in so every box to type or pick in is 16px on a phone. The rule sits outside the layers, since
+  a page's own text-sm would win otherwise.
+*/
+@media (pointer: coarse) and (width < 48rem) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  textarea,
+  select {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* two dates side by side on the narrowest phones: the picture of a calendar would cover half the year and a press anywhere opens it */
+@media (pointer: coarse) and (width < 23rem) {
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}
+
 /* the line that says what the Assistant is doing right now: plain text under reduced motion */
 @media (prefers-reduced-motion: no-preference) {
   .assistant-live {
@@ -594,4 +736,31 @@ html {
     black calc(50% + var(--intro-clear) + var(--intro-soft)),
     black 100%
   );
+}
+
+/* the notices that slide in after a save. Their library draws them for a light page only and its colours are fainter
+   than the rest of the dashboard. Both themes are set here at 7:1 or better */
+[data-sonner-toaster][data-sonner-theme] {
+  --success-text: hsl(140 100% 17%);
+  --info-text: hsl(210 92% 28%);
+  --warning-text: hsl(31 92% 22%);
+  --error-text: hsl(360 100% 31%);
+}
+
+.dark [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: hsl(0 0% 9%);
+  --normal-border: hsl(0 0% 30%);
+  --normal-text: hsl(0 0% 98%);
+  --success-bg: hsl(150 100% 6%);
+  --success-border: hsl(147 60% 26%);
+  --success-text: hsl(150 86% 72%);
+  --info-bg: hsl(215 100% 8%);
+  --info-border: hsl(223 55% 40%);
+  --info-text: hsl(216 90% 80%);
+  --warning-bg: hsl(64 100% 6%);
+  --warning-border: hsl(60 60% 24%);
+  --warning-text: hsl(46 87% 70%);
+  --error-bg: hsl(358 76% 10%);
+  --error-border: hsl(357 55% 38%);
+  --error-text: hsl(358 100% 84%);
 }

@@ -36,8 +36,8 @@ const _how_lithium_ion_batteries_work: BlogPost = {
     {
       type: "diagram",
       code: `flowchart LR
-    G[Graphite negative electrode] -->|Li+ ions through electrolyte and separator| O[Metal oxide positive electrode]
-    G -->|electrons through your circuit| L[Load]
+    G[Graphite negative electrode] -->|Li+ ions through<br/>electrolyte and separator| O[Metal oxide positive electrode]
+    G -->|electrons through<br/>your circuit| L[Load]
     L --> O`,
       caption: "During discharge: ions move inside the cell, electrons move through the circuit",
     },

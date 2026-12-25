@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import PageHeader from "@/components/layout/PageHeader"
 import { releaseOwners, releaseSkip, releaseSources } from "@/data/release-sources"
 import {

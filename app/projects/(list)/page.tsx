@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
-import { projects } from "@/data/projects"
+import Link from "@/components/shared/IntentLink"
+import { projects, type ProjectSummary } from "@/data/projects"
 import ProjectGrid from "@/components/projects/ProjectGrid"
 import PageHeader from "@/components/layout/PageHeader"
 
@@ -14,6 +14,12 @@ export const metadata: Metadata = sharePage({
     canonical: "https://isaacadjei.me/projects",
   },
 }, { image: pageCard("/projects") })
+
+const cards: ProjectSummary[] = projects.map(
+  ({ id, title, description, technologies, category, date, status, ongoing, cover, coverDark, coverFromTop, images }) => ({
+    id, title, description, technologies, category, date, status, ongoing, cover, coverDark, coverFromTop, images: images.slice(0, 1),
+  }),
+)
 
 export default function ProjectsPage() {
   return (
@@ -31,7 +37,7 @@ export default function ProjectsPage() {
           <Link href="/projects/map" className="body-link inline-flex min-h-11 items-center">the project map</Link>.
         </p>
       </PageHeader>
-      <ProjectGrid projects={projects} />
+      <ProjectGrid projects={cards} />
 
       <p className="text-sm text-muted-foreground text-center pt-4">
         More projects and courses available on{" "}

@@ -170,7 +170,7 @@ export default function BlogReactions({ slug }: { slug: string }) {
               <SmilePlus className="h-4 w-4" aria-hidden="true" />
             </button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-2" align="center" side="top" sideOffset={8}>
+          <PopoverContent className="w-auto p-2" align="center" side="top" sideOffset={8} collisionPadding={8}>
             <p className="text-xs text-muted-foreground mb-2 px-1">Pick your reaction</p>
             <div className="grid grid-cols-5 sm:grid-cols-7 gap-0.5">
               {pickerReactions.map(({ emoji, label }) => (

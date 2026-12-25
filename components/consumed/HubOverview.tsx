@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight } from "lucide-react"
 import type { ConsumedCollectionCard, ConsumedSummary, ConsumedYearSummary } from "@/data/consumed/summary"
 import { TAG_LINK_CLASS } from "@/components/shared/lists/Tag"
@@ -65,7 +65,7 @@ export function HubOverview({ year, picks, collections }: HubOverviewProps) {
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold group-hover:text-primary group-hover:underline underline-offset-2">{c.title}</span>
-                    <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
+                    <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-muted-foreground tabular-nums">
                       {c.count} {c.count === 1 ? "item" : "items"}
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />
                     </span>

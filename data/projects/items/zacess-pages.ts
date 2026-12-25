@@ -4,9 +4,9 @@ const _zacess_pages: Project = {
     id: "zacess-pages",
     title: "Terminal Landing Page (retired)",
     description:
-      "The earlier landing page for zacess.com, now retired: a working terminal in the browser with a boot sequence, command history, tab autocomplete and a daily quote, built with Next.js, TypeScript and Tailwind CSS.",
+      "The earlier landing page for zacess.com, now retired: a working terminal in the browser with a boot sequence, command history, tab autocomplete and a daily quote.",
     longDescription:
-      "zacess-pages was the landing page for zacess.com until 13 October 2026, when the domain became the home of Zacess, the free, open-source accessibility reader I am building. Instead of a static under construction notice it is a real terminal in the browser, built as a Next.js App Router application with TypeScript and Tailwind CSS. A ZacessOS boot sequence plays on load, then the prompt activates with a blinking block cursor. It supports command history on the arrow keys, tab autocomplete, line-by-line output and a suggest mode that collects a message and opens a pre-filled email.\n\nThe core challenge was making the terminal feel real rather than decorative. Real terminals have history, autocomplete that lists every option when more than one matches, deliberate output pacing and a clear split between navigation and local commands. A div with a monospaced font is not a terminal, so each of these had to be built from scratch in React state. The boot lines are paced with awaited timeouts rather than CSS animation, so each one appears after the last has finished, which reads as sequential system output rather than a scripted effect.\n\nNavigation commands open pages on isaacadjei.me in a new tab. Local commands download my CV, open a mail client, show the build status or clear the screen while keeping the boot lines. Three hidden commands reward curious visitors. A ZenQuotes quote is fetched through a server-side API route and refreshes every 30 minutes. The site deploys to Vercel on every push to main, with Cloudflare DNS routing zacess.com and www.zacess.com.",
+      "zacess-pages was the landing page for zacess.com until 13 October 2026, when the domain became the home of [Zacess](/projects/zacess), the free, open-source accessibility app I am building. Instead of a static under construction notice it was a real terminal in the browser.\n\nThe core challenge was making it feel real rather than decorative. Real terminals have history, autocomplete that lists every option when more than one matches, deliberate output pacing and a clear split between navigation and local commands. A div with a monospaced font is not a terminal.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "next-themes", "Vercel", "Cloudflare"],
     category: "web",
     featured: false,
@@ -22,7 +22,7 @@ const _zacess_pages: Project = {
     highlights: [
       "Genuine terminal behaviour: ZacessOS boot sequence, blinking block cursor and output printed line by line at 20 ms per line",
       "Command history on the up and down arrows and tab autocomplete that lists every match when more than one fits",
-      "Typed input is HTML-escaped before it is echoed back, so it cannot inject markup into the output",
+      "Typed input is HTML-escaped before it is echoed back and cannot inject markup into the output",
       "ZenQuotes quote proxied through a Next.js API route to avoid CORS, refreshed every 30 minutes with a fallback quote",
       "Working Mac-style window controls: close, minimise, maximise and a new session that reboots the terminal",
       "Cyan prompts, green commands and amber output that stay the same in light and dark mode",
@@ -34,11 +34,11 @@ const _zacess_pages: Project = {
       { type: "h2", text: "How it is put together" },
       {
         type: "p",
-        text: "The page is three components: a banner, the terminal and a quote bar. All of the terminal's behaviour lives in one client component and every command is plain data in a single commands file, so adding a command never means touching the terminal logic. The only server code is a small route that proxies the quote API.",
+        text: "The page is three components: a banner, the terminal and a quote bar. All of the terminal's behaviour lives in one client component and every command is plain data in a single commands file. Adding a command never means touching the terminal logic. The only server code is a small route that proxies the quote API.",
       },
       {
         type: "diagram",
-        code: `flowchart LR
+        code: `flowchart TB
     V["Visitor"] --> CF["Cloudflare DNS<br/>zacess.com"]
     CF --> VC["Vercel<br/>Next.js App Router"]
     VC --> T["Terminal component<br/>boot, input, history"]
@@ -56,6 +56,10 @@ const _zacess_pages: Project = {
         text: "Every line of output is an entry in React state with its own type: a system line, an echoed command, output, a blank spacer or a divider. Boot lines are tagged, which is how clear can wipe everything typed since boot while leaving the boot readout in place. While a command is printing, the terminal is marked busy and ignores new input, the same way a real shell does not take a second command until the first returns.",
       },
       {
+        type: "p",
+        text: "Each of these had to be built from scratch in React state. The boot lines are paced with awaited timeouts rather than CSS animation. Each one appears after the last has finished, which reads as sequential system output rather than a scripted effect.",
+      },
+      {
         type: "table",
         headers: ["Behaviour", "How it works"],
         rows: [
@@ -64,6 +68,7 @@ const _zacess_pages: Project = {
           ["History", "The up and down arrows step through earlier commands"],
           ["Tab autocomplete", "A single match completes the input. Several matches are listed under the prompt"],
           ["Unknown command", "Prints a bash-style command not found error with a pointer to help"],
+          ["Unlockables", "Three extra commands for the curious: zac, sudo and whoami"],
           ["Cursor", "The real input is hidden off-screen and its text mirrored into a visible span with a blinking block"],
         ],
         caption: "Terminal behaviour",
@@ -88,7 +93,7 @@ const _zacess_pages: Project = {
       {
         type: "callout",
         tone: "note",
-        text: "React's strict mode runs effects twice in development, which would print the boot sequence twice. Starting the boot inside a zero-delay timeout that the cleanup cancels means only the second run survives, so the boot runs exactly once.",
+        text: "React's strict mode runs effects twice in development, which would print the boot sequence twice. Starting the boot inside a zero-delay timeout that the cleanup cancels means only the second run survives. The boot runs exactly once.",
       },
       { type: "h2", text: "Commands" },
       {
@@ -104,17 +109,17 @@ const _zacess_pages: Project = {
       { type: "h2", text: "Window controls and theming" },
       {
         type: "p",
-        text: "The title bar controls all work. Close collapses the terminal to a restore button, minimise hides the content but keeps the title bar, maximise expands it to a full viewport overlay and the plus button starts a fresh session with a new boot sequence. A toggle in the corner switches the page between light and dark through next-themes, but the terminal keeps its own palette in both so the cyan, green and amber stay readable. The scrollbar is styled to match and touch devices get a tap-to-type hint.",
+        text: "The title bar controls all work. Close collapses the terminal to a restore button, minimise hides the content but keeps the title bar, maximise expands it to a full viewport overlay and the plus button starts a fresh session with a new boot sequence. A toggle in the corner switches the page between light and dark through next-themes. The terminal keeps its own palette in both so the cyan, green and amber stay readable. The scrollbar is styled to match and touch devices get a tap-to-type hint.",
       },
       { type: "h2", text: "The quote bar" },
       {
         type: "p",
-        text: "ZenQuotes does not allow calls from the browser on another origin, so the quote bar asks a Next.js route handler instead. The route fetches a random quote server-side and returns it as JSON. If the API fails or returns something unexpected, it returns a fallback quote so the bar is never empty. The bar refetches every 30 minutes and needs no API key or environment variables.",
+        text: "ZenQuotes does not allow calls from the browser on another origin. The quote bar asks a Next.js route handler instead. The route fetches a random quote server-side and returns it as JSON. If the API fails or returns something unexpected, it returns a fallback quote so the bar is never empty. The bar refetches every 30 minutes and needs no API key or environment variables.",
       },
       { type: "h2", text: "Deployment and retirement" },
       {
         type: "p",
-        text: "Vercel built and deployed every push to main, with Cloudflare pointing zacess.com and www.zacess.com at it. The terminal, history, autocomplete, window controls, mobile support and easter eggs were all finished. In October 2026 the domain moved to the Zacess product site, so the repo is archived and the terminal now only runs locally with npm install and npm run dev.",
+        text: "Vercel built and deployed every push to main, with Cloudflare pointing zacess.com and www.zacess.com at it. The terminal, history, autocomplete, window controls, mobile support and easter eggs were all finished. In October 2026 the domain moved to the Zacess product site. The repo is archived and the terminal now only runs locally with npm install and npm run dev.",
       },
     ],
     references: [

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import { Suspense } from "react"
 import ResourcesContent from "./ResourcesContent"
 import { resources, consumedTotals } from "@/data/consumed"
 import { consumedItemsForPage } from "@/data/consumed/summary"
@@ -16,8 +15,6 @@ export const metadata: Metadata = sharePage({
 
 export default function ResourcesPage() {
   return (
-    <Suspense>
-      <ResourcesContent resources={consumedItemsForPage(resources)} totals={consumedTotals()} />
-    </Suspense>
+    <ResourcesContent resources={consumedItemsForPage(resources)} totals={consumedTotals()} />
   )
 }

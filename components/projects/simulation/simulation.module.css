@@ -1,0 +1,177 @@
+/* the simulated lift and mill. Widths follow the frame, not the window, since the write-up column narrows beside the
+   contents list */
+.frame {
+  container-type: inline-size;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.columns {
+  display: grid;
+  gap: 1.5rem;
+}
+.scene {
+  /* small enough on a phone to stay in view while the buttons are pressed */
+  max-width: 16rem;
+  margin-inline: auto;
+  width: 100%;
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scene text {
+  fill: hsl(var(--foreground));
+  /* the drawing shrinks on a phone and this still comes out above 13 pixels */
+  font-size: 16.5px;
+}
+/* dark characters on a lit green panel, the same in both themes as the real one would be. 13:1 */
+.display {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 3px solid hsl(var(--foreground));
+  border-radius: 0.5rem;
+  background: #cfe8a6;
+  color: #13260b;
+}
+.line {
+  display: block;
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-size: clamp(1.125rem, 6.4cqi, 1.5rem);
+  line-height: 1.4;
+  white-space: pre;
+}
+.word {
+  font-weight: 600;
+  /* the words differ in length and nothing beside them should move */
+  min-width: 4.75rem;
+}
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: 5rem;
+  align-content: flex-start;
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 0.75rem;
+}
+.controls {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+}
+.control {
+  height: auto;
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 1rem;
+  border-color: hsl(var(--muted-foreground));
+}
+.hold {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold:active,
+.hold[data-held] {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.notes {
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 1rem;
+  /* room for five lines, which keeps the page still as they arrive */
+  min-height: 11.5rem;
+}
+.notes > p:first-child {
+  margin-bottom: 0.5rem;
+}
+@container (min-width: 40rem) {
+  .columns {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    align-items: start;
+  }
+  .scene {
+    margin-inline: 0;
+    max-width: none;
+  }
+  /* the drawing with the measurements under it on the left, the display and the buttons on the right */
+  .columns > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .next {
+    min-height: 4.75rem;
+  }
+}
+.head {
+  transition: transform 40ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .head {
+    transition: none;
+  }
+}
+.wiring {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid hsl(var(--border));
+  padding-top: 1rem;
+}
+.bench {
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  /* a white bench with a faint grid. The grid sits on the drawing's own container and scrolls with it */
+  background: #fbfcfd;
+}
+.bench:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.bench svg {
+  display: block;
+  width: 100%;
+  /* the width at which its letters are still 13 pixels tall. A phone scrolls to see the rest */
+  min-width: 47rem;
+  height: auto;
+}
+/* the bench keeps one light top in both themes, as the parts are drawn for it. Its letters are 15:1 on it */
+.bench text {
+  fill: #14161a;
+  font-size: 16.5px;
+}
+.press {
+  fill: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.press:hover {
+  stroke: #1d6fd1;
+  stroke-width: 3;
+}
+.pins {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.pins li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
 import {
@@ -59,7 +59,7 @@ export default function ContributePage() {
             href="https://github.com/zaccesss/contribute"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 body-link"
+            className="tap inline-flex items-center gap-1.5 body-link"
           >
             <Github className="h-4 w-4" />
             Also on GitHub: zaccesss/contribute
@@ -230,7 +230,7 @@ export default function ContributePage() {
           <GitPullRequest className="h-6 w-6 text-primary" />
           <h2 className="text-2xl font-bold">Pull requests</h2>
         </div>
-        <Callout kind="tip" className="my-0">
+        <Callout kind="tip" className="mt-0">
           For anything beyond a quick fix, open an issue first. On a personal project I may simply
           prefer to keep it as it is; I would rather save you the wasted effort.
         </Callout>

@@ -2,10 +2,13 @@
 
 import { useEffect, useRef } from "react"
 import { useAlbumColours } from "../media/useAlbumColours"
+import { barMotion } from "@/lib/ui/bar-motion"
 
 interface Props {
   playing: boolean
   albumArt?: string | null
+  bpm?: number | null
+  energy?: number | null
 }
 
 const HEIGHT = 110
@@ -26,10 +29,12 @@ const lighten = (c: RGB, a: number): RGB => [c[0] + (255 - c[0]) * a, c[1] + (25
 const darken = (c: RGB, a: number): RGB => [c[0] * (1 - a), c[1] * (1 - a), c[2] * (1 - a)]
 const rgba = (c: RGB, a: number) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`
 
-export default function SpotifyBars({ playing, albumArt }: Props) {
+export default function SpotifyBars({ playing, albumArt, bpm = null, energy = null }: Props) {
   const colours = useAlbumColours(albumArt)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const playingRef = useRef(playing)
+  const motionRef = useRef(barMotion(bpm, energy))
+  const beatRef = useRef(0)
   const rgbRef = useRef<{ primary: RGB; secondary: RGB; accent: RGB } | null>(null)
   const themeRef = useRef<RGB>([99, 102, 241])
   const isDarkRef = useRef(true)
@@ -46,6 +51,10 @@ export default function SpotifyBars({ playing, albumArt }: Props) {
     playingRef.current = playing
     wakeRef.current()
   }, [playing])
+
+  useEffect(() => {
+    motionRef.current = barMotion(bpm, energy)
+  }, [bpm, energy])
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -141,11 +150,14 @@ export default function SpotifyBars({ playing, albumArt }: Props) {
       const phases = phasesRef.current
       while (phases.length < barCount) phases.push((phases.length * 0.7) % (Math.PI * 2))
 
+      const motion = motionRef.current
+      beatRef.current = (beatRef.current + dt * motion.beats) % 1
+      const lift = motion.lift(beatRef.current)
       const norms: number[] = new Array(barCount)
       for (let i = 0; i < barCount; i++) {
-        phases[i] += dt * (2.3 + (i % 7) * 0.18) * (0.3 + 0.7 * intensity)
+        phases[i] += dt * motion.rate(i) * (0.3 + 0.7 * intensity)
         const ph = phases[i]
-        norms[i] = Math.abs(Math.sin(ph)) * 0.8 + Math.abs(Math.sin(ph * 0.5 + i)) * 0.2
+        norms[i] = (Math.abs(Math.sin(ph)) * 0.8 + Math.abs(Math.sin(ph * 0.5 + i)) * 0.2) * lift
       }
 
       if (intensity > 0.02) {
@@ -192,7 +204,7 @@ export default function SpotifyBars({ playing, albumArt }: Props) {
       const waveCol = isDark ? lighten(c3, 0.1) : c3
       const segs = Math.max(64, barCount)
       const freq = (Math.PI * 2 * 3) / width
-      const phase = driftRef.current * 3.2
+      const phase = driftRef.current * motion.wave
       ctx.lineWidth = 2.3
       ctx.lineCap = "round"
       const yAt = (x: number) => {

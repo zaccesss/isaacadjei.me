@@ -35,9 +35,9 @@ export default function ChartFrame({
   return (
     <figure aria-labelledby={captionId} className={cn("min-w-0 space-y-3", className)}>
       <figcaption id={captionId} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span className="text-base font-semibold">
-          {title}
-          {unit && <span className="ml-2 text-sm font-normal text-muted-foreground">({unit})</span>}
+        <span className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">
+          <span>{title}</span>
+          {unit && <span className="text-sm font-normal text-muted-foreground">({unit})</span>}
         </span>
         {actions}
       </figcaption>

@@ -13,7 +13,7 @@ export default function FeaturedProjects() {
       <SectionHeading id="projects" title="Projects" href="/projects" linkLabel="All projects" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {featured.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <ProjectCard key={project.id} project={project} shallow />
         ))}
       </div>
     </Section>

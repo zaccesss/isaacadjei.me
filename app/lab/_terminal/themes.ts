@@ -64,7 +64,7 @@ export const ZACESS_THEMES: ZacessTheme[] = [
   },
   {
     id: "warm-light", short: "warm-light", name: "Zacess Warm Light", appearance: "light",
-    bg: "#f4ead5", fg: "#342410", surface: "#ece1ca", border: "#7e6f5f", selection: "#9dcffb", muted: "#483b2c", line: "#d0cec0",
+    bg: "#f4ead5", fg: "#342410", surface: "#ece1ca", border: "#7e6f5f", selection: "#90c1ed", muted: "#483b2c", line: "#d0cec0",
     ansi: ["#342410", "#8c1a16", "#275200", "#6a4603", "#014b79", "#742c60", "#05514d", "#574e44"],
   },
 ]

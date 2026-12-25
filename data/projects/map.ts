@@ -29,9 +29,10 @@ export const mapNodes: MapNode[] = [
   { id: "isaacadjei-me", lane: "site", since: "2025", title: "This site", href: "/projects/isaacadjei-me" },
   { id: "fleet-ops", lane: "site", since: "2026", title: "fleet-ops", href: "/projects/fleet-ops" },
   { id: "dev-environment", lane: "site", since: "2025", title: "Developer environment", href: "/projects/dev-environment" },
-  { id: "zacess-reader", lane: "zacess", since: "2026", title: "Zacess reader", href: "/projects/zacess" },
+  { id: "zacess-app", lane: "zacess", since: "2026", title: "Zacess app", href: "/projects/zacess" },
   { id: "zacess-themes", lane: "zacess", since: "2026", title: "Zacess Themes", href: "/projects/zacess" },
   { id: "zacess-profile", lane: "zacess", since: "2026", title: "Zacess Profile", href: "/projects/zacess" },
+  { id: "zacess-contrast", lane: "zacess", since: "2026", title: "Zacess Contrast", href: "/projects/zacess" },
   { id: "zacess-scenes", lane: "zacess", since: "2026", title: "Zacess Scenes", href: "/projects/zacess" },
   { id: "zacess-games", lane: "zacess", since: "2026", title: "Zacess Games", href: "/projects/zacess" },
   { id: "led-cube", lane: "hardware", since: "2025", title: "NeoPixel LED cube", href: "/projects/led-cube" },
@@ -47,20 +48,24 @@ export const mapNodes: MapNode[] = [
   { id: "git-unlocked", lane: "research", since: "2025", title: "git-unlocked", href: "/projects/git-unlocked" },
   { id: "cad-portfolio", lane: "research", since: "2024", title: "CAD design portfolio", href: "/projects/cad-portfolio" },
   { id: "document-checker", lane: "zacess", title: "Confidence overlay and document checker", planned: true, draft: true },
-  { id: "contrast-checker", lane: "zacess", title: "Contrast checker and colour tokens", planned: true, draft: true },
   { id: "flash-guard", lane: "hardware", title: "Flash guard", planned: true, draft: true },
 ]
 
 export const mapLinks: MapLink[] = [
   {
-    from: "zacess-reader",
+    from: "zacess-app",
     to: "zacess-themes",
-    why: "The contrast colours I chose for the reader worked so well that I wanted them in my editor and my terminal too.",
+    why: "The contrast colours I chose for the app worked so well that I wanted them in my editor and my terminal too.",
   },
   {
     from: "zacess-themes",
     to: "zacess-profile",
     why: "Themes only reach the apps that have a theme store. Profile states my needs once and builds a checked palette for every app from the same rules.",
+  },
+  {
+    from: "zacess-profile",
+    to: "zacess-contrast",
+    why: "Profile checks the palette it writes. Contrast takes that check out on its own, for any terminal theme that somebody else made.",
   },
   {
     from: "zacess-themes",
@@ -92,7 +97,6 @@ export const mapLinks: MapLink[] = [
     to: "fleet-ops",
     why: "Looking after this site and the repositories around it by hand led to automating those jobs.",
   },
-  { from: "zacess-reader", to: "document-checker", why: "Planned next for the reader.", draft: true },
-  { from: "zacess-profile", to: "contrast-checker", why: "Planned next, built on the rules Profile already checks.", draft: true },
+  { from: "zacess-app", to: "document-checker", why: "Planned next for the app.", draft: true },
   { from: "melophos", to: "flash-guard", why: "Planned next, from the work on lights that must never flash.", draft: true },
 ]

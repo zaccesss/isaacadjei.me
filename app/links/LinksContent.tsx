@@ -280,7 +280,7 @@ export default function LinksPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold leading-tight mb-1">{link.title}</p>
-                      <p className="text-sm text-muted-foreground truncate">{link.description}</p>
+                      <p className="text-sm text-muted-foreground">{link.description}</p>
                     </div>
                     {!isEmail && <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />}
                   </Link>

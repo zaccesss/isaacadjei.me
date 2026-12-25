@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft } from "lucide-react"
 import ShareButton from "@/components/shared/ShareButton"
 import {
@@ -102,9 +102,9 @@ export default async function ConsumedItemPage({
   return (
     <div className="container max-w-3xl py-24 space-y-10">
       <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href="/consumed" className="hover:text-foreground transition-colors">Consumed</Link>
+        <Link href="/consumed" className="tap hover:text-foreground transition-colors">Consumed</Link>
         <span>/</span>
-        <Link href={meta.back} className="hover:text-foreground transition-colors">{meta.label}</Link>
+        <Link href={meta.back} className="tap hover:text-foreground transition-colors">{meta.label}</Link>
       </nav>
 
       {found.type === "book"     && <BookView     book={found.item}     />}
@@ -117,7 +117,7 @@ export default async function ConsumedItemPage({
 
       <Link
         href={meta.back}
-        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+        className="tap inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to {meta.label}

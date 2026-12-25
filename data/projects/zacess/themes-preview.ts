@@ -1,5 +1,5 @@
 export const ZACESS_THEMES = {
-  "version": "0.6.1",
+  "version": "1.6.0",
   "styles": {
     "keyword": [
       "bold"
@@ -559,24 +559,24 @@ export const ZACESS_THEMES = {
         "foreground": "#342410",
         "keyword": "#901631",
         "control": "#6d043e",
-        "function": "#794b09",
-        "type": "#2f4b31",
+        "function": "#4d3b0a",
+        "type": "#315238",
         "variable": "#342410",
         "parameter": "#3f0f00",
-        "property": "#012e89",
-        "string": "#064f51",
+        "property": "#06006b",
+        "string": "#005555",
         "number": "#630772",
-        "comment": "#3f3c09",
+        "comment": "#2d2923",
         "operator": "#342410",
         "tag": "#930e04",
-        "attribute": "#95370a",
+        "attribute": "#7d1400",
         "regex": "#043d42",
         "invalid": "#62020b",
-        "added": "#3a5f18",
-        "removed": "#6f050f",
-        "changed": "#074687"
+        "added": "#2f5526",
+        "removed": "#6b010d",
+        "changed": "#013e7d"
       },
-      "weakest": 6.2
+      "weakest": 7.1
     }
   ]
 } as const

@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
@@ -17,8 +16,8 @@ export const metadata: Metadata = sharePage({
 
 export default function ConsumedPage() {
   return (
-    <Suspense fallback={<div className="h-64 bg-muted animate-pulse rounded-lg mx-4 mt-12" />}>
+    <>
       <ConsumedContent {...consumedHubProps()} />
-    </Suspense>
+    </>
   )
 }

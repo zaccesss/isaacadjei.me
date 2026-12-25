@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, ArrowRight, Clock, Calendar, ExternalLink } from "lucide-react"
 import { getPostBySlug, getPublishedPosts, getMainListPosts, getAdjacentPosts, getSeriesPosts, SERIES_LABELS, type PostType } from "@/data/blog"
 import { projects } from "@/data/projects"
@@ -160,7 +160,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
         <p className="max-w-[68ch] text-lg text-muted-foreground leading-relaxed">{post.description}</p>
 
-        <div className="flex items-center gap-4 text-sm text-muted-foreground tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted-foreground tabular-nums">
           <span className="flex items-center gap-1.5">
             <Calendar className="h-3 w-3" />
             {formatDate(post.date)}
@@ -239,7 +239,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="flex items-center gap-4 flex-wrap">
             <Link
               href={`/projects/${post.projectSlug}`}
-              className="inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary transition-colors font-medium"
+              className="tap inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary transition-colors font-medium"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               View project page
@@ -249,7 +249,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 href={linkedProject.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
+                className="tap inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors font-medium"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 GitHub
@@ -316,10 +316,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/20 px-4 py-3 hover:border-primary/40 hover:bg-muted/30 transition-colors"
                   >
                     <div className="space-y-0.5 min-w-0">
-                      <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-1">
+                      <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                         {related.title}
                       </p>
-                      <p className="text-xs text-muted-foreground line-clamp-1 leading-relaxed">
+                      <p className="text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2 leading-relaxed">
                         {related.description}
                       </p>
                     </div>
@@ -331,7 +331,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           )}
 
           <div className="mt-8 pt-6 border-t border-border/40">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-3 max-xs:grid-cols-1">
               {prev ? (
                 <Link
                   href={`/blog/${prev.slug}`}
@@ -341,7 +341,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                     Previous
                   </span>
-                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                     {prev.title}
                   </span>
                 </Link>
@@ -357,7 +357,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     Next
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </span>
-                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                  <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                     {next.title}
                   </span>
                 </Link>

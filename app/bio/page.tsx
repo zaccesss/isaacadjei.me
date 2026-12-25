@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Download } from "lucide-react"
 import CopyText from "@/components/bio/CopyText"
 import PageHeader from "@/components/layout/PageHeader"
@@ -79,11 +79,11 @@ export default function BioPage() {
           <dt className="font-medium text-foreground">Pronouns</dt>
           <dd className="text-muted-foreground">He, him, his.</dd>
           <dt className="font-medium text-foreground">Website</dt>
-          <dd><Link href="/" className="body-link">isaacadjei.me</Link></dd>
+          <dd><Link href="/" className="tap inline-block body-link">isaacadjei.me</Link></dd>
           <dt className="font-medium text-foreground">Profiles</dt>
           <dd className="flex flex-wrap gap-x-5 text-muted-foreground">
             {PROFILES.map((l) => (
-              <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" className="body-link">
+              <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" className="tap body-link">
                 {l.name}<span className="sr-only"> (opens in a new tab)</span>
               </a>
             ))}

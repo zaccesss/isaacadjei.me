@@ -4,6 +4,7 @@ import { useState } from "react"
 import { quantile, bin as d3bin, min as d3min, max as d3max } from "d3-array"
 import EmptyState from "@/components/shared/EmptyState"
 import { chartVar } from "@/lib/ui/chart-palette"
+import { cn } from "@/lib/utils"
 
 const ACCENT = chartVar("chart-1")
 const NO_DATA = <EmptyState title="No data for this period" description="Pick a longer period or check back once there is more to show." className="py-8" />
@@ -29,7 +30,7 @@ function stats(values: number[]) {
 function HoverLabel({ text }: { text: string | null }) {
   return (
     <p className="min-h-[1.25rem] text-xs text-muted-foreground" aria-live="polite">
-      {text ?? "Hover or focus a shape for its figures"}
+      {text ?? "Point at, tap or focus a shape for its figures."}
     </p>
   )
 }
@@ -60,12 +61,14 @@ export function BoxPlot({
   const toY = (v: number) => 100 - ((v - lo) / (hi - lo)) * 100
 
   const boxWidth = Math.min(60 / withData.length, 14)
+  const longestWord = Math.max(...withData.flatMap((g) => g.name.split(/\s+/)).map((word) => word.length))
+  const crowded = longestWord * withData.length > 38
   const summaries = withData.map((g) => ({ g, s: stats(g.values) }))
   const describe = ({ g, s }: (typeof summaries)[number]) =>
     `${g.name}: median ${format(s.median)}, middle half ${format(s.q1)} to ${format(s.q3)}, range ${format(s.min)} to ${format(s.max)} over ${g.values.length} ${unit}${g.values.length === 1 ? "" : "s"}`
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="@container flex flex-col gap-2">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full" style={{ height }} onMouseLeave={() => setActive(null)}>
         {summaries.map(({ g, s }, i) => {
           const x = ((i + 0.5) / withData.length) * 100
@@ -109,7 +112,9 @@ export function BoxPlot({
       </svg>
       <ul className="flex text-xs text-muted-foreground" aria-hidden>
         {withData.map((g) => (
-          <li key={g.name} className="min-w-0 flex-1 break-words px-0.5 text-center">{g.name}</li>
+          <li key={g.name} className={cn("flex min-w-0 flex-1 justify-center px-0.5", crowded && "@max-lg:even:pt-5")}>
+            <span className={cn("w-max shrink-0 text-center", crowded ? "max-w-[200%] @lg:max-w-full" : "max-w-full")}>{g.name}</span>
+          </li>
         ))}
       </ul>
       <HoverLabel text={active === null ? null : describe(summaries[active])} />

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { useRouter } from "next/navigation"
 import ConstellationMark from "@/components/shared/marks/ConstellationMark"
 
@@ -138,8 +138,8 @@ export default function NotFound() {
     if (line.text === "") return "h-3"
     if (line.cmd) return "text-emerald-400"
     if (line.tip) return "text-amber-400/80"
-    if (line.muted) return "text-zinc-500 pl-4"
-    if (i < 2) return "text-zinc-500"
+    if (line.muted) return "text-zinc-400 pl-4"
+    if (i < 2) return "text-zinc-400"
     return "text-zinc-300"
   }
 
@@ -157,15 +157,15 @@ export default function NotFound() {
           <span className="w-3 h-3 rounded-full bg-red-500/80" />
           <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
           <span className="w-3 h-3 rounded-full bg-green-500/80" />
-          <span className="ml-auto text-xs text-zinc-500">isaacadjei@portfolio: not-found</span>
+          <span className="ml-auto text-xs text-zinc-400">isaacadjei@portfolio: not-found</span>
         </div>
 
-        <div className="px-6 pt-6 pb-2 space-y-1 text-sm">
+        <div className="px-6 pt-6 pb-2 space-y-1 text-sm max-xs:px-4">
           {BOOT_LINES.slice(0, booted).map((line, i) => (
             <p key={i} className={lineClass(line, i)}>
               {line.cmd ? (
                 <>
-                  <span className="text-primary mr-2">$</span>
+                  <span className="text-emerald-400 mr-2">$</span>
                   {line.text}
                 </>
               ) : (
@@ -175,14 +175,14 @@ export default function NotFound() {
           ))}
 
           {ready && (
-            <div className="pt-3 pb-1 space-y-0.5">
+            <div className="pt-3 pb-1 space-y-0.5 max-sm:space-y-0">
               {PAGES.slice(0, 8).map((page) => (
                 <div key={page.href} className="flex items-center gap-2">
-                  <span className="text-primary select-none">$</span>
+                  <span className="text-emerald-400 select-none">$</span>
                   <button
                     type="button"
                     onClick={() => router.push(page.href)}
-                    className="text-cyan-400 hover:text-cyan-200 hover:underline transition-colors font-mono"
+                    className="text-cyan-400 hover:text-cyan-200 hover:underline transition-colors font-mono whitespace-nowrap max-sm:min-h-11 max-sm:min-w-11 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-left"
                   >
                     go {page.label}
                   </button>
@@ -199,7 +199,7 @@ export default function NotFound() {
             >
               {line.cmd ? (
                 <>
-                  <span className="text-primary mr-2">$</span>
+                  <span className="text-emerald-400 mr-2">$</span>
                   {line.text}
                 </>
               ) : (
@@ -210,20 +210,21 @@ export default function NotFound() {
 
           {ready && (
             <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-2 pb-4">
-              <span className="text-primary select-none">$</span>
+              <span className="text-emerald-400 select-none">$</span>
               <input
                 ref={inputRef}
                 autoFocus
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                className="flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-600 outline-hidden caret-amber-400"
-                placeholder="type 'go blog', 'go home', 'help'..."
+                className="min-w-0 flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-400 outline-hidden caret-amber-400 max-sm:min-h-11 max-sm:text-base"
+                placeholder="go blog, ls or help"
+                aria-label="Type a command"
                 spellCheck={false}
                 autoComplete="off"
                 autoCorrect="off"
                 autoCapitalize="off"
               />
-              <span className="text-zinc-700 text-xs select-none shrink-0">press enter ↵</span>
+              <span className="text-zinc-400 text-xs select-none shrink-0 max-sm:hidden">press enter ↵</span>
             </form>
           )}
 
@@ -231,16 +232,16 @@ export default function NotFound() {
         </div>
       </div>
 
-      <div className="mt-6 text-center text-xs text-muted-foreground space-y-1">
+      <div className="mt-6 text-center text-sm text-muted-foreground space-y-1 max-sm:space-y-5.5">
         <p>
           Lost?{" "}
-          <Link href="/" className="body-link">
+          <Link href="/" className="body-link tap">
             Go home
           </Link>
         </p>
         <p>
           If this page should exist,{" "}
-          <Link href="/contact" className="body-link">
+          <Link href="/contact" className="body-link tap">
             let me know
           </Link>
           .

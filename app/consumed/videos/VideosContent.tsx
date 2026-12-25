@@ -1,7 +1,7 @@
 "use client"
 import { useState } from "react"
-import { useSearchParams } from "next/navigation"
-import Link from "next/link"
+import { usePreview } from "@/components/shared/lists/useListQuery"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft } from "lucide-react"
 import { type VideoEntry, type ConsumedTotals } from "@/data/consumed/types"
 import { VideoCard } from "@/components/consumed/VideoCard"
@@ -13,8 +13,7 @@ import { ConsumedCategoryTabs } from "@/components/consumed/ConsumedCategoryTabs
 import PageHeader from "@/components/layout/PageHeader"
 
 export default function VideosContent({ videos, totals }: { videos: VideoEntry[]; totals: ConsumedTotals }) {
-  const searchParams = useSearchParams()
-  const preview = searchParams.get("preview") === "1"
+  const preview = usePreview()
   const [activeVideos, setActiveVideos] = useState<Set<string>>(new Set())
   const { query, groups, filtered, paginated, page, totalPages, perPage, setPerPage } = useConsumedList(videos, {
     storageKey: "videos",

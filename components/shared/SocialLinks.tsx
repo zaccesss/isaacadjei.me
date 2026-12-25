@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Link2, Mail, Newspaper } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa6"
 import { SiOrcid, SiBuymeacoffee } from "react-icons/si"

@@ -129,7 +129,7 @@ export default function ListControls({
             placeholder={searchPlaceholder}
             value={query.search}
             onChange={(e) => query.setSearch(e.target.value)}
-            className="h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-base placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+            className="h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-base placeholder-shown:text-ellipsis placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
           />
         </div>
         <button
@@ -200,7 +200,7 @@ export default function ListControls({
                           placeholder={`Search ${g.label.toLowerCase()}…`}
                           value={optionSearch[g.key] ?? ""}
                           onChange={(e) => setOptionSearch((s) => ({ ...s, [g.key]: e.target.value }))}
-                          className="h-11 w-full rounded-md border border-border bg-background px-3 text-base placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
+                          className="h-11 w-full rounded-md border border-border bg-background px-3 text-base placeholder-shown:text-ellipsis placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary"
                         />
                       )}
                       <div className={cn("space-y-0.5", g.kind === "multi" && "max-h-56 overflow-y-auto pr-1")}>

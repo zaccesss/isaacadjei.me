@@ -3,6 +3,10 @@ import type { PublicStats } from "@/lib/stats/public-stats"
 const DAY = 86400000
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 
+export function cleanSum(values: number[]): number {
+  return Number(sum(values).toPrecision(12))
+}
+
 function isFlat(hours: number[]): boolean {
   const min = Math.min(...hours)
   return hours.length === 24 && min > 0 && Math.max(...hours) <= min * 2
@@ -32,6 +36,14 @@ export function longestRun(dates: Iterable<string>): { days: number; end: string
     if (!best || run > best.days) best = { days: run, end: d }
   }
   return best
+}
+
+export function currentRun(dates: Set<string>, today: string): number {
+  const back = (from: string, days: number) => new Date(Date.parse(`${from}T12:00:00Z`) - days * DAY).toISOString().slice(0, 10)
+  const start = dates.has(today) ? today : back(today, 1)
+  let run = 0
+  while (dates.has(back(start, run))) run++
+  return run
 }
 
 export function peakWindow(hours: number[], width = 3): { start: number; end: number; share: number } | null {

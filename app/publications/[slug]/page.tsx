@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, Download, FileText } from "lucide-react"
 import { SiGithub, SiZenodo, SiGooglescholar } from "react-icons/si"
 import { publications } from "@/data/respub"
@@ -73,7 +73,7 @@ export default async function PublicationSlugPage({
     <div className="container max-w-3xl py-24 space-y-10">
       <Link
         href="/publications"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        className="tap inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Publications
@@ -127,12 +127,12 @@ export default async function PublicationSlugPage({
 
       <Separator />
 
-      <div className="flex items-center gap-4 flex-wrap">
+      <div className="flex items-center gap-x-4 gap-y-5.5 flex-wrap">
         <Link
           href={`https://doi.org/${pub.doi}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-sm font-mono text-primary hover:underline"
+          className="tap flex items-center gap-1.5 text-sm font-mono text-primary hover:underline"
         >
           <FileText className="h-4 w-4" />
           {pub.doi}
@@ -142,7 +142,7 @@ export default async function PublicationSlugPage({
             href={pub.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="tap flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <SiGithub className="h-4 w-4" aria-hidden="true" />
             View the repository
@@ -154,7 +154,7 @@ export default async function PublicationSlugPage({
             href={pub.zenodoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="tap flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <SiZenodo aria-hidden="true" className="h-4 w-4" />
             View on Zenodo
@@ -165,7 +165,7 @@ export default async function PublicationSlugPage({
             href={pub.scholarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="tap flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <SiGooglescholar aria-hidden="true" className="h-4 w-4" />
             Google Scholar
@@ -175,7 +175,7 @@ export default async function PublicationSlugPage({
           <a
             href={pub.pdfUrl}
             download
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="tap flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <Download className="h-4 w-4" />
             Download PDF

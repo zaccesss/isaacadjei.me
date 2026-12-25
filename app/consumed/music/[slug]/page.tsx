@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import { artists } from "@/data/consumed/music"
@@ -67,9 +67,9 @@ export default async function MusicArtistPage({
   return (
     <div className="container max-w-3xl py-24 space-y-10">
       <nav className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href="/consumed" className="hover:text-foreground transition-colors">Consumed</Link>
+        <Link href="/consumed" className="tap hover:text-foreground transition-colors">Consumed</Link>
         <span>/</span>
-        <Link href="/consumed/music" className="hover:text-foreground transition-colors">Music</Link>
+        <Link href="/consumed/music" className="tap hover:text-foreground transition-colors">Music</Link>
       </nav>
 
       <div className="space-y-4">
@@ -103,7 +103,7 @@ export default async function MusicArtistPage({
                 href={ytUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="tap inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 Watch on YouTube
@@ -119,7 +119,7 @@ export default async function MusicArtistPage({
 
       <Link
         href="/consumed/music"
-        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+        className="tap inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Music

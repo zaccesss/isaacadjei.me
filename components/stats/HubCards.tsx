@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight, Code2, Gamepad2, GraduationCap, MapPinned, Music2, PenLine, Rocket } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
 import type { PublicStats } from "@/lib/stats/public-stats"

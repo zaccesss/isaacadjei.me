@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import { Suspense } from "react"
 import LabContent, { type LabData } from "./LabContent"
 import { getPublishedPosts } from "@/data/blog"
 import { getPublishedTILEntries } from "@/data/til"
@@ -26,9 +25,9 @@ export const revalidate = 604800
 
 export default function LabPage() {
   return (
-    <Suspense>
+    <>
       <h1 className="sr-only">Lab terminal</h1>
       <LabContent data={labData()} />
-    </Suspense>
+    </>
   )
 }

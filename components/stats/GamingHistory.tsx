@@ -27,7 +27,7 @@ export function GamingHistory() {
     return (
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Play history</h2>
-        <div className="grid grid-cols-3 gap-3" aria-busy="true">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-busy="true">
           {[1, 2, 3].map((i) => <div key={i} className="h-16 rounded-xl bg-muted/60 motion-safe:animate-pulse" />)}
         </div>
       </section>
@@ -50,7 +50,7 @@ export function GamingHistory() {
     <section className="space-y-4">
       <h2 className="text-lg font-semibold">Play history</h2>
       {summary.sessions > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <StatCard label="Hours tracked" value={summary.totalHours} />
           <StatCard label="Sessions" value={summary.sessions} />
           <StatCard label="Longest session" value={`${summary.longestHours} h`} />

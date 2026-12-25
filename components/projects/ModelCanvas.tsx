@@ -149,13 +149,32 @@ function CameraView({ pos, trigger, src, step, stepTrigger }: { pos: CamPos; tri
 }
 
 const VIEW_PRESETS: { label: string; pos: CamPos }[] = [
-  { label: "front",  pos: [0,   0.5,  6] },
-  { label: "back",   pos: [0,   0.5, -6] },
-  { label: "top",    pos: [0,   8,    0.01] },
-  { label: "bottom", pos: [0,  -8,    0.01] },
-  { label: "left",   pos: [-6,  0.5,  0] },
-  { label: "right",  pos: [6,   0.5,  0] },
+  { label: "Front",  pos: [0,   0.5,  6] },
+  { label: "Back",   pos: [0,   0.5, -6] },
+  { label: "Top",    pos: [0,   8,    0.01] },
+  { label: "Bottom", pos: [0,  -8,    0.01] },
+  { label: "Left",   pos: [-6,  0.5,  0] },
+  { label: "Right",  pos: [6,   0.5,  0] },
 ]
+
+const MOVES: { label: string; step: Step }[] = [
+  { label: "Turn left",  step: { turn: -Math.PI / 6 } },
+  { label: "Turn right", step: { turn: Math.PI / 6 } },
+  { label: "Zoom in",    step: { zoom: 0.8 } },
+  { label: "Zoom out",   step: { zoom: 1.25 } },
+]
+
+const BUTTON =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+
+function Toggle({ on, onPress, children }: { on: boolean; onPress: () => void; children: string }) {
+  return (
+    <button type="button" aria-pressed={on} className={BUTTON} onClick={onPress}>
+      <span aria-hidden="true" className={`h-3 w-3 rounded-sm border-2 border-current ${on ? "bg-current" : ""}`} />
+      {children}
+    </button>
+  )
+}
 
 export default function ModelCanvas({ src, name, dimensions = false }: { src: string; name: string; dimensions?: boolean }) {
   const [wireframe, setWireframe] = useState(false)
@@ -188,64 +207,53 @@ export default function ModelCanvas({ src, name, dimensions = false }: { src: st
   }, [])
   const frameloop = autoRotate && onScreen && tabVisible ? "always" : "demand"
 
-  const toggleBtn = (active: boolean) =>
-    `text-xs font-mono px-2 py-1 rounded border transition-colors ${
-      active
-        ? "bg-primary text-primary-foreground border-primary"
-        : "border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/50"
-    }`
-
-  const rowLabel = "w-10 text-xs font-mono text-muted-foreground"
-  const presetBtn = "text-xs font-mono px-2 py-1 rounded border border-border/50 text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+  const [more, setMore] = useState(false)
 
   return (
-    <div className="rounded-xl border border-border/50 bg-card/30 p-3 space-y-2 select-none">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-muted-foreground">3D model</p>
-        <span className="text-xs text-muted-foreground">drag · scroll to zoom</span>
-      </div>
-
-      <div ref={frameRef} className="relative w-full aspect-video rounded-lg bg-black/20 overflow-hidden cursor-grab active:cursor-grabbing">
-        <Canvas frameloop={frameloop} camera={{ position: START, fov: 45, near: 0.3, far: 80 }} gl={{ antialias: true }} aria-label={`3D model of the ${name}`}>
+    <div className="space-y-3 select-none">
+      <div ref={frameRef} className="relative w-full aspect-video rounded-lg bg-zinc-800 overflow-hidden cursor-grab active:cursor-grabbing [&_*]:touch-pan-y!">
+        <Canvas frameloop={frameloop} camera={{ position: START, fov: 45, near: 0.3, far: 80 }} gl={{ antialias: true }} role="img" aria-label={`3D model of the ${name}`}>
           <ambientLight intensity={0.7} />
           <directionalLight position={[8, 8, 4]}   intensity={1.4} castShadow />
           <directionalLight position={[-4, -4, -4]} intensity={0.3} />
           <pointLight        position={[0, 6, 0]}   intensity={0.6} />
-          {showGrid && <gridHelper args={[20, 20, "#444", "#222"]} />}
+          {showGrid && <gridHelper args={[20, 20, "#888", "#555"]} />}
           <Suspense fallback={null}>
             <Model src={src} wireframe={wireframe} dimensions={dimensions} onReady={onReady} />
           </Suspense>
           <OrbitControls makeDefault enablePan={false} minDistance={0.5} maxDistance={30} autoRotate={autoRotate} autoRotateSpeed={0.6} />
           <CameraView pos={camView.pos} trigger={camView.trigger} src={src} step={nudge.step} stepTrigger={nudge.trigger} />
         </Canvas>
-        {!loaded && <p role="status" className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">Loading the 3D model.</p>}
+        {!loaded && <p role="status" className="absolute inset-0 flex items-center justify-center text-sm text-white">Loading the 3D model.</p>}
       </div>
       {loaded && ready?.size && <p className="sr-only">Board size: {ready.size}.</p>}
 
-      <div className="flex gap-1 flex-wrap items-center">
-        <span className={rowLabel}>view</span>
-        {VIEW_PRESETS.map(({ label, pos }) => (
-          <button key={label} type="button" className={presetBtn} onClick={() => goTo(pos)}>{label}</button>
+      <div className="flex flex-wrap items-center gap-2">
+        {MOVES.map(({ label, step }) => (
+          <button key={label} type="button" className={BUTTON} onClick={() => stepBy(step)}>{label}</button>
         ))}
-        <button type="button" className={`${presetBtn} ml-auto`} onClick={() => goTo(START)}>reset</button>
+        <button type="button" className={BUTTON} onClick={() => goTo(START)}>Reset</button>
+        <button type="button" aria-expanded={more} className={BUTTON} onClick={() => setMore((v) => !v)}>
+          {more ? "Fewer views" : "More views"}
+        </button>
       </div>
-
-      <div className="flex gap-1 flex-wrap items-center border-t border-border/30 pt-2">
-        <span className={rowLabel}>move</span>
-        <button type="button" className={presetBtn} onClick={() => stepBy({ turn: -Math.PI / 6 })}>turn left</button>
-        <button type="button" className={presetBtn} onClick={() => stepBy({ turn: Math.PI / 6 })}>turn right</button>
-        <button type="button" className={presetBtn} onClick={() => stepBy({ tilt: -Math.PI / 12 })}>tilt up</button>
-        <button type="button" className={presetBtn} onClick={() => stepBy({ tilt: Math.PI / 12 })}>tilt down</button>
-        <button type="button" className={presetBtn} onClick={() => stepBy({ zoom: 0.8 })}>zoom in</button>
-        <button type="button" className={presetBtn} onClick={() => stepBy({ zoom: 1.25 })}>zoom out</button>
-      </div>
-
-      <div className="flex gap-1 flex-wrap items-center border-t border-border/30 pt-2">
-        <span className={rowLabel}>show</span>
-        <button type="button" aria-pressed={wireframe} className={toggleBtn(wireframe)} onClick={() => setWireframe((v) => !v)}>wireframe</button>
-        <button type="button" aria-pressed={autoRotate} className={toggleBtn(autoRotate)} onClick={() => setAutoRotate(!autoRotate)}>auto-rotate</button>
-        <button type="button" aria-pressed={showGrid} className={toggleBtn(showGrid)} onClick={() => setShowGrid((v) => !v)}>grid</button>
-      </div>
+      {more && (
+        <div className="space-y-2">
+          <div role="group" aria-label="See it from" className="flex flex-wrap gap-2">
+            {VIEW_PRESETS.map(({ label, pos }) => (
+              <button key={label} type="button" className={BUTTON} onClick={() => goTo(pos)}>{label}</button>
+            ))}
+            <button type="button" className={BUTTON} onClick={() => stepBy({ tilt: -Math.PI / 12 })}>Tilt up</button>
+            <button type="button" className={BUTTON} onClick={() => stepBy({ tilt: Math.PI / 12 })}>Tilt down</button>
+          </div>
+          <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
+            <Toggle on={autoRotate} onPress={() => setAutoRotate((v) => !v)}>Turn slowly</Toggle>
+            <Toggle on={wireframe} onPress={() => setWireframe((v) => !v)}>Wireframe</Toggle>
+            <Toggle on={showGrid} onPress={() => setShowGrid((v) => !v)}>Grid</Toggle>
+          </div>
+        </div>
+      )}
+      <p className="text-sm text-muted-foreground">Drag to turn it. Scroll or pinch to zoom.</p>
     </div>
   )
 }

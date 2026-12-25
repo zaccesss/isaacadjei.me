@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Download } from "lucide-react"
 import { experiences, isExperienceVisible, type Experience } from "@/data/experience"
 import ExperienceTimeline from "@/components/sections/ExperienceTimeline"

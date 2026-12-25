@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { readJsonObject } from "@/lib/core/request-body"
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 import { stripHtmlTags } from "@/lib/content/strip-html-tags"
@@ -43,7 +44,8 @@ export async function POST(request: Request) {
       }
     }
 
-    const body = await request.json()
+    const body = await readJsonObject(request)
+    if (!body) return json({ error: "Invalid request" }, { status: 400 })
     const { name, email, subject, message, _hp, turnstileToken } = body
 
     if (_hp) {
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
 
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
     if (turnstileSecret) {
-      if (!turnstileToken) {
+      if (typeof turnstileToken !== "string" || !turnstileToken) {
         return json({ error: "Please complete the verification." }, { status: 400 })
       }
       try {
@@ -67,23 +69,21 @@ export async function POST(request: Request) {
           "error-codes"?: string[]
         }
         if (!verifyData.success) {
-          const codes = verifyData["error-codes"] ?? []
-          console.error("Turnstile siteverify failed:", codes)
+          const codes = Array.isArray(verifyData["error-codes"]) ? verifyData["error-codes"] : []
+          const retry = (code: string) => code === "timeout-or-duplicate" || code === "invalid-input-response"
+          if (!codes.length || !codes.every(retry)) console.error("Turnstile siteverify failed:", codes)
 
           let message = "Verification failed. Please complete the check again and send."
           if (codes.includes("hostname-mismatch")) {
             message =
               "Captcha domain mismatch. In Cloudflare Turnstile, add both isaacadjei.me and www.isaacadjei.me to the widget hostnames."
           } else if (
-            codes.includes("timeout-or-duplicate") ||
-            codes.includes("invalid-input-response")
-          ) {
-            message = "Captcha expired or was already used. Please verify again, then send."
-          } else if (
             codes.includes("invalid-input-secret") ||
             codes.includes("missing-input-secret")
           ) {
             message = "Server captcha configuration error."
+          } else if (codes.some(retry)) {
+            message = "Captcha expired or was already used. Please verify again, then send."
           }
           return json({ error: message }, { status: 400 })
         }
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
       }
     }
 
-    if (![name, email, subject, message].every((v) => typeof v === "string")) {
+    if (typeof name !== "string" || typeof email !== "string" || typeof subject !== "string" || typeof message !== "string") {
       return json({ error: "All fields are required." }, { status: 400 })
     }
     if (!name || !email || !subject || !message) {

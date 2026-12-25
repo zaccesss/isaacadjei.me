@@ -1,5 +1,5 @@
 "use client"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowUpRight } from "lucide-react"
 import { FaGithub } from "react-icons/fa6"
 import CommandLine from "@/components/install/CommandLine"
@@ -18,7 +18,7 @@ function Tool({ tool, release }: { tool: InstallTool; release: ToolRelease }) {
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 id={`${tool.id}-title`} className="text-2xl font-semibold tracking-tight">{tool.name}</h2>
           {release && (
-            <a href={release.url} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
+            <a href={release.url} target="_blank" rel="noopener noreferrer" className="tap text-sm text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
               <span className="font-mono text-foreground">{release.tag}</span> · {release.dateText}
               <span className="sr-only"> (release notes open in a new tab)</span>
             </a>

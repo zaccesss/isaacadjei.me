@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import PageHeader from "@/components/layout/PageHeader"
 
@@ -20,7 +20,7 @@ export default function CopyrightPage() {
   return (
     <div className="container max-w-3xl py-24 space-y-12">
       <PageHeader title="Copyright">
-        <p className="text-sm text-muted-foreground tabular-nums">Last updated: November 2026</p>
+        <p className="text-sm text-muted-foreground tabular-nums">Last updated: December 2026</p>
         <p className="text-lg text-muted-foreground leading-relaxed">
           Who owns what on this site and how you can use it. For anything not covered here, ask me through the{" "}
           <Link href="/contact" className={link}>contact page</Link>.
@@ -47,7 +47,8 @@ export default function CopyrightPage() {
             <a href="https://github.com/zaccesss/isaacadjei.me" className={link}>public showcase repository</a> under
             the PolyForm Noncommercial License 1.0.0. You can read it, learn from it and reuse it for anything
             noncommercial, provided you keep the licence and copyright notice. Commercial use needs my permission.
-            The licence covers the code only, not the content above.
+            The licence covers the code only, not the content above. My other repositories each carry a licence of their
+            own. The firmware behind the goods lift and CNC simulations is under the MIT Licence.
           </p>
         </div>
 
@@ -66,8 +67,10 @@ export default function CopyrightPage() {
           <ul>
             <li>Fonts: Geist and Geist Mono by Vercel and IBM Plex Sans by IBM, all under the SIL Open Font License 1.1.</li>
             <li>Icons: Lucide under the ISC Licence, react-icons under the MIT Licence, Simple Icons under CC0 1.0 and Devicon under the MIT Licence.</li>
-            <li>Maps: MapLibre GL JS under the BSD 3-Clause Licence, with tiles from OpenFreeMap and MapTiler. Map data &copy; OpenStreetMap contributors, available under the Open Database License.</li>
+            <li>Maps: MapLibre GL JS under the BSD 3-Clause Licence, with tiles from OpenFreeMap and satellite pictures from Esri. Map data &copy; OpenStreetMap contributors, available under the Open Database License.</li>
             <li>Charts and diagrams: Recharts and visx under the MIT Licence, Apache ECharts under the Apache License 2.0 and Mermaid under the MIT Licence.</li>
+            <li>3D models: three.js, React Three Fiber and drei, all under the MIT Licence.</li>
+            <li>Simulations: avr8js runs the firmware. The Arduino Uno, display, button, buzzer, light and resistor drawings are from Wokwi Elements, &copy; 2020 Uri Shaked, with small changes. Both are under the MIT Licence.</li>
             <li>Album art and track details come from Spotify. Game names and artwork come from PlayStation, Steam and IGDB. Each belongs to its owner.</li>
             <li>Code highlighting: Shiki under the MIT Licence, using the colours of Visual Studio Code&rsquo;s Light Modern and Dark Modern themes.</li>
             <li>Some blog covers are photographs from Unsplash, used under the Unsplash Licence. Each photo belongs to its photographer.</li>

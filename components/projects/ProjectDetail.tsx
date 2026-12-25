@@ -1,41 +1,25 @@
-"use client"
-
-import { ViewTransition } from "react"
-import dynamic from "next/dynamic"
-import Link from "next/link"
+import { ViewTransition, type ReactNode } from "react"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, ExternalLink, Globe } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
+import Clip from "./Clip"
+import ColourSwatches from "./ColourSwatches"
 import ImageGallery from "./ImageGallery"
-import HeadingLink from "@/components/shared/markdown/HeadingLink"
-import { mediaSrc } from "@/lib/content/media"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import {
-  LineChart as RLineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
-} from "recharts"
-import { CATEGORY_LABELS, type Project } from "@/data/projects"
-import { releaseDate, type LatestRelease } from "@/lib/integrations/github-releases"
-import ShareButton from "@/components/shared/ShareButton"
-import { renderBlock, buildHeadingIds, renderInline } from "@/components/shared/markdown/ContentBlocks"
 import StatusBadge from "./StatusBadge"
-import ProductCard from "./ProductCard"
-import { CHIP_CLASS } from "@/components/shared/lists/Tag"
-import ThemedCover from "@/components/shared/media/ThemedCover"
+import { FrequencyResponse, HardwareModels, LiftSimulation, MillSimulation, ZacessStudio } from "./LazyParts"
+import type { LabMeasurementPoint } from "./FrequencyResponse"
+import { Diagram } from "@/components/analytics/Diagram"
+import HeadingLink from "@/components/shared/markdown/HeadingLink"
+import ShareButton from "@/components/shared/ShareButton"
 import TableOfContents from "@/components/shared/markdown/TableOfContents"
-import { collectTocHeadings, hasToc, type TocHeading } from "@/lib/content/toc"
-import { CHART_COLOURS } from "@/lib/ui/chart-palette"
-import { useMediaQuery } from "@/hooks/useMediaQuery"
-import { cn } from "@/lib/utils"
-
-const ZacessStudio = dynamic(() => import("./zacess/Studio"))
-const HardwareModels = dynamic(() => import("./HardwareModels"))
-
-export type LabMeasurementPoint = {
-  measurement_set: string
-  frequency_hz: number
-  magnitude_db: number | null
-  phase_deg: number | null
-}
+import ThemedCover from "@/components/shared/media/ThemedCover"
+import { renderBlock, buildHeadingIds, renderInline } from "@/components/shared/markdown/ContentBlocks"
+import { Button } from "@/components/ui/button"
+import { collectTocHeadings, type TocHeading } from "@/lib/content/toc"
+import { releaseDate, type LatestRelease } from "@/lib/integrations/github-releases"
+import type { Project, ProjectBlock } from "@/data/projects"
+import { CATEGORY_LABELS } from "@/data/projects/labels"
+import mediaManifest from "@/data/media-manifest.json"
 
 interface Props {
   project: Project
@@ -44,410 +28,339 @@ interface Props {
   releases?: { name: string; repo: string; release: LatestRelease | null }[]
 }
 
-const TICK = { fontSize: 13 }
-
-function renderWithCode(text: string) {
-  const parts = text.split(/(`[^`]+`)/)
-  return parts.map((part, i) =>
-    part.startsWith("`") && part.endsWith("`")
-      ? <code key={i} className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded text-foreground">{part.slice(1, -1)}</code>
-      : part
-  )
+function shapeOf(src: string): string {
+  const entry = (mediaManifest as Record<string, { w?: number; ht?: number }>)[src]
+  return entry?.w && entry.ht ? `${entry.w} / ${entry.ht}` : "16 / 10"
 }
 
 const sameUrl = (a: string, b: string) => a.replace(/\/+$/, "").replace("://www.", "://") === b.replace(/\/+$/, "").replace("://www.", "://")
-function linkedElsewhere(url: string, links: string[], ...buttons: (string | undefined)[]): boolean {
-  return [...links, ...buttons].some((other) => other !== undefined && sameUrl(url, other))
+
+const TEXT = "max-w-[42rem]"
+const WRITE_UP = [
+  "project-part space-y-6 [&>p]:max-w-[42rem] [&>ul]:max-w-[42rem] [&>ol]:max-w-[42rem] [&>h3]:max-w-[42rem] [&>aside]:max-w-[42rem] [&>h3]:pt-4",
+  "[&>figure]:my-9 [&>figure:first-child]:mt-0",
+  "[&>figure>img]:max-h-[40rem] [&>figure>img]:w-auto [&>figure>img]:max-w-full",
+  "[&_figcaption]:text-left [&_figcaption]:text-sm [&_figcaption]:not-italic [&_figcaption]:text-foreground/80",
+  "[&_table]:text-base [&_:is(th,td)]:px-2.5 [&_:is(th,td)]:py-2.5 sm:[&_:is(th,td)]:px-4 sm:[&_[data-short]]:whitespace-nowrap",
+  "sm:[&_table:has(th:nth-child(6))_:is(th,td)]:px-2.5",
+].join(" ")
+
+function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section className="border-t border-border pt-10 first:border-t-0 first:pt-0">
+      <h2 id={id} className="mb-5 max-w-[42rem] scroll-mt-24 text-[1.75rem] font-semibold leading-tight tracking-tight">
+        <HeadingLink id={id}>{title}</HeadingLink>
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+function LinkList({ links }: { links: { label: string; url: string }[] }) {
+  return (
+    <ul className="-my-1.5">
+      {links.map((l) => {
+        const external = l.url.startsWith("http")
+        return (
+          <li key={l.url}>
+            <a href={l.url} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex min-h-11 items-center py-1.5 leading-snug">
+              <span>
+                <span className="body-link">{l.label}</span>
+                {external && <span className="sr-only"> (opens in a new tab)</span>}
+              </span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 export default function ProjectDetail({ project, measurements, highlighted, releases }: Props) {
-  const sets = measurements?.length ? [...new Set(measurements.map((m) => m.measurement_set))] : []
-  const frequencies = measurements?.length ? [...new Set(measurements.map((m) => m.frequency_hz))].sort((a, b) => a - b) : []
-  const magnitudeData = frequencies.map((f) => {
-    const row: Record<string, number> = { frequency_hz: f }
-    for (const s of sets) {
-      const p = measurements?.find((m) => m.measurement_set === s && m.frequency_hz === f)
-      if (p?.magnitude_db != null) row[s] = p.magnitude_db
-    }
-    return row
-  })
-  const phaseData = frequencies.map((f) => {
-    const row: Record<string, number> = { frequency_hz: f }
-    for (const s of sets) {
-      const p = measurements?.find((m) => m.measurement_set === s && m.frequency_hz === f)
-      if (p?.phase_deg != null) row[s] = p.phase_deg
-    }
-    return row
-  })
-  const hasPhaseData = phaseData.some((row) => Object.keys(row).length > 1)
-
-  const sectionIds = project.sections ? buildHeadingIds(project.sections) : new Map<number, string>()
+  const blocks = project.sections ?? []
+  const sectionIds = buildHeadingIds(blocks)
   const taken = new Set(sectionIds.values())
   const fixedId = (base: string) => (taken.has(base) ? `${base}-section` : base)
-  const ids = {
-    overview: fixedId("overview"),
-    highlights: fixedId("highlights"),
-    releases: fixedId("releases"),
-    technologies: fixedId("technologies"),
-    frequency: fixedId("frequency-response"),
-    team: fixedId("team"),
-    gallery: fixedId("gallery"),
-    references: fixedId("references"),
-    involved: fixedId("get-involved"),
-  }
-  const hasReleases = !!releases?.some((r) => r.release)
-  const hasTeam = !!project.team?.length
-  const hasReferences = !!project.references?.length
-  const hasInvolved = !!(project.getInvolved && project.github)
-  const tocHeadings: TocHeading[] = [
-    { id: ids.overview, text: "Overview", level: 2 },
-    ...(project.sections ? collectTocHeadings(project.sections, sectionIds) : []),
-    { id: ids.highlights, text: "Key highlights", level: 2 },
-    ...(hasReleases ? [{ id: ids.releases, text: "Latest releases", level: 2 as const }] : []),
-    { id: ids.technologies, text: "Technologies", level: 2 },
-    ...(frequencies.length > 0 ? [{ id: ids.frequency, text: "Frequency response", level: 2 as const }] : []),
-    ...(hasTeam ? [{ id: ids.team, text: "Team", level: 2 as const }] : []),
-    ...(project.images.length > 0 ? [{ id: ids.gallery, text: "Gallery", level: 2 as const }] : []),
-    ...(hasReferences ? [{ id: ids.references, text: "References and further reading", level: 2 as const }] : []),
-    ...(hasInvolved ? [{ id: ids.involved, text: "Get involved", level: 2 as const }] : []),
-  ]
-  const showToc = hasToc(tocHeadings)
   const cover = project.cover ?? project.images[0]
 
-  const specs: { term: string; value: React.ReactNode }[] = [
-    { term: "Type", value: CATEGORY_LABELS[project.category] ?? project.category },
+  const draw = (block: ProjectBlock, i: number) => {
+    if (block.type === "studio") return <ZacessStudio key={i} />
+    if (block.type === "models") return <HardwareModels key={i} models={block.models} />
+    if (block.type === "simulation") return block.machine === "lift" ? <LiftSimulation key={i} caption={block.caption} /> : <MillSimulation key={i} caption={block.caption} />
+    if (block.type === "swatches") return <ColourSwatches key={i} items={block.items} caption={block.caption} />
+    if (block.type === "clip") return <Clip key={i} src={block.src} poster={block.poster} alt={block.alt} caption={block.caption} captions={block.captions} />
+    if (block.type === "diagram") {
+      return (
+        <figure key={i} className="space-y-3 rounded-lg border border-border p-4">
+          <Diagram code={block.code} label={block.caption} readable />
+          {block.caption && <figcaption>{block.caption}</figcaption>}
+        </figure>
+      )
+    }
+    return renderBlock(block, i, sectionIds, undefined, highlighted)
+  }
+
+  const starts = blocks.flatMap((b, i) => (b.type === "h2" ? [{ i, title: b.text }] : []))
+  const parts = starts.map(({ i, title }, n) => ({
+    id: sectionIds.get(i) ?? `part-${n + 1}`,
+    title,
+    content: blocks.slice(i + 1, starts[n + 1]?.i ?? blocks.length).map((b, j) => draw(b, i + 1 + j)),
+  }))
+
+  const clips = [
+    ...(project.video ? [{ src: project.video, poster: undefined, alt: `${project.title} demo video`, caption: project.videoCaption, captions: project.videoCaptions }] : []),
+    ...(project.clips ?? []),
+  ]
+
+  const first = project.demo ? { url: project.demo, label: project.demoLabel ?? "Live demo" } : project.website ? { url: project.website, label: "Website" } : null
+  const site = project.demo && project.website && !sameUrl(project.demo, project.website) ? project.website : null
+  const onButtons = [first?.url, site, project.github].filter((u): u is string => !!u)
+  const links = (project.links ?? []).filter((l) => !onButtons.some((u) => sameUrl(l.url, u)))
+  const involved = project.getInvolved && project.github
+    ? [
+        { label: "Contributing guide", url: `${project.github}/blob/main/CONTRIBUTING.md` },
+        ...(project.getInvolved.discussions ? [{ label: "Ask a question", url: `${project.github}/discussions` }] : []),
+        { label: "Report a bug or suggest a feature", url: `${project.github}/issues/new/choose` },
+        ...(project.getInvolved.roadmap ? [{ label: "Roadmap", url: project.getInvolved.roadmap }] : []),
+      ]
+    : []
+  const latest = (releases ?? []).flatMap((r) => (r.release ? [{ name: r.name, repo: r.repo, release: r.release }] : []))
+  const linkGroups = [links, latest, involved].filter((g) => g.length > 0).length
+
+  const facts: { term: string; value: ReactNode }[] = [
     ...(project.status
-      ? [{ term: "Status", value: <StatusBadge status={project.status} className="text-sm text-foreground" /> }]
+      ? [{ term: "Status", value: <StatusBadge status={project.status} className="flex text-base text-foreground" /> }]
       : project.ongoing
         ? [{ term: "Status", value: "Ongoing" }]
         : []),
+    ...(project.category === "other" ? [] : [{ term: "Type", value: CATEGORY_LABELS[project.category] ?? project.category }]),
     { term: "Date", value: project.date },
-    ...(hasTeam ? [{ term: "Team", value: `${project.team!.length} ${project.team!.length === 1 ? "person" : "people"}` }] : []),
-    ...(project.technologies.length > 0
-      ? [{ term: "Built with", value: project.technologies.slice(0, 3).join(", ") + (project.technologies.length > 3 ? ` and ${project.technologies.length - 3} more` : "") }]
-      : []),
+    ...(project.team?.length ? [{ term: "Team", value: `${project.team.length} ${project.team.length === 1 ? "person" : "people"}` }] : []),
+    ...(latest.length > 0 ? [{ term: "Latest release", value: `${latest[0].name} ${latest[0].release.tag}` }] : []),
   ]
 
-  const heading = (id: string, text: string) => (
-    <h2 id={id} className="text-[1.625rem] leading-tight font-semibold tracking-tight scroll-mt-24">
-      <HeadingLink id={id}>{text}</HeadingLink>
-    </h2>
-  )
+  const ids = {
+    overview: fixedId("overview"),
+    highlights: fixedId("highlights"),
+    frequency: fixedId("frequency-response"),
+    team: fixedId("team"),
+    clips: fixedId("clips"),
+    gallery: fixedId("gallery"),
+    tools: fixedId("technologies"),
+    links: fixedId("links"),
+    references: fixedId("references"),
+  }
+  const linksTitle = latest.length > 0 ? "Links and releases" : "Links"
+  const contents: TocHeading[] = [
+    { id: ids.overview, text: "Overview", level: 2 },
+    { id: ids.highlights, text: "Key highlights", level: 2 },
+    ...collectTocHeadings(blocks, sectionIds),
+    ...(measurements?.length ? [{ id: ids.frequency, text: "Frequency response", level: 2 as const }] : []),
+    ...(project.team?.length ? [{ id: ids.team, text: "Team", level: 2 as const }] : []),
+    ...(clips.length > 0 ? [{ id: ids.clips, text: clips.length === 1 ? "A demo to watch" : "More to watch", level: 2 as const }] : []),
+    ...(project.images.length > 0 ? [{ id: ids.gallery, text: "Gallery", level: 2 as const }] : []),
+    ...(linkGroups > 0 ? [{ id: ids.links, text: linksTitle, level: 2 as const }] : []),
+    ...(project.references?.length ? [{ id: ids.references, text: "References and further reading", level: 2 as const }] : []),
+  ]
 
   return (
-    <div className={cn("container max-w-3xl py-24 space-y-10", showToc && "lg:max-w-5xl")}>
-      <div>
-        <Button asChild variant="ghost" size="sm" className="pl-0 mb-6 min-h-11">
-          <Link href="/projects">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to projects
-          </Link>
-        </Button>
+    <div className="container max-w-6xl pb-24 pt-14">
+      <Button asChild variant="ghost" size="sm" className="mb-6 min-h-11 pl-0">
+        <Link href="/projects">
+          <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+          Back to projects
+        </Link>
+      </Button>
 
-        <div className="space-y-4">
-          <h1 className="text-[2rem] sm:text-[2.5rem] font-bold tracking-tight leading-tight">{project.title}</h1>
-          <p className="max-w-[68ch] text-lg text-muted-foreground leading-relaxed">{project.description}</p>
-
-          <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-1 text-sm tabular-nums">
-            {specs.map((s) => (
-              <div key={s.term} className="space-y-0.5">
-                <dt className="text-muted-foreground">{s.term}</dt>
-                <dd className="font-medium">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="flex items-center gap-3 pt-2 flex-wrap">
-            {project.github && (
-              <Button asChild variant="outline" size="sm">
-                <a href={project.github} target="_blank" rel="noopener noreferrer">
-                  <Github className="mr-2 h-4 w-4" />
-                  GitHub
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-x-14">
+        <header className="space-y-5 lg:col-start-1 lg:row-start-1">
+          <h1 className="text-[2rem] font-bold leading-tight tracking-tight sm:text-[2.5rem]">{project.title}</h1>
+          <p className={`text-xl leading-relaxed text-foreground/80 ${TEXT}`}>{project.description}</p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            {first && (
+              <Button asChild size="sm" className="min-h-11 px-4">
+                <a href={first.url} target="_blank" rel="noopener noreferrer">
+                  {project.demo ? <ExternalLink className="mr-2 h-4 w-4" aria-hidden="true" /> : <Globe className="mr-2 h-4 w-4" aria-hidden="true" />}
+                  {first.label}
                 </a>
               </Button>
             )}
-            {project.website && (
-              <Button asChild size="sm">
-                <a href={project.website} target="_blank" rel="noopener noreferrer">
-                  <Globe className="mr-2 h-4 w-4" />
+            {site && (
+              <Button asChild variant="outline" size="sm" className="min-h-11 px-4">
+                <a href={site} target="_blank" rel="noopener noreferrer">
+                  <Globe className="mr-2 h-4 w-4" aria-hidden="true" />
                   Website
                 </a>
               </Button>
             )}
-            {project.demo && !linkedElsewhere(project.demo, project.links?.map((l) => l.url) ?? [], project.website) && (
-              <Button asChild size="sm">
-                <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Live demo
+            {project.github && (
+              <Button asChild variant="outline" size="sm" className="min-h-11 px-4">
+                <a href={project.github} target="_blank" rel="noopener noreferrer">
+                  <Github className="mr-2 h-4 w-4" aria-hidden="true" />
+                  GitHub
                 </a>
               </Button>
             )}
-            {project.links?.filter((l) => !linkedElsewhere(l.url, [], project.github, project.website)).map((l) => (
-              <Button key={l.url} asChild variant="outline" size="sm" className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-left">
-                <a href={l.url} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-2 h-4 w-4 shrink-0" />
-                  {l.label}
-                </a>
-              </Button>
-            ))}
-            <ShareButton title={project.title} />
+            <ShareButton title={project.title} label={onButtons.length === 0 ? "Share" : undefined} />
           </div>
-        </div>
-      </div>
+        </header>
 
-      {cover && (
-        <ViewTransition name={`project-cover-${project.id}`} share="project-cover" default="none">
-          <div className="relative w-full aspect-4/3 sm:aspect-video overflow-hidden rounded-xl bg-muted">
-            <ThemedCover
-              src={cover}
-              darkSrc={project.cover ? project.coverDark : undefined}
-              alt={project.title}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 960px"
-              className="object-cover"
-            />
-          </div>
-        </ViewTransition>
-      )}
-
-      <Separator />
-
-      <div className={cn(showToc && "lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-12 lg:items-start")}>
-      {showToc && <TableOfContents headings={tocHeadings} />}
-      <div className={cn("space-y-10", showToc && "min-w-0 lg:col-start-1 lg:row-start-1")}>
-      <div className="space-y-6">
-        <div className="max-w-[68ch] space-y-6">
-          {heading(ids.overview, "Overview")}
-          {project.longDescription.split("\n\n").map((para, i) => (
-            <p key={i} className="text-lg leading-[1.7] text-foreground/90">
-              {renderWithCode(para)}
-            </p>
-          ))}
-        </div>
-
-        {project.sections && project.sections.length > 0 && (
-          <div className="space-y-6 [&>h2]:max-w-[68ch] [&>h3]:max-w-[68ch] [&>ol]:max-w-[68ch] [&>p]:max-w-[68ch] [&>ul]:max-w-[68ch]">
-            {project.sections.map((block, i) => {
-              if (block.type === "product") return <ProductCard key={i} block={block} />
-              if (block.type === "studio") return <ZacessStudio key={i} />
-              if (block.type === "models") return <HardwareModels key={i} models={block.models} />
-              const prev = project.sections![i - 1]
-              const special = prev?.type === "product" || prev?.type === "studio" || prev?.type === "models"
-              return renderBlock(block, i, sectionIds, special ? undefined : prev, highlighted)
-            })}
-          </div>
-        )}
-
-        <div className="max-w-[68ch] space-y-3">
-          {heading(ids.highlights, "Key highlights")}
-          <ul className="space-y-2">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-foreground/90">
-                <span className="text-primary mt-0.5 shrink-0">·</span>
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {hasReleases && (
-          <div className="space-y-3">
-            {heading(ids.releases, "Latest releases")}
-            <ul className="space-y-1 text-sm text-muted-foreground">
-              {releases!.map((r) => r.release && (
-                <li key={r.repo}>
-                  {r.name}{" "}
-                  <a href={r.release.url} target="_blank" rel="noopener noreferrer" className="body-link">
-                    {r.release.tag}, released {releaseDate(r.release.date)}<span className="sr-only"> (release notes open in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs text-muted-foreground">
-              Every way to install them is on the <Link href="/install" className="body-link">Install</Link> page.
-            </p>
-          </div>
-        )}
-
-        <div className="space-y-3">
-          {heading(ids.technologies, "Technologies")}
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <span key={tech} className={CHIP_CLASS}>
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {frequencies.length > 0 && (
-        <>
-          <Separator />
-          <div className="space-y-4">
-            {heading(ids.frequency, "Frequency response")}
-            <p className="text-muted-foreground leading-relaxed">
-              Real hand-logged readings across breadboard and PCB builds, plus a theoretical curve
-              calculated from the reported component values - the standard Bode plot shape for
-              this kind of analogue design.
-            </p>
-            <figure className="border border-border rounded-lg p-4 bg-card">
-              <figcaption className="text-sm font-semibold mb-3">Magnitude (dB) vs frequency</figcaption>
-              <ResponsiveContainer width="100%" height={260}>
-                <RLineChart data={magnitudeData} margin={{ top: 6, right: 8, bottom: 0, left: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                  <XAxis dataKey="frequency_hz" scale="log" domain={["auto", "auto"]} type="number" tick={TICK} tickLine={false} axisLine={false} />
-                  <YAxis tick={TICK} tickLine={false} axisLine={false} />
-                  <Tooltip contentStyle={{ fontSize: 13, borderRadius: 6 }} labelFormatter={(v) => `${v} Hz`} />
-                  <Legend wrapperStyle={{ fontSize: "13px" }} />
-                  {sets.map((s, i) => (
-                    <Line key={s} type="monotone" dataKey={s} stroke={CHART_COLOURS[i % CHART_COLOURS.length]} strokeWidth={2} dot={{ r: 2 }} connectNulls isAnimationActive={false} />
-                  ))}
-                </RLineChart>
-              </ResponsiveContainer>
-            </figure>
-            {hasPhaseData && (
-              <figure className="border border-border rounded-lg p-4 bg-card">
-                <figcaption className="text-sm font-semibold mb-3">Phase (deg) vs frequency</figcaption>
-                <ResponsiveContainer width="100%" height={260}>
-                  <RLineChart data={phaseData} margin={{ top: 6, right: 8, bottom: 0, left: 8 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                    <XAxis dataKey="frequency_hz" scale="log" domain={["auto", "auto"]} type="number" tick={TICK} tickLine={false} axisLine={false} />
-                    <YAxis tick={TICK} tickLine={false} axisLine={false} />
-                    <Tooltip contentStyle={{ fontSize: 13, borderRadius: 6 }} labelFormatter={(v) => `${v} Hz`} />
-                    <Legend wrapperStyle={{ fontSize: "13px" }} />
-                    {sets.map((s, i) => (
-                      <Line key={s} type="monotone" dataKey={s} stroke={CHART_COLOURS[i % CHART_COLOURS.length]} strokeWidth={2} dot={{ r: 2 }} connectNulls isAnimationActive={false} />
-                    ))}
-                  </RLineChart>
-                </ResponsiveContainer>
-              </figure>
-            )}
-          </div>
-        </>
-      )}
-
-      {hasTeam && (
-        <>
-          <Separator />
-          <div className="space-y-3">
-            {heading(ids.team, "Team")}
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {project.team!.map((m) => (
-                <li key={m.github} className="rounded-lg border border-border/60 p-3">
-                  <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
-                    {m.name} <span className="font-mono text-xs text-muted-foreground">@{m.github}</span>
-                  </a>
-                  <p className="mt-1 text-sm text-muted-foreground">{m.role}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </>
-      )}
-
-      {project.images.length > 0 && (
-        <>
-          <Separator />
-          <div className="space-y-4">
-            {heading(ids.gallery, "Gallery")}
-            <ImageGallery images={project.images} title={project.title} />
-            {project.video && (
-              <figure className="space-y-3 pt-2">
-                <h3 className="text-base font-semibold text-center">
-                  Project demo
-                </h3>
-                <div className="flex justify-center">
-                  <video
-                    src={mediaSrc(project.video)}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="w-full max-w-2xl rounded-lg aspect-video bg-black"
-                    aria-label={`${project.title} demo video`}
-                  >
-                    {project.videoCaptions && (
-                      <track kind="captions" src={project.videoCaptions} srcLang="en" label="English" default />
-                    )}
-                  </video>
-                </div>
-                {project.videoCaption && (
-                  <figcaption className="text-sm text-center text-foreground/80">{project.videoCaption}</figcaption>
-                )}
-              </figure>
-            )}
-            {project.clips && project.clips.length > 0 && (
-              <div className="space-y-3 pt-2">
-                <h3 className="text-base font-semibold">More clips</h3>
-                <ul className="grid gap-6 sm:grid-cols-2">
-                  {project.clips.map((clip) => (
-                    <li key={clip.src}>
-                      <figure className="space-y-2">
-                        <video controls playsInline preload="none" poster={mediaSrc(clip.poster)} aria-label={clip.alt} className="w-full rounded-lg border border-border/60">
-                          <source src={mediaSrc(clip.src)} type="video/mp4" />
-                          {clip.captions && <track kind="captions" src={clip.captions} srcLang="en" label="English" default />}
-                        </video>
-                        {clip.caption && <figcaption className="text-sm text-foreground/80">{clip.caption}</figcaption>}
-                      </figure>
-                    </li>
-                  ))}
-                </ul>
+        <div className="mt-8 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-1.5">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-base tabular-nums sm:grid-cols-3 lg:mb-10 lg:grid-cols-1">
+            {facts.map((f) => (
+              <div key={f.term}>
+                <dt className="text-sm text-muted-foreground">{f.term}</dt>
+                <dd className="font-medium leading-snug">{f.value}</dd>
               </div>
-            )}
-          </div>
-        </>
-      )}
+            ))}
+          </dl>
+          <TableOfContents headings={contents} />
+        </div>
 
-      {hasReferences && (
-        <>
-          <Separator />
-          <div className="space-y-3">
-            {heading(ids.references, "References and further reading")}
-            <ol className="space-y-2 list-none pl-0">
-              {project.references!.map((r, j) => (
-                <li key={r.url} className="flex gap-3 text-sm text-foreground/90">
-                  <span className="shrink-0 tabular-nums text-primary">{j + 1}.</span>
-                  <span>
-                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="body-link">{r.title}</a>
-                    {r.note && <span className="text-muted-foreground"> {renderInline(r.note)}</span>}
-                  </span>
-                </li>
+        <dl id={ids.tools} className={`mt-4 scroll-mt-24 lg:col-start-1 lg:row-start-2 lg:mt-8 ${TEXT}`}>
+          <dt className="text-sm text-muted-foreground">Built with</dt>
+          <dd className="mt-1 text-base leading-relaxed text-foreground/90">{project.technologies.join(", ")}</dd>
+        </dl>
+
+        {cover && (
+          <ViewTransition name={`project-cover-${project.id}`} share="project-cover" default="none">
+            <div className="relative mt-10 w-full overflow-hidden rounded-xl border border-border bg-muted lg:col-start-1 lg:row-start-3" style={{ aspectRatio: shapeOf(cover) }}>
+              <ThemedCover
+                src={cover}
+                darkSrc={project.cover ? project.coverDark : undefined}
+                alt={project.title}
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 808px"
+                className="object-cover"
+              />
+            </div>
+          </ViewTransition>
+        )}
+
+        <div className="mt-14 min-w-0 space-y-16 lg:col-start-1 lg:row-start-4">
+          <Part id={ids.overview} title="Overview">
+            <div className={`space-y-6 ${TEXT}`}>
+              {project.longDescription.split("\n\n").map((para, i) => (
+                <p key={i} className="text-lg leading-[1.7] text-foreground/90">{renderInline(para)}</p>
               ))}
-            </ol>
-          </div>
-        </>
-      )}
+            </div>
+          </Part>
 
-      {hasInvolved && (
-        <>
-          <Separator />
-          <div className="space-y-3">
-            {heading(ids.involved, "Get involved")}
-            <p className="text-sm text-muted-foreground">
-              Questions, ideas and contributions are welcome. Read the contributing guide first, then
-              pick whichever route fits.
-            </p>
-            <ul className="grid gap-2 sm:grid-cols-2 text-sm">
-              {[
-                { label: "Contributing guide", url: `${project.github}/blob/main/CONTRIBUTING.md` },
-                ...(project.getInvolved!.discussions
-                  ? [{ label: "Ask a question in Discussions", url: `${project.github}/discussions` }]
-                  : []),
-                { label: "Report a bug or suggest a feature", url: `${project.github}/issues/new/choose` },
-                ...(project.getInvolved!.roadmap ? [{ label: "Roadmap board", url: project.getInvolved!.roadmap }] : []),
-              ].map((l) => (
-                <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="body-link">
-                    {l.label}
-                  </a>
+          <Part id={ids.highlights} title="Key highlights">
+            <ul className={`list-none space-y-3 pl-0 ${TEXT}`}>
+              {project.highlights.map((h) => (
+                <li key={h} className="flex gap-3 text-lg leading-[1.6] text-foreground/90">
+                  <span className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" aria-hidden="true" />
+                  <span className="min-w-0">{renderInline(h)}</span>
                 </li>
               ))}
             </ul>
-          </div>
-        </>
-      )}
-      </div>
+          </Part>
+
+          {parts.map((part) => (
+            <Part key={part.id} id={part.id} title={part.title}>
+              <div className={WRITE_UP}>{part.content}</div>
+            </Part>
+          ))}
+
+          {!!measurements?.length && (
+            <Part id={ids.frequency} title="Frequency response">
+              <div className="space-y-6">
+                <p className={`text-lg leading-[1.7] text-foreground/90 ${TEXT}`}>
+                  Real hand-logged readings across breadboard and PCB builds, plus a theoretical curve calculated from the
+                  reported component values: the standard Bode plot shape for this kind of analogue design.
+                </p>
+                <FrequencyResponse measurements={measurements} />
+              </div>
+            </Part>
+          )}
+
+          {!!project.team?.length && (
+            <Part id={ids.team} title="Team">
+              <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                {project.team.map((m) => (
+                  <li key={m.github}>
+                    <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="flex min-h-11 flex-wrap items-center gap-x-2 py-1">
+                      <span className="body-link text-lg font-medium">{m.name}</span>
+                      <span className="text-sm text-muted-foreground">@{m.github}</span>
+                    </a>
+                    <p className="text-base text-foreground/80">{m.role}</p>
+                  </li>
+                ))}
+              </ul>
+            </Part>
+          )}
+
+          {clips.length > 0 && (
+            <Part id={ids.clips} title={clips.length === 1 ? "A demo to watch" : "More to watch"}>
+              <ul className={clips.length > 1 ? "grid gap-x-6 gap-y-8 sm:grid-cols-2" : undefined}>
+                {clips.map((clip) => (
+                  <li key={clip.src}>
+                    <Clip src={clip.src} poster={clip.poster} alt={clip.alt} caption={clip.caption} captions={clip.captions} />
+                  </li>
+                ))}
+              </ul>
+            </Part>
+          )}
+
+          {project.images.length > 0 && (
+            <Part id={ids.gallery} title="Gallery">
+              <ImageGallery images={project.images} title={project.title} />
+            </Part>
+          )}
+
+          {linkGroups > 0 && (
+            <Part id={ids.links} title={linksTitle}>
+              <div className={`grid gap-x-10 gap-y-8 text-base sm:grid-cols-2 ${linkGroups === 3 ? "xl:grid-cols-3" : ""}`}>
+                {links.length > 0 && (
+                  <div>
+                    <h3 className="mb-2 text-lg font-semibold">Read and use</h3>
+                    <LinkList links={links} />
+                  </div>
+                )}
+                {latest.length > 0 && (
+                  <div>
+                    <h3 className="mb-2 text-lg font-semibold">Latest releases</h3>
+                    <ul className="-my-1.5">
+                      {latest.map((r) => (
+                        <li key={r.repo}>
+                          <a href={r.release.url} target="_blank" rel="noopener noreferrer" className="block min-h-11 py-1.5 leading-snug">
+                            <span className="body-link">{r.name} {r.release.tag}</span>
+                            <span className="sr-only"> (release notes open in a new tab)</span>
+                            <span className="block text-sm text-muted-foreground">{releaseDate(r.release.date)}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {involved.length > 0 && (
+                  <div>
+                    <h3 className="mb-2 text-lg font-semibold">Get involved</h3>
+                    <LinkList links={involved} />
+                  </div>
+                )}
+              </div>
+            </Part>
+          )}
+
+          {!!project.references?.length && (
+            <Part id={ids.references} title="References and further reading">
+              <ol className={`list-none space-y-3 pl-0 ${TEXT}`}>
+                {project.references.map((r, j) => (
+                  <li key={r.url} className="flex gap-3 text-base leading-relaxed text-foreground/90">
+                    <span className="shrink-0 tabular-nums text-muted-foreground">{j + 1}.</span>
+                    <span className="min-w-0">
+                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="body-link">{r.title}</a>
+                      {r.note && <span className="text-muted-foreground"> {renderInline(r.note)}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </Part>
+          )}
+        </div>
       </div>
     </div>
   )

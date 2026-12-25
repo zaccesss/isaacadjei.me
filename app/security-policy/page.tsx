@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import { Mail, Clock, Eye, XCircle } from "lucide-react"
 import { FaGithub as Github } from "react-icons/fa6"
@@ -19,7 +19,7 @@ export default function SecurityPolicyPage() {
   return (
     <div className="container max-w-3xl py-24 space-y-16">
       <PageHeader title="Security Policy">
-        <p className="text-sm text-muted-foreground tabular-nums">Last updated: November 2026</p>
+        <p className="text-sm text-muted-foreground tabular-nums">Last updated: December 2026</p>
         <p className="text-lg text-muted-foreground leading-relaxed">
           I take the security of this site seriously. If you have discovered a vulnerability, I
           appreciate you letting me know responsibly.
@@ -40,7 +40,7 @@ export default function SecurityPolicyPage() {
             href="https://github.com/zaccesss/security-policy"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 body-link"
+            className="tap inline-flex items-center gap-1.5 body-link"
           >
             <Github className="h-4 w-4" />
             Also on GitHub: zaccesss/security-policy
@@ -72,6 +72,7 @@ export default function SecurityPolicyPage() {
           <li><a href="https://github.com/zaccesss/vitafolio/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">Vitafolio</a></li>
           <li><a href="https://github.com/phaemos/.github/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">PHAEMOS</a></li>
           <li><a href="https://github.com/melophos/.github/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">MELOPHOS</a></li>
+          <li><a href="https://github.com/zacesshq/.github/blob/main/SECURITY.md" className="body-link inline-flex min-h-11 items-center" target="_blank" rel="noopener noreferrer">Zacess</a></li>
         </ul>
       </section>
 

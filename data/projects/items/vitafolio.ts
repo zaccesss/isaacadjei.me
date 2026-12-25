@@ -4,9 +4,9 @@ const _vitafolio: Project = {
     id: "vitafolio",
     title: "Vitafolio: Every Version of Your CV",
     description:
-      "A free Laravel web app for building, storing and sharing every version of a CV, each with its own theme, privacy setting and link, with LaTeX compiled in the browser, a CV checker and a student jobs tracker.",
+      "A free web app for building, storing and sharing every version of your CV, each with its own look, privacy setting and link, with a CV checker and a student jobs tracker.",
     longDescription:
-      "Vitafolio gives each person a profile and up to ten named CVs: one for software roles, one for research, one for a part-time job. Each CV has its own address, theme, accent colour, font, section order and visibility (public, unlisted or private). A CV can be written in the editor, uploaded as a PDF or Word file or written in LaTeX and compiled in the browser.\n\nIt grew out of AstonCV, a plain PHP CV database I built as coursework. That site proved the idea but ran on a university server that has since been retired, so I rebuilt it from scratch as a real product: Laravel 13 on PHP 8.4, served by FrankenPHP in a Docker container on Render, with TiDB Cloud as the MySQL-compatible database, Cloudinary for files and Resend for email.\n\nOn top of the CVs it has a Check a CV page that scores a CV out of 100 the way an applicant tracking system reads it, a Jobs page of student roles gathered every night, a private applications tracker, support tickets, endorsements, seven interface languages and tagged PDF/UA-1 exports that screen readers can follow.",
+      "Vitafolio gives each person a profile and up to ten named CVs: one for software roles, one for research, one for a part-time job. Each has its own address, look and privacy setting. A CV can be written in the editor, uploaded as a PDF or Word file or written in LaTeX and compiled in the browser.\n\nIt also scores a CV the way an applicant tracking system reads it, gathers student roles every night and keeps a private list of applications. It grew out of [AstonCV](/projects/astoncv), a plain PHP CV database I built as coursework.",
     technologies: [
       "Laravel",
       "PHP 8.4",
@@ -54,27 +54,27 @@ const _vitafolio: Project = {
     date: "2026",
     highlights: [
       "Up to ten named CVs per account, each with its own address, theme, font, section order and public, unlisted or private visibility",
-      "LaTeX compiled entirely in the browser with TeX Live built for WebAssembly, so no server needs a 4 GB TeX install and the source stays private until saved",
-      "Generated CV and cover letter PDFs are tagged PDF/UA-1 files from Typst, with headings, bookmarks, a declared language and alt text",
-      "Check a CV scores any CV out of 100 the way an applicant tracking system reads it and compares it with a pasted job advert",
-      "Nightly jobs feed of internships, placement years, spring weeks, graduate roles and apprenticeships, plus a private applications tracker",
-      "Interface in seven languages with right-to-left layouts for Arabic and Urdu, WCAG 2.2 AA colours in both themes and full keyboard use",
+      "LaTeX compiled in the browser with TeX Live built for WebAssembly. No server needs a 4 GB install and the source stays private until it is saved",
+      "CV and cover letter PDFs that a screen reader can follow: tagged PDF/UA-1 files with headings, bookmarks, a declared language and alt text",
+      "Check a CV scores any CV out of 100 and compares it with a pasted job advert",
+      "A nightly feed of internships, placement years, spring weeks, graduate roles and apprenticeships, plus a private applications tracker",
+      "Seven interface languages with right-to-left layouts for Arabic and Urdu, WCAG 2.2 AA colours in both themes and full keyboard use",
     ],
     cover: "/images/projects/vitafolio/cover-home.webp",
     coverDark: "/images/projects/vitafolio/cover-home-dark.webp",
+    coverFromTop: true,
     order: 5,
     status: "live",
     links: [
       { label: "Documentation", url: "https://vitafolio.isaacadjei.me/docs" },
       { label: "Changelog", url: "https://vitafolio.isaacadjei.me/changelog" },
-      { label: "AstonCV, the project it grew out of", url: "https://github.com/zaccesss/astoncv" },
     ],
     clips: [
       {
-        src: "/videos/projects/vitafolio/build.mp4",
-        poster: "/videos/projects/vitafolio/build.webp",
-        alt: "A new CV called Embedded software roles is created, then its headline, profile, skills, experience and education are typed into the editor and saved",
-        caption: "Building a CV section by section while the completeness meter fills in",
+        src: "/videos/projects/vitafolio/signup.mp4",
+        poster: "/videos/projects/vitafolio/signup.webp",
+        alt: "The sign-up form is filled in with the Google, GitHub and Microsoft buttons shown, the email address is confirmed and the dashboard opens with a first CV ready",
+        caption: "Creating an account with an email address or a sign-in provider",
       },
       {
         src: "/videos/projects/vitafolio/share.mp4",
@@ -114,6 +114,14 @@ const _vitafolio: Project = {
       },
     ],
     sections: [
+      { type: "h2", text: "See it work" },
+      {
+        type: "clip",
+        src: "/videos/projects/vitafolio/build.mp4",
+        poster: "/videos/projects/vitafolio/build.webp",
+        alt: "A new CV called Embedded software roles is created, then its headline, profile, skills, experience and education are typed into the editor and saved",
+        caption: "Building a CV section by section while the completeness meter fills in",
+      },
       { type: "h2", text: "Why I built it" },
       {
         type: "p",
@@ -123,41 +131,29 @@ const _vitafolio: Project = {
         type: "p",
         text: "The name joins two Latin words: vita as in curriculum vitae and folium, the leaf of paper behind portfolio. Together they mean the pages of a life.",
       },
-      { type: "h2", text: "See it in action" },
-      {
-        type: "p",
-        text: "The clip below and the others in the gallery were recorded from a throwaway local copy filled with made-up people, using a recording kit kept in the repository so the clips can be redone after any interface change.",
-      },
-      {
-        type: "clip",
-        src: "/videos/projects/vitafolio/signup.mp4",
-        poster: "/videos/projects/vitafolio/signup.webp",
-        alt: "The sign-up form is filled in with the Google, GitHub and Microsoft buttons shown, the email address is confirmed and the dashboard opens with a first CV ready",
-        caption: "Creating an account with an email address or a sign-in provider",
-      },
       { type: "h2", text: "Architecture" },
       {
         type: "p",
-        text: "Vitafolio is a server-rendered Laravel application. Pages are Blade templates styled with Tailwind CSS and small interactive parts use the CSP build of Alpine.js, which never evaluates strings, so the content security policy can forbid unsafe evaluation everywhere. The three rich widgets (the LaTeX studio, the section order editor and the photo cropper) are Vue components mounted as islands, so a page without one never downloads Vue.",
+        text: "Vitafolio is a server-rendered Laravel application. Pages are Blade templates styled with Tailwind CSS and small interactive parts use the CSP build of Alpine.js, which never evaluates strings. The content security policy can forbid unsafe evaluation everywhere. The three rich widgets (the LaTeX studio, the section order editor and the photo cropper) are Vue components mounted as islands. A page without one never downloads Vue.",
       },
       {
         type: "diagram",
-        code: `flowchart LR
+        code: `flowchart TB
     People["CV owners and visitors"] --> CF["Cloudflare<br/>DNS, Turnstile, analytics"]
+    People -- "first compile<br/>only" --> TeX["LaTeX engine files<br/>on GitHub Pages"]
     CF --> App["FrankenPHP<br/>Laravel 13 on PHP 8.4<br/>Docker on Render"]
+    Cron["Nightly scheduler"] -- "POST /cron" --> App
+    Feeds["Adzuna, Reed<br/>and employer<br/>hiring systems"] -- "nightly<br/>jobs feed" --> App
+    Monitor["Uptime monitor"] -- "GET /up" --> App
     App --> DB[("TiDB Cloud<br/>MySQL compatible")]
     App -- "signed requests" --> Media[("Cloudinary<br/>CV files and media")]
-    App -- "verification and alerts" --> Mail["Resend"]
-    App -. "errors" .-> Sentry["Sentry"]
-    People -- "first compile only" --> TeX["LaTeX engine files<br/>on GitHub Pages"]
-    Cron["Nightly scheduler"] -- "POST /cron" --> App
-    Feeds["Adzuna, Reed and<br/>employer hiring systems"] -- "nightly jobs feed" --> App
-    Monitor["Uptime monitor"] -- "GET /up" --> App`,
+    App -- "verification<br/>and alerts" --> Mail["Resend"]
+    App -. "errors" .-> Sentry["Sentry"]`,
         caption: "How a request moves through Vitafolio and which outside services it touches",
       },
       {
         type: "p",
-        text: "I picked each piece to fit a free hosting budget. FrankenPHP on Alpine Linux is a single small process with far fewer known vulnerabilities than a Debian Apache image. The container runs as an unprivileged user and runs any new migrations on start, so a failed migration stops a broken release from serving traffic. TiDB Cloud Starter never powers off when idle. Free hosting has no scheduled jobs, so a nightly call with a shared secret runs the tidy-up, with a GitHub Actions schedule as the backup. The same uptime check that feeds the status page also keeps the free host awake.",
+        text: "I picked each piece to fit a free hosting budget. FrankenPHP on Alpine Linux is a single small process with far fewer known vulnerabilities than a Debian Apache image. The container runs as an unprivileged user and runs any new migrations on start. A failed migration stops a broken release from serving traffic. TiDB Cloud Starter never powers off when idle. Free hosting has no scheduled jobs. A nightly call with a shared secret runs the tidy-up, with a GitHub Actions schedule as the backup. The same uptime check that feeds the status page also keeps the free host awake.",
       },
       {
         type: "callout",
@@ -169,21 +165,26 @@ const _vitafolio: Project = {
         type: "diagram",
         code: `erDiagram
     users ||--o{ cvs : owns
-    users ||--o{ applications : tracks
-    users ||--o{ support_tickets : opens
     cvs ||--o| cv_documents : "has a file"
     cvs ||--o{ projects : shows
     cvs ||--o{ endorsements : receives
-    cvs ||--o{ cv_views : counts
+    cvs ||--o{ cv_views : counts`,
+        caption: "An account owns its CVs and each CV owns its file, projects, endorsements and views",
+      },
+      {
+        type: "diagram",
+        code: `erDiagram
+    users ||--o{ support_tickets : opens
+    users ||--o{ applications : tracks
     job_listings ||--o{ applications : "saved as"
     job_listings ||--o{ job_clicks : counts
     support_tickets ||--o{ support_messages : contains
     support_messages ||--o{ support_attachments : carries`,
-        caption: "The main tables: accounts own CVs, applications and tickets, while job listings feed the tracker",
+        caption: "The tracker and support: job listings feed the applications and each ticket keeps its messages",
       },
       {
         type: "p",
-        text: "The data is relational, which is why I stayed with MySQL. A saved application copies the listing's title, employer, location, link and closing date, so the record outlives the listing when the nightly tidy-up removes it. View counts are one row per visitor per CV per day, keyed by a salted hash that changes daily, so a visitor can never be followed from one day to the next and owners never count their own visits.",
+        text: "The data is relational, which is why I stayed with MySQL. A saved application copies the listing's title, employer, location, link and closing date. The record outlives the listing when the nightly tidy-up removes it. View counts are one row per visitor per CV per day, keyed by a salted hash that changes daily. A visitor can never be followed from one day to the next and owners never count their own visits.",
       },
       { type: "h2", text: "LaTeX in the browser" },
       {
@@ -204,7 +205,7 @@ const _vitafolio: Project = {
       { type: "h2", text: "Check a CV and jobs" },
       {
         type: "p",
-        text: "Check a CV scores a Vitafolio CV or an uploaded PDF or Word file across heading clarity, contact details, skills, education, experience, keywords and a readable layout area that catches tables, columns, text boxes and contact details hidden in the page header. Uploads are read in memory and never stored. The Jobs page gathers student roles each night from the Adzuna and Reed APIs and from employers' own hiring systems, then classifies each one again from whole words in its title so a Senior Graduate Recruiter is never listed as a graduate role.",
+        text: "Check a CV scores a Vitafolio CV or an uploaded PDF or Word file the way an applicant tracking system reads it, across heading clarity, contact details, skills, education, experience, keywords and a readable layout area that catches tables, columns, text boxes and contact details hidden in the page header. Uploads are read in memory and never stored. The Jobs page gathers student roles each night from the Adzuna and Reed APIs and from employers' own hiring systems, then classifies each one again from whole words in its title so a Senior Graduate Recruiter is never listed as a graduate role.",
       },
       {
         type: "image",
@@ -230,12 +231,16 @@ const _vitafolio: Project = {
       {
         type: "callout",
         tone: "note",
-        text: "A Microsoft sign-in never joins an existing account by email, because some organisations let users set unverified addresses. Google and GitHub only share verified addresses, so they can.",
+        text: "A Microsoft sign-in never joins an existing account by email, as some organisations let users set unverified addresses. Google and GitHub only share verified addresses and can.",
       },
       { type: "h2", text: "What I learned" },
       {
         type: "p",
         text: "Rebuilding AstonCV in a framework showed me how much of my hand-written PHP Laravel already solves, which freed the time for the parts that matter to the people using it: privacy rules that hold on every route, PDFs that screen readers can follow and a site that still works when an outside service is missing. Designing for a free host also made every dependency earn its place.",
+      },
+      {
+        type: "p",
+        text: "Every clip on this page was recorded from a throwaway local copy filled with made-up people. The recording kit is kept in the repository, which means they can be redone after any interface change.",
       },
     ],
     references: [

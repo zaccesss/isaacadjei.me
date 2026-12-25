@@ -136,10 +136,12 @@
   background: var(--t-bar);
   color: var(--t-fg);
   border-bottom: 1px solid var(--t-border);
-  font: 700 clamp(0.62rem, 1.4cqw, 0.82rem) / 1.4 var(--font-geist-mono, ui-monospace), ui-monospace, Menlo, Consolas, monospace;
+  font: 700 0.8125rem / 1.4 var(--font-geist-mono, ui-monospace), ui-monospace, Menlo, Consolas, monospace;
 }
 .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .barTheme { font-weight: 400; color: var(--t-muted); }
+/* a phone has room for the command alone. The theme it draws in is named under the picture */
+@media (max-width: 40rem) { .barTheme { display: none; } }
 .view { position: relative; aspect-ratio: 720 / 456; overflow: hidden; background: var(--t-bg); }
 .canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 .message {

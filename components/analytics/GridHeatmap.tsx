@@ -1,5 +1,6 @@
 "use client"
 
+import { useMediaQuery } from "@/hooks/useMediaQuery"
 import ReactECharts from "./EChart"
 import { useEChartsColours, intensityScale, relativeLevel } from "./echarts-theme"
 
@@ -29,6 +30,7 @@ export function GridHeatmap({
   colourScale,
 }: GridHeatmapProps) {
   const colours = useEChartsColours()
+  const narrow = useMediaQuery("(max-width: 359px)")
   const scale = colourScale ?? intensityScale(colours)
   const safe = data.map((d) => ({ ...d, value: Number.isFinite(d.value) ? d.value : 0 }))
   const max = Math.max(...safe.map((d) => d.value), 1)
@@ -49,7 +51,7 @@ export function GridHeatmap({
       type: "category",
       data: HOUR_LABELS,
       splitArea: { show: true, areaStyle: { color: [colours.card, colours.muted] } },
-      axisLabel: { color: colours.mutedForeground, fontSize: 13, interval: 3 },
+      axisLabel: { color: colours.mutedForeground, fontSize: 13, interval: narrow ? 5 : 3 },
       axisLine: { lineStyle: { color: colours.border } },
     },
     yAxis: {

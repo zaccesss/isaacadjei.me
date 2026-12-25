@@ -6,7 +6,7 @@ const _led_cube: Project = {
     description:
       "64 individually addressable WS2812B LEDs on an Arduino Uno with adaptive brightness, four animation modes and a custom wooden enclosure.",
     longDescription:
-      "I designed and built a 4x4x4 interactive LED display that combines hand construction with embedded firmware. The cube holds 64 WS2812B NeoPixel LEDs soldered onto a copper wire frame, built layer by layer on a jig so the spacing and alignment stay consistent. Every layer was tested on its own before stacking and the finished frame sits in a custom wooden enclosure with access for USB programming and power.\n\nAn Arduino Uno (ATmega328P at 16 MHz) drives all 64 LEDs from one data pin. It runs four animations (Colour Wipe, Smooth RGB Fade, Fire Effect and Rainbow Cycle), reads an LDR to dim the cube in bright rooms and responds to a power button and a mode button with buzzer feedback. Live diagnostics stream over serial at 9600 baud.\n\nIt was an academic engineering project where I was the lead developer for a team called NeoPixel Innovators. The repository carries the full documentation, an FAQ, the hardware and software guides and the project paperwork (Gantt chart, budget and market analysis). It is archived on Zenodo with a permanent DOI.",
+      "I designed and built a 4x4x4 interactive LED display that combines hand construction with embedded firmware. The cube holds 64 WS2812B LEDs soldered onto a copper wire frame, built layer by layer on a jig and set in a custom wooden enclosure.\n\nAn Arduino Uno drives all 64 LEDs from one data pin. It runs four animations, dims the cube in bright rooms and responds to a power button and a mode button. It was an academic engineering project where I was the lead developer for a team called NeoPixel Innovators.",
     technologies: ["Arduino", "C++", "WS2812B", "Adafruit NeoPixel", "Embedded Systems", "Electronics"],
     category: "embedded",
     featured: false,
@@ -17,12 +17,12 @@ const _led_cube: Project = {
       "/images/projects/led-cube/neopixel-main.webp",
       "/images/projects/led-cube/cube-lit-2.webp",
       "/images/projects/led-cube/final-setup.webp",
-      "/images/projects/led-cube/build-layer.webp",
-      "/images/projects/led-cube/frame-angle.webp",
+      "/images/projects/led-cube/build-layer-v2.webp",
+      "/images/projects/led-cube/frame-angle-v2.webp",
       "/images/projects/led-cube/internals-1.webp",
       "/images/projects/led-cube/internals-2.webp",
       "/images/projects/led-cube/power-circuit.webp",
-      "/images/projects/led-cube/build-lit.webp",
+      "/images/projects/led-cube/build-lit-v2.webp",
       "/images/projects/led-cube/main.webp",
     ],
     github: "https://github.com/zaccesss/neopixel-led-cube",
@@ -31,12 +31,12 @@ const _led_cube: Project = {
     videoCaption: "A narrated walkthrough of the four lighting modes and the light sensor adjusting the brightness",
     date: "2025",
     highlights: [
-      "64 WS2812B LEDs hand-soldered onto a copper wire frame, built and tested one 16-LED layer at a time",
+      "64 LEDs hand-soldered onto a copper wire frame, built and tested one 16-LED layer at a time",
       "Four animation modes: Colour Wipe, Smooth RGB Fade, a heat-diffusion Fire Effect and Rainbow Cycle",
-      "LDR adaptive brightness maps a 10-bit light reading (0 to 1023) inversely to LED brightness (255 down to 20)",
-      "Edge-detected, debounced power and mode buttons with buzzer confirmation on every power toggle",
-      "1000 µF capacitor across the 5 V rail absorbs inrush when many LEDs change at once",
-      "Live serial diagnostics at 9600 baud: power state, active pattern, raw LDR value and mapped brightness",
+      "A light sensor that dims the cube in a bright room, from full brightness down to a floor of 20",
+      "Edge-detected, debounced power and mode buttons, with a beep on every power toggle",
+      "A 1000 µF capacitor across the 5 V rail absorbs the inrush when many LEDs change at once",
+      "Live serial diagnostics: power state, active pattern, raw light reading and brightness",
     ],
     links: [
       { label: "Zenodo DOI: 10.5281/zenodo.21903764", url: "https://doi.org/10.5281/zenodo.21903764" },
@@ -44,6 +44,7 @@ const _led_cube: Project = {
       { label: "Arduino sketch", url: "https://github.com/zaccesss/neopixel-led-cube/blob/main/software/neopixel_cube/neopixel_cube.ino" },
     ],
     sections: [
+      { type: "h2", text: "See it work" },
       {
         type: "clip",
         src: "/videos/projects/led-cube/demo.mp4",
@@ -54,18 +55,18 @@ const _led_cube: Project = {
       { type: "h2", text: "How it fits together" },
       {
         type: "p",
-        text: "Every LED in the cube sits on one data chain. The Arduino sends colour data out of pin D6 into the first LED and each WS2812B passes the rest of the stream on to the next, so 64 LEDs need only one signal wire. The data-out pad of each layer joins the data-in pad of the layer above, which turns four separate 16-LED grids into one continuous strip as far as the firmware is concerned.",
+        text: "Every LED in the cube sits on one data chain. The Arduino (an ATmega328P at 16 MHz) sends colour data out of pin D6 into the first LED and each WS2812B passes the rest of the stream on to the next. That is how 64 LEDs need only one signal wire. The data-out pad of each layer joins the data-in pad of the layer above, which turns four separate 16-LED grids into one continuous strip as far as the firmware is concerned.",
       },
       {
         type: "diagram",
-        code: `flowchart LR
-    PSU["5 V DC supply<br/>2 A minimum"] --> CAP["1000 µF capacitor<br/>across 5 V and GND"]
-    CAP --> LEDS["64 WS2812B LEDs<br/>4 layers of 16"]
-    PSU --> UNO["Arduino Uno<br/>ATmega328P"]
-    UNO -- "D6 data" --> LEDS
-    PWR["Power button"] -- "D2" --> UNO
+        code: `flowchart TB
+    PWR["Power button"] -- "D2" --> UNO["Arduino Uno<br/>ATmega328P"]
     MODE["Mode button"] -- "D3" --> UNO
     LDR["LDR and 10 kΩ divider"] -- "A0" --> UNO
+    PSU["5 V DC supply<br/>2 A minimum"] --> UNO
+    PSU --> CAP["1000 µF capacitor<br/>across 5 V and GND"]
+    CAP --> LEDS["64 WS2812B LEDs<br/>4 layers of 16"]
+    UNO -- "D6 data" --> LEDS
     UNO -- "D4" --> BUZ["Active buzzer"]
     UNO -- "USB serial, 9600 baud" --> MON["Serial Monitor"]`,
         caption: "Power and signal flow: the LEDs take 5 V straight from the supply while the Uno drives the single data line",
@@ -85,27 +86,27 @@ const _led_cube: Project = {
       { type: "h3", text: "Power" },
       {
         type: "p",
-        text: "Power was the part I had to plan rather than guess. A WS2812B can draw about 60 mA at full white, so 64 of them could pull roughly 3.8 A in the worst case. In normal mixed-colour use the cube draws closer to 1.5 to 2 A. The LEDs take 5 V directly from the supply, the Arduino and the LED rail share a common ground (without it the data signal is unreadable) and a 1000 µF electrolytic capacitor sits across 5 V and GND as close to the first LED as possible to soak up the current spikes when many LEDs switch at once.",
+        text: "Power was the part I had to plan rather than guess. A WS2812B can draw about 60 mA at full white. All 64 of them could pull roughly 3.8 A in the worst case. In normal mixed-colour use the cube draws closer to 1.5 to 2 A. The LEDs take 5 V directly from the supply, the Arduino and the LED rail share a common ground (without it the data signal is unreadable) and a 1000 µF electrolytic capacitor sits across 5 V and GND as close to the first LED as possible to soak up the current spikes when many LEDs switch at once.",
       },
       { type: "h2", text: "The build" },
       {
         type: "p",
-        text: "The physical build was the most demanding part of the project. Soldering 64 LEDs onto a three-dimensional copper frame while keeping every LED facing outward and every joint solid meant building a jig from a drilled wooden block before any soldering started. I soldered one 4x4 layer at a time, checking polarity and data direction on every LED, then powered that layer alone with a test sketch to confirm all 16 LEDs responded before moving on. Catching a bad joint at layer level is easy. Finding it inside a finished cube is not.",
+        text: "The physical build was the most demanding part of the project. Soldering 64 LEDs onto a three-dimensional copper frame while keeping every LED facing outward and every joint solid meant building a jig from a drilled wooden block before any soldering started, which keeps the spacing and the alignment consistent. I soldered one 4x4 layer at a time, checking polarity and data direction on every LED, then powered that layer alone with a test sketch to confirm all 16 LEDs responded before moving on. Catching a bad joint at layer level is easy. Finding it inside a finished cube is not.",
       },
       {
         type: "image",
-        src: "/images/projects/led-cube/build-layer.webp",
+        src: "/images/projects/led-cube/build-layer-v2.webp",
         alt: "One 4x4 layer of WS2812B LEDs soldered onto copper wire, viewed from above",
         caption: "A single layer on the jig before stacking",
       },
       {
         type: "p",
-        text: "With the four layers stacked and chained, the Arduino and breadboard went into the base of the wooden enclosure. I measured and cut the enclosure around the finished frame with clearance for heat and drilled the front panel for the power button, the mode button and a window for the LDR.",
+        text: "With the four layers stacked and chained, the Arduino and breadboard went into the base of the wooden enclosure. I measured and cut the enclosure around the finished frame with clearance for heat and drilled the front panel for the power button, the mode button and a window for the LDR. The enclosure leaves access for USB programming and power.",
       },
       { type: "h2", text: "Firmware" },
       {
         type: "p",
-        text: "The sketch uses the Adafruit NeoPixel library and a single loop. Each pass reads both buttons and looks for a press edge, reads the LDR, sets the brightness, draws one frame of the active pattern and prints the readings over serial. Every pattern keeps its own position in static variables and draws only one frame per call, so control returns to the loop between frames and a button press is picked up straight away.",
+        text: "The sketch uses the Adafruit NeoPixel library and a single loop. Each pass reads both buttons and looks for a press edge, reads the LDR, sets the brightness, draws one frame of the active pattern and prints the readings over serial. Every pattern keeps its own position in static variables and draws only one frame per call. Control returns to the loop between frames and a button press is picked up straight away.",
       },
       {
         type: "diagram",
@@ -136,7 +137,7 @@ const _led_cube: Project = {
       { type: "h3", text: "Adaptive brightness" },
       {
         type: "p",
-        text: "The LDR reads ambient light at 10-bit resolution. I mapped it inversely so a dark room gives full brightness and a bright room dims the cube, which cuts glare and power draw. The floor of 20 keeps the cube visible in any light.",
+        text: "The LDR reads ambient light at 10-bit resolution (0 to 1023). I mapped it inversely onto a brightness of 255 down to 20 so a dark room gives full brightness and a bright room dims the cube, which cuts glare and power draw. The floor of 20 keeps the cube visible in any light.",
       },
       {
         type: "code",
@@ -154,7 +155,7 @@ strip.setBrightness(brightness);`,
       {
         type: "callout",
         tone: "note",
-        text: "Only the Colour Wipe is fully timed with millis(). The other three patterns pause for a few milliseconds per frame (3 ms for the fade, 15 ms for the fire, 20 ms for the rainbow). That is short enough that the buttons still feel instant, but moving every pattern onto millis() timing is the first change I would make.",
+        text: "Only the Colour Wipe is fully timed with millis(). The other three patterns pause for a few milliseconds per frame (3 ms for the fade, 15 ms for the fire, 20 ms for the rainbow). That is short enough that the buttons still feel instant. Moving every pattern onto millis() timing is still the first change I would make.",
       },
       { type: "h2", text: "Testing" },
       {
@@ -170,6 +171,10 @@ strip.setBrightness(brightness);`,
       {
         type: "p",
         text: "The documentation lists the next steps: wireless control over BLE or Wi-Fi, audio-reactive patterns from a microphone, more volumetric 3D animations and a companion app so the cube can be controlled without a serial cable.",
+      },
+      {
+        type: "p",
+        text: "The repository carries the full documentation, an FAQ, the hardware and software guides and the project paperwork (Gantt chart, budget and market analysis). It is archived on Zenodo with a permanent DOI.",
       },
     ],
     references: [

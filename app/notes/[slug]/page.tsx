@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react"
 import { notePosts, getNotePostBySlug, getAdjacentNotes, type NotePost } from "@/data/notes"
 import { Separator } from "@/components/ui/separator"
@@ -98,7 +98,7 @@ async function NotePostView({ post }: { post: NotePost }) {
         <div className="space-y-4">
           <h1 className="text-[2rem] sm:text-[2.5rem] font-bold tracking-tight leading-tight">{post.title}</h1>
           <p className="max-w-[68ch] text-lg text-muted-foreground leading-relaxed">{post.description}</p>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted-foreground tabular-nums">
             <span className="flex items-center gap-1.5">
               <Calendar className="h-3 w-3" aria-hidden="true" />
               <time dateTime={post.date}>{formatNoteDate(post.date)}</time>
@@ -144,7 +144,7 @@ async function NotePostView({ post }: { post: NotePost }) {
       <Separator />
 
       {(prev || next) && (
-        <nav aria-label="More notes" className="grid grid-cols-2 gap-3">
+        <nav aria-label="More notes" className="grid grid-cols-2 gap-3 max-xs:grid-cols-1">
           {prev ? (
             <Link
               href={`/notes/${prev.slug}`}
@@ -154,7 +154,7 @@ async function NotePostView({ post }: { post: NotePost }) {
                 <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                 Previous
               </span>
-              <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+              <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                 {prev.title}
               </span>
             </Link>
@@ -170,7 +170,7 @@ async function NotePostView({ post }: { post: NotePost }) {
                 Next
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
               </span>
-              <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+              <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                 {next.title}
               </span>
             </Link>

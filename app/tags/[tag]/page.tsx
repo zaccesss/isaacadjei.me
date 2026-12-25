@@ -5,7 +5,8 @@ import { ArrowLeft } from "lucide-react"
 import { getPublishedPosts } from "@/data/blog"
 import { getPublishedTILEntries } from "@/data/til"
 import { getPublishedNotes } from "@/data/notes"
-import { projects, CATEGORY_LABELS } from "@/data/projects"
+import { projects } from "@/data/projects"
+import { CATEGORY_LABELS } from "@/data/projects/labels"
 import { getPublishedIssues } from "@/data/newsletter"
 import { publications } from "@/data/respub"
 import {
@@ -163,13 +164,13 @@ export default async function TagPage({
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                  <div className="space-y-1 min-w-0 max-w-full">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {post.title}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">{post.description}</p>
+                    <p className="max-w-[80ch] text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2">{post.description}</p>
                   </div>
                   <p className="text-xs tabular-nums text-muted-foreground shrink-0">
                     {fmtDate(post.date)}
@@ -189,11 +190,11 @@ export default async function TagPage({
               <li key={entry.id}>
                 <Link
                   href={`/til/${entry.id}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">{entry.category}</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {entry.title}
                     </p>
                   </div>
@@ -215,13 +216,13 @@ export default async function TagPage({
               <li key={note.slug}>
                 <Link
                   href={`/notes/${note.slug}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                  <div className="space-y-1 min-w-0 max-w-full">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {note.title}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">{note.description}</p>
+                    <p className="max-w-[80ch] text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2">{note.description}</p>
                   </div>
                 </Link>
               </li>
@@ -238,13 +239,13 @@ export default async function TagPage({
               <li key={issue.slug}>
                 <Link
                   href={`/newsletter/${issue.slug}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                  <div className="space-y-1 min-w-0 max-w-full">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {issue.title}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">{issue.subtitle}</p>
+                    <p className="max-w-[80ch] text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2">{issue.subtitle}</p>
                   </div>
                   <p className="text-xs tabular-nums text-muted-foreground shrink-0">
                     {fmtDate(issue.date)}
@@ -264,14 +265,14 @@ export default async function TagPage({
               <li key={project.id}>
                 <Link
                   href={`/projects/${project.id}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">{formatLabel(project.category, CATEGORY_LABELS)}</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {project.title}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">{project.description}</p>
+                    <p className="max-w-[80ch] text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2">{project.description}</p>
                   </div>
                 </Link>
               </li>
@@ -288,11 +289,11 @@ export default async function TagPage({
               <li key={pub.id}>
                 <Link
                   href={`/publications/${pub.id}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">{formatLabel(pub.type)}</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {pub.title}
                     </p>
                     <p className="text-xs text-muted-foreground">{pub.venue}, {pub.year}</p>
@@ -312,14 +313,14 @@ export default async function TagPage({
               <li key={artist.name}>
                 <Link
                   href={`/consumed/music/${consumedSlug(artist.name)}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">Artist</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {artist.name}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-1">{artist.note}</p>
+                    <p className="max-w-[80ch] text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2">{artist.note}</p>
                   </div>
                 </Link>
               </li>
@@ -328,11 +329,11 @@ export default async function TagPage({
               <li key={book.title}>
                 <Link
                   href={`/consumed/books/${consumedSlug(book.title)}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">Book</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {book.title}
                     </p>
                     <p className="text-xs text-muted-foreground">{book.author}</p>
@@ -344,11 +345,11 @@ export default async function TagPage({
               <li key={video.id}>
                 <Link
                   href={`/consumed/videos/${consumedSlug(video.title)}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">Video</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {video.title}
                     </p>
                     <p className="text-xs text-muted-foreground">{video.channel}</p>
@@ -360,11 +361,11 @@ export default async function TagPage({
               <li key={article.title}>
                 <Link
                   href={`/consumed/articles/${consumedSlug(article.title)}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">Article</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {article.title}
                     </p>
                     <p className="text-xs text-muted-foreground">{article.source}</p>
@@ -376,11 +377,11 @@ export default async function TagPage({
               <li key={other.title}>
                 <Link
                   href={`/consumed/others/${consumedSlug(other.title)}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">Other</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {other.title}
                     </p>
                     <p className="text-xs text-muted-foreground">{other.source}</p>
@@ -392,11 +393,11 @@ export default async function TagPage({
               <li key={resource.title}>
                 <Link
                   href={`/consumed/resources/${consumedSlug(resource.title)}`}
-                  className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                  className="group flex items-start justify-between gap-4 max-xs:flex-col max-xs:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                 >
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 max-w-full">
                     <p className="text-xs font-medium text-primary">Resource</p>
-                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                    <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2 max-sm:line-clamp-none">
                       {resource.title}
                     </p>
                     <p className="text-xs text-muted-foreground">{resource.category}</p>

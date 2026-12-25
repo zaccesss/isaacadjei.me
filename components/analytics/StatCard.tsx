@@ -47,10 +47,10 @@ export function StatCard({
 }) {
   return (
     <div className={`border border-border rounded-lg p-4 bg-card ${accentClassName ?? ""}`}>
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         <p className="text-xs text-muted-foreground">{label}</p>
         {scope && (
-          <span className="rounded border border-border px-1 text-xs leading-tight text-muted-foreground">
+          <span className="whitespace-nowrap rounded border border-border px-1 text-xs leading-tight text-muted-foreground">
             {SCOPE_LABEL[scope]}
           </span>
         )}

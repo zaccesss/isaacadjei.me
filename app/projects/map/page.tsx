@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import PageHeader from "@/components/layout/PageHeader"
 import ProjectMap from "@/components/projects/ProjectMap"
 import { mapLanes, mapLinks, mapNodes, type MapNode } from "@/data/projects/map"
@@ -83,7 +83,7 @@ export default function ProjectMapPage() {
           <h2 id="map-alone" className="text-xl font-semibold tracking-tight">Projects that stand on their own so far</h2>
           <ul className="divide-y divide-border border-y border-border">
             {alone.map((n) => (
-              <li key={n.id} className="flex flex-wrap items-center gap-x-2">
+              <li key={n.id} className="flex flex-wrap items-center gap-x-2 py-1">
                 <Name node={n} />
                 <span className="text-sm text-muted-foreground">
                   {mapLanes.find((l) => l.id === n.lane)?.label}{n.since ? `, ${n.since}` : ""}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import LiveStatusCards from "@/components/shared/live/LiveStatusCards"
 import InspirationWidget from "@/components/shared/live/InspirationWidget"
@@ -74,8 +74,8 @@ export default function NowPage() {
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
           At Aston, where I study Electronic Engineering and Computer Science and aim for a First.
-          The teaching weeks of the autumn term are nearly over, so the days go on revision and
-          project work. I will rest over the holidays and prepare for next term.
+          The teaching weeks of the autumn term are over. I am resting over the holidays, working
+          on projects and preparing for next term.
         </p>
       </section>
 
@@ -118,17 +118,17 @@ export default function NowPage() {
         <div className="space-y-4 text-sm text-muted-foreground">
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/lidarsat" className="hover:text-primary transition-colors">
+              <Link href="/projects/lidarsat" className="tap inline-block hover:text-primary transition-colors">
                 LidarSAT
               </Link>
             </p>
             <p className="leading-relaxed">
-              GPS-denied drone navigation with a team of four: matching LiDAR height profiles from a drone against national terrain maps. This month is the first full simulated flight from take-off to landing, ahead of the project&apos;s first review gate; I own the tooling, flight paths and the drone build.
+              GPS-denied drone navigation with a team of four: matching LiDAR height profiles from a drone against national terrain maps. The step in hand is the first full simulated flight from take-off to landing. I own the tooling, flight paths and the drone build.
             </p>
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/melophos" className="hover:text-primary transition-colors">
+              <Link href="/projects/melophos" className="tap inline-block hover:text-primary transition-colors">
                 MELOPHOS
               </Link>
             </p>
@@ -138,7 +138,7 @@ export default function NowPage() {
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/vitafolio" className="hover:text-primary transition-colors">
+              <Link href="/projects/vitafolio" className="tap inline-block hover:text-primary transition-colors">
                 Vitafolio
               </Link>
             </p>
@@ -148,7 +148,7 @@ export default function NowPage() {
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/phaemos" className="hover:text-primary transition-colors">
+              <Link href="/projects/phaemos" className="tap inline-block hover:text-primary transition-colors">
                 PHAEMOS
               </Link>
             </p>
@@ -158,7 +158,7 @@ export default function NowPage() {
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/avr-zac" className="hover:text-primary transition-colors">
+              <Link href="/projects/avr-zac" className="tap inline-block hover:text-primary transition-colors">
                 avr-zac
               </Link>
             </p>
@@ -168,12 +168,12 @@ export default function NowPage() {
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/zacess" className="hover:text-primary transition-colors">
+              <Link href="/projects/zacess" className="tap inline-block hover:text-primary transition-colors">
                 Zacess
               </Link>
             </p>
             <p className="leading-relaxed">
-              A free, open-source reader that turns slides, PDFs, handouts and web pages into notes in your own reading profile, now part of a family built on one contrast-checked palette: code themes in seven editor stores, terminal scenes, games and a profile tool. The browser version is open to try at{" "}
+              A free, open-source app that turns letters, slides, PDFs, photos and web pages into clear text in your own reading profile. It now reads slides and boards through the camera too. Around it is a family built on one contrast-checked palette: code themes in seven stores, a contrast checker for any terminal theme, terminal scenes, games and a profile tool. The app is open to use at{" "}
               <a href="https://app.zacess.com" target="_blank" rel="noopener noreferrer" className="body-link">
                 app.zacess.com
               </a>{" "}
@@ -181,12 +181,12 @@ export default function NowPage() {
               <a href="https://zacess.com" target="_blank" rel="noopener noreferrer" className="body-link">
                 zacess.com
               </a>
-              . Next are the apps, then lecture mode and study tools in the browser.
+              . Next are the apps for phones and computers and tests with real devices and screen readers.
             </p>
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/open-source?category=accessibility" className="hover:text-primary transition-colors">
+              <Link href="/open-source?category=accessibility" className="tap inline-block hover:text-primary transition-colors">
                 Accessibility fixes in open source
               </Link>
             </p>
@@ -198,14 +198,15 @@ export default function NowPage() {
           </div>
           <div className="space-y-1">
             <p className="font-medium text-foreground">
-              <Link href="/projects/footprints" className="hover:text-primary transition-colors">
+              <Link href="/projects/footprints" className="tap inline-block hover:text-primary transition-colors">
                 Footprints
               </Link>
             </p>
             <p className="leading-relaxed">
               A local record of what AI coding agents do on a machine: every file change, shell command
-              and network call, with a diff and a one-step undo for each file change. Next is an
-              automatic size budget and installing an agent&apos;s hooks after showing the change.
+              and network call, with a diff and a one-step undo for each file change. It now keeps to a
+              size budget by itself and adds an agent&apos;s hooks once you have seen the change. Next is a
+              signed menu bar app.
             </p>
           </div>
           <div className="space-y-1">
@@ -223,7 +224,15 @@ export default function NowPage() {
               <Link href="/releases" className="body-link">
                 Recent releases
               </Link>{" "}
-              page listing every release across the tools I publish.
+              page listing every release across the tools I publish. The{" "}
+              <Link href="/projects/goods-lift#try-the-lift" className="body-link">
+                goods lift
+              </Link>{" "}
+              and{" "}
+              <Link href="/projects/cnc-control#try-the-machine" className="body-link">
+                CNC
+              </Link>{" "}
+              pages now run their real firmware in the browser, with a circuit you can press.
             </p>
           </div>
         </div>
@@ -236,10 +245,10 @@ export default function NowPage() {
           <Lightbulb className="h-4 w-4 text-primary shrink-0" />
           <h2 className="text-base font-semibold">Building next</h2>
         </div>
-        <ul className="space-y-2 text-sm">
+        <ul className="space-y-2 text-sm max-sm:space-y-5.5">
           {buildingNext.map((note) => (
             <li key={note.slug}>
-              <Link href={`/notes/${note.slug}`} className="group inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary transition-colors">
+              <Link href={`/notes/${note.slug}`} className="group tap inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary transition-colors">
                 {note.title}
                 <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
               </Link>

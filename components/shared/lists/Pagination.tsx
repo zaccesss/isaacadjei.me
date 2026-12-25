@@ -1,6 +1,6 @@
 "use client"
 import { useSyncExternalStore } from "react"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 import { pageWindow } from "@/lib/content/page-window"
 import { cn } from "@/lib/utils"
@@ -22,7 +22,7 @@ type PaginationProps = {
 }
 
 const BASE =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors sm:min-h-9 sm:min-w-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors sm:min-h-9 sm:min-w-9 pointer-coarse:min-h-11 pointer-coarse:min-w-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 const IDLE = "border-border text-muted-foreground hover:bg-muted/40 hover:text-foreground"
 const CURRENT = "border-2 border-primary bg-primary font-bold text-primary-foreground underline underline-offset-4"
 
@@ -121,7 +121,7 @@ export function Pagination({
                 onPageSizeChange(Number(e.target.value))
                 scrollToList(scrollTargetId)
               }}
-              className="h-11 appearance-none rounded-md border border-border bg-background pl-2.5 pr-7 text-xs text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary sm:h-8"
+              className="h-11 appearance-none rounded-md border border-border bg-background pl-2.5 pr-7 text-xs text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary sm:h-8 pointer-coarse:h-11"
             >
               {pageSizeOptions.map((n) => (
                 <option key={n} value={n}>{n}</option>

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { cn } from "@/lib/utils"
 
 export const TAG_CLASS =
@@ -15,7 +15,7 @@ export const tilCategoryLabelClass = (_category: string) => LABEL_CLASS
 
 export const TAG_LINK_CLASS = cn(
   TAG_CLASS,
-  "relative transition-colors hover:bg-primary/10 hover:text-primary hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']",
+  "relative transition-colors hover:bg-primary/10 hover:text-primary hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:-inset-x-1 after:-inset-y-2.5 after:min-w-11 after:content-['']",
 )
 
 interface TagProps {

@@ -62,6 +62,18 @@ export async function getMusicBrainzGenresBySpotifyId(spotifyArtistId: string): 
   return genres
 }
 
+export async function storedMusicBrainzGenres(
+  artists: { id: string; name: string }[],
+): Promise<{ genres: Record<string, MusicBrainzGenre[]>; missing: { id: string; name: string }[] }> {
+  if (!redis || artists.length === 0) return { genres: {}, missing: [] }
+  const held = await redis.mget<(MusicBrainzGenre[] | null)[]>(...artists.map((a) => `musicbrainz:genres:${a.id}`)).catch(() => null)
+  if (!held) return { genres: {}, missing: [] }
+  return {
+    genres: Object.fromEntries(artists.flatMap((a, i) => (held[i] ? [[a.name, held[i]]] : []))),
+    missing: artists.filter((_, i) => !held[i]),
+  }
+}
+
 export async function getMusicBrainzGenresForArtists(
   artists: { id: string; name: string }[],
 ): Promise<Record<string, MusicBrainzGenre[]>> {

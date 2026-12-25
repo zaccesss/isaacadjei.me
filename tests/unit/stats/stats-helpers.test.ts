@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { hourName, longestRun, peakWindow, shareBetween, soundtrack, isCode } from "@/lib/stats/stats-helpers"
+import { cleanSum, currentRun, hourName, longestRun, peakWindow, shareBetween, soundtrack, isCode } from "@/lib/stats/stats-helpers"
 import { placeOnMonths, placeOnWeeks } from "@/lib/stats/stats-milestone-place"
 import type { PublicStats } from "@/lib/stats/public-stats"
 
@@ -24,6 +24,15 @@ function stats(over: { codingHours?: number[]; weekdays?: number[]; plays?: numb
 describe("helpers", () => {
   it("names hours the way people say them", () => {
     expect([0, 9, 12, 21].map(hourName)).toEqual(["midnight", "9am", "midday", "9pm"])
+  })
+  it("keeps a run alive until the day is over", () => {
+    const days = new Set(["2026-12-19", "2026-12-21", "2026-12-22", "2026-12-23"])
+    expect(currentRun(days, "2026-12-24")).toBe(3)
+    expect(currentRun(new Set([...days, "2026-12-24"]), "2026-12-24")).toBe(4)
+    expect(currentRun(days, "2026-12-25")).toBe(0)
+    expect(currentRun(new Set(), "2026-12-24")).toBe(0)
+    expect(currentRun(new Set(["2026-10-24", "2026-10-25", "2026-10-26", "2026-10-31", "2026-11-01"]), "2026-11-01")).toBe(2)
+    expect(currentRun(new Set(["2026-10-24", "2026-10-25", "2026-10-26"]), "2026-10-26")).toBe(3)
   })
   it("finds the longest run of consecutive days", () => {
     expect(longestRun(["2026-01-01", "2026-01-02", "2026-01-04", "2026-01-05", "2026-01-06"])).toEqual({ days: 3, end: "2026-01-06" })
@@ -56,6 +65,16 @@ describe("soundtrack", () => {
     const h = Array(24).fill(1)
     h[23] = 30
     expect(soundtrack(stats({ codingHours: h, plays: flat })).summary).toBe("My listening stays almost level all day, while my coding peaks at 11pm.")
+  })
+})
+
+describe("cleanSum", () => {
+  it("adds decimals without a rounding tail and keeps every real digit", () => {
+    expect(cleanSum([48.2, 0.1])).toBe(48.3)
+    expect(cleanSum([0.1, 0.2])).toBe(0.3)
+    expect(cleanSum([0.12345, 0.00001])).toBe(0.12346)
+    expect(cleanSum([1273, 919, 686])).toBe(2878)
+    expect(cleanSum([])).toBe(0)
   })
 })
 

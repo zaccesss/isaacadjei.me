@@ -2,7 +2,7 @@ import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import type { Metadata } from "next"
 import { routeShareImage, sharePage } from "@/lib/content/share-image"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, ArrowRight, Calendar, ExternalLink } from "lucide-react"
 import {
   getTILBySlug,
@@ -134,7 +134,7 @@ function renderBlock(block: TILBlock, i: number, highlighted: Record<number, str
             {block.description && (
               <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{block.description}</p>
             )}
-            <p className="text-xs text-muted-foreground mt-1 font-mono truncate">{block.url}</p>
+            <p className="text-xs text-muted-foreground mt-1 font-mono truncate max-sm:wrap-anywhere max-sm:whitespace-normal">{block.url}</p>
           </div>
           <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
         </a>
@@ -197,7 +197,7 @@ export default async function TILSlugPage({
 
             <h1 className="text-[2rem] sm:text-[2.5rem] font-bold tracking-tight leading-tight">{entry.title}</h1>
 
-            <div className="flex items-center gap-4 text-sm text-muted-foreground tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted-foreground tabular-nums">
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-3 w-3" aria-hidden="true" />
                 <time dateTime={entry.date}>{formatDate(entry.date)}</time>
@@ -234,7 +234,7 @@ export default async function TILSlugPage({
           )}
 
           {relatedPost && (
-            <Callout kind="note" className="my-0">
+            <Callout kind="note" className="mt-0">
               This turned into a full post:{" "}
               <Link
                 href={`/blog/${relatedPost.slug}`}
@@ -261,7 +261,7 @@ export default async function TILSlugPage({
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
                       <ArrowLeft className="h-3 w-3" /> Previous
                     </span>
-                    <span className="text-xs font-medium group-hover:text-primary transition-colors line-clamp-2">
+                    <span className="text-xs font-medium group-hover:text-primary transition-colors">
                       {prev.title}
                     </span>
                   </Link>
@@ -273,7 +273,7 @@ export default async function TILSlugPage({
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
                       Next <ArrowRight className="h-3 w-3" />
                     </span>
-                    <span className="text-xs font-medium group-hover:text-primary transition-colors line-clamp-2">
+                    <span className="text-xs font-medium group-hover:text-primary transition-colors">
                       {next.title}
                     </span>
                   </Link>

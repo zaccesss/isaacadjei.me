@@ -9,8 +9,9 @@ import "maplibre-gl/dist/maplibre-gl.css"
 import { openFreeMapStyles, skyForView } from "@/lib/ui/map-styles"
 import { Globe2, Map as MapIcon, Box, Square } from "lucide-react"
 import { useMediaQuery } from "@/hooks/useMediaQuery"
+import { groupCities, type City } from "@/lib/stats/city-clusters"
 
-const TOOL = "relative inline-flex h-8 min-w-11 items-center justify-center gap-1 rounded border px-2.5 text-xs transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5"
+const TOOL = "relative inline-flex h-8 min-w-11 items-center justify-center gap-1 rounded border px-2.5 text-xs transition-colors after:absolute after:inset-x-0 after:-inset-y-[7px]"
 const toolState = (on: boolean) => (on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground")
 
 setWorkerUrl(`/maplibre/${MAPLIBRE_VERSION}/maplibre-gl-worker.mjs`)
@@ -31,18 +32,17 @@ function writeStored(key: string, value: string) {
   }
 }
 
-interface LocationPoint {
-  location: string
-  lat: number
-  lng: number
-  count: number
+function pinRadius(count: number, most: number, cities: number): number {
+  return Math.max(cities > 1 ? 11 : 6, 6 + Math.sqrt(Math.min(1, count / most)) * 18)
 }
+
+const tracked = (count: number) => `${count.toLocaleString("en-GB")} opportunit${count === 1 ? "y" : "ies"} tracked`
 
 export function PublicApplicationsMap() {
   const { resolvedTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
-  const [points, setPoints] = useState<LocationPoint[] | null>(null)
+  const [points, setPoints] = useState<City[] | null>(null)
   const [total, setTotal] = useState<number | null>(null)
   const [clustering, setClustering] = useState(true)
   const [zoom, setZoom] = useState(3)
@@ -50,6 +50,7 @@ export function PublicApplicationsMap() {
   const [is3D, setIs3D] = useState(false)
   const mapRef = useRef<MapRef>(null)
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)")
+  const touch = useMediaQuery("(pointer: coarse)")
 
   const STYLES = useMemo(() => openFreeMapStyles(), [])
   const [userStyle, setUserStyle] = useState<string | null>(() => {
@@ -115,24 +116,10 @@ export function PublicApplicationsMap() {
   }, [])
 
   const maxCount = useMemo(() => Math.max(1, ...(points ?? []).map((p) => p.count)), [points])
-  const radius = (count: number) => 6 + Math.sqrt(count / maxCount) * 18
 
   const clusters = useMemo(() => {
     const pts = points ?? []
-    if (!clustering) return pts.map((p) => ({ lat: p.lat, lng: p.lng, items: [p] }))
-    const cellDegrees = 50 / 2 ** zoom
-    const cells = new Map<string, LocationPoint[]>()
-    for (const p of pts) {
-      const key = `${Math.round(p.lat / cellDegrees)}:${Math.round(p.lng / cellDegrees)}`
-      const group = cells.get(key)
-      if (group) group.push(p)
-      else cells.set(key, [p])
-    }
-    return Array.from(cells.values()).map((items) => ({
-      lat: items.reduce((s, p) => s + p.lat, 0) / items.length,
-      lng: items.reduce((s, p) => s + p.lng, 0) / items.length,
-      items,
-    }))
+    return clustering ? groupCities(pts, zoom) : pts.map((p) => ({ lat: p.lat, lng: p.lng, count: p.count, items: [p] }))
   }, [points, zoom, clustering])
 
   const totalHeadline = (
@@ -163,15 +150,14 @@ export function PublicApplicationsMap() {
     )
   }
 
-  const avgLat = points.reduce((s, p) => s + p.lat, 0) / points.length
-  const avgLng = points.reduce((s, p) => s + p.lng, 0) / points.length
+  const busiest = points.reduce((a, p) => (p.count > a.count ? p : a))
   const hoveredCluster = clusters.find((c) => c.items.some((i) => i.location === hovered)) ?? null
 
   return (
     <div className="space-y-3">
       {totalHeadline}
-      <div className="flex items-center justify-between gap-1 flex-wrap">
-        <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-1 gap-y-3">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-3">
           {Object.entries(STYLES).map(([key, s]) => (
             <button
               key={key}
@@ -184,7 +170,7 @@ export function PublicApplicationsMap() {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-3">
           <button
             type="button"
             onClick={() => setGlobeAndFit(!globe)}
@@ -213,10 +199,12 @@ export function PublicApplicationsMap() {
           </button>
         </div>
       </div>
-      <div className="h-[480px] w-full overflow-hidden rounded-lg border border-border">
+      <div className="h-[480px] w-full overflow-hidden rounded-lg border border-border [&_.maplibregl-cooperative-gesture-screen]:bg-black/75! [&_.maplibregl-cooperative-gesture-screen]:text-base! pointer-coarse:[&_.maplibregl-ctrl-group_button]:size-11!">
         <MapGL
           ref={mapRef}
-          initialViewState={{ latitude: avgLat, longitude: avgLng, zoom: 3 }}
+          initialViewState={{ latitude: busiest.lat, longitude: busiest.lng, zoom: 3 }}
+          cooperativeGestures={touch}
+          onClick={() => setHovered(null)}
           mapStyle={STYLES[style as keyof typeof STYLES].url}
           styleDiffing={false}
           projection={globe ? "globe" : "mercator"}
@@ -233,30 +221,28 @@ export function PublicApplicationsMap() {
         >
           <NavigationControl position="top-right" visualizePitch showCompass showZoom />
           {clusters.map((cluster) => {
-            const clusterCount = cluster.items.reduce((s, i) => s + i.count, 0)
-            const key = cluster.items.length === 1
-              ? cluster.items[0].location
-              : `${cluster.lat}:${cluster.lng}:${cluster.items.length}`
+            const city = cluster.items[0].location
+            const cities = cluster.items.length
+            const size = pinRadius(cluster.count, maxCount, cities) * 2
             return (
-              <Marker key={key} latitude={cluster.lat} longitude={cluster.lng}>
+              <Marker key={city} latitude={cluster.lat} longitude={cluster.lng}>
                 <button
                   type="button"
-                  title={cluster.items.length > 1 ? `${cluster.items.length} cities - click to zoom in` : undefined}
-                  aria-label={cluster.items.length > 1 ? `${cluster.items.length} cities, zoom in` : `${cluster.items[0].location}, ${clusterCount} tracked`}
+                  aria-label={cities > 1 ? `${city} and ${cities - 1} nearby, ${tracked(cluster.count)}, zoom in` : `${city}, ${tracked(cluster.count)}`}
                   onClick={(e) => {
                     e.stopPropagation()
-                    if (cluster.items.length > 1) {
-                      mapRef.current?.easeTo({ center: [cluster.lng, cluster.lat], zoom: zoom + 2.5, duration: reduce ? 0 : 500 })
-                    }
+                    if (cities === 1) return setHovered(city)
+                    setHovered(null)
+                    mapRef.current?.easeTo({ center: [cluster.lng, cluster.lat], zoom: zoom + 2.5, duration: reduce ? 0 : 500 })
                   }}
-                  className="relative flex cursor-pointer items-center justify-center rounded-full border border-primary-foreground/40 bg-primary/70 transition-colors after:absolute after:-inset-2 hover:bg-primary"
-                  style={{ width: radius(clusterCount) * 2, height: radius(clusterCount) * 2 }}
-                  onMouseEnter={() => setHovered(cluster.items[0].location)}
-                  onMouseLeave={() => setHovered((h) => (cluster.items.some((i) => i.location === h) ? null : h))}
+                  className="relative flex cursor-pointer items-center justify-center rounded-full border border-primary-foreground/40 bg-primary/85 transition-colors after:absolute after:left-1/2 after:top-1/2 after:size-full after:min-h-11 after:min-w-11 after:-translate-1/2 after:rounded-full hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  style={{ width: size, height: size }}
+                  onMouseEnter={() => setHovered(city)}
+                  onMouseLeave={() => setHovered((h) => (h === city ? null : h))}
+                  onFocus={() => setHovered(city)}
+                  onBlur={() => setHovered((h) => (h === city ? null : h))}
                 >
-                  {cluster.items.length > 1 && (
-                    <span className="text-xs font-semibold text-primary-foreground">{cluster.items.length}</span>
-                  )}
+                  {cities > 1 && <span className="text-xs font-semibold text-primary-foreground">{cities}</span>}
                 </button>
               </Marker>
             )
@@ -267,25 +253,21 @@ export function PublicApplicationsMap() {
               longitude={hoveredCluster.lng}
               closeButton={false}
               closeOnClick={false}
-              offset={12}
+              offset={pinRadius(hoveredCluster.count, maxCount, hoveredCluster.items.length) + 4}
             >
-              <div className="text-xs text-black space-y-1">
+              <div className="space-y-1 text-xs text-neutral-700">
                 {hoveredCluster.items.length === 1 ? (
                   <>
-                    <p className="font-semibold">{hoveredCluster.items[0].location}</p>
-                    <p className="text-muted-foreground">
-                      {hoveredCluster.items[0].count} opportunit{hoveredCluster.items[0].count === 1 ? "y" : "ies"} tracked
-                    </p>
+                    <p className="font-semibold text-black">{hoveredCluster.items[0].location}</p>
+                    <p>{tracked(hoveredCluster.items[0].count)}</p>
                   </>
                 ) : (
                   <>
-                    <p className="font-semibold">{hoveredCluster.items.length} cities, opportunities tracked</p>
+                    <p className="font-semibold text-black">{hoveredCluster.items.length} cities, {tracked(hoveredCluster.count)}</p>
                     {hoveredCluster.items.slice(0, 5).map((i) => (
-                      <p key={i.location} className="text-muted-foreground">{i.location} - {i.count}</p>
+                      <p key={i.location}>{i.location}: {i.count.toLocaleString("en-GB")}</p>
                     ))}
-                    {hoveredCluster.items.length > 5 && (
-                      <p className="text-muted-foreground">+{hoveredCluster.items.length - 5} more</p>
-                    )}
+                    {hoveredCluster.items.length > 5 && <p>and {hoveredCluster.items.length - 5} more</p>}
                   </>
                 )}
               </div>
@@ -293,9 +275,10 @@ export function PublicApplicationsMap() {
           )}
         </MapGL>
       </div>
-      <p className="text-xs text-muted-foreground">
-        {clustering ? "Numbered circle = a cluster of nearby cities, click to zoom in. " : ""}
-        Hover a pin for a count. Toggle &quot;All pins&quot; above to turn off clustering entirely.
+      <p className="text-sm text-muted-foreground">
+        {clustering ? "A circle with a number is a group of nearby cities. Press it to zoom in. " : ""}
+        Point at, tap or focus a pin for its count. {touch ? "Two fingers move the map. " : ""}
+        {clustering ? "The Clustered button gives every city its own pin." : "The All pins button groups nearby cities again."}
       </p>
     </div>
   )

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { SITE_CARD, sharePage } from "@/lib/content/share-image"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight, Code, Cpu, Brain } from "lucide-react"
 
 const TITLE = "Isaac Adjei"
@@ -40,7 +40,7 @@ export default function SharePage() {
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
+          className="tap inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4"
         >
           Visit portfolio
           <ArrowRight className="h-4 w-4" />

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto"
 import { NextResponse } from "next/server"
+import { readJsonObject } from "@/lib/core/request-body"
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 import { stripHtmlTags } from "@/lib/content/strip-html-tags"
@@ -30,13 +31,17 @@ export async function POST(request: Request) {
       }
     }
 
-    const body = await request.json()
-    const { _hp, turnstileToken } = body ?? {}
+    const body = await readJsonObject(request)
+    if (!body) return json({ error: "Invalid request" }, { status: 400 })
+    const { _hp, turnstileToken } = body
     if (_hp) return json({ success: true })
+    if ([body.name, body.message, body.website].some((field) => field != null && typeof field !== "string")) {
+      return json({ error: "Invalid request" }, { status: 400 })
+    }
 
     const secret = process.env.TURNSTILE_SECRET_KEY
     if (secret) {
-      if (!turnstileToken) return json({ error: "Please complete the verification." }, { status: 400 })
+      if (typeof turnstileToken !== "string" || !turnstileToken) return json({ error: "Please complete the verification." }, { status: 400 })
       try {
         const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
           method: "POST",

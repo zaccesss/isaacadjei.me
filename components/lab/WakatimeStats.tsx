@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import TypingMotto from "@/components/shared/motion/TypingMotto"
 import { BarChart, ChartFrame, GridHeatmap, LineChart, PieChart, hoursTable, tableOf, useAnalyticsPeriod } from "@/components/analytics"
 import { Code2, Clock, Flame, TrendingUp, Zap } from "lucide-react"
+import { hoursMinutes } from "@/lib/time/duration"
 
 type WakatimeStats = {
   totalSeconds: number
@@ -24,13 +25,7 @@ type WakatimeStats = {
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const PIE_PARTS = 7
 
-function fmt(seconds: number): string {
-  const h = Math.floor(seconds / 3600)
-  const m = Math.floor((seconds % 3600) / 60)
-  if (h === 0) return `${m}m`
-  if (m === 0) return `${h}h`
-  return `${h}h ${m}m`
-}
+const fmt = (seconds: number) => hoursMinutes(Math.floor(seconds / 60))
 
 function fmtDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
@@ -181,7 +176,7 @@ export default function WakatimeStats() {
 
             {hasHours && (
               <ChartFrame className={hasLanguages ? undefined : "md:col-span-2"} id="waka-hours" title="By hour of day" unit="hours, London time" table={hoursTable(hourSeconds, "Time", fmt)}>
-                <BarChart data={hourData} dataKey="seconds" xKey="name" height={200} valueFormatter={fmt} tickFormatter={(v) => `${hours(v)}h`} name="Coding" />
+                <BarChart data={hourData} dataKey="seconds" xKey="name" height={200} valueFormatter={fmt} tickFormatter={(v) => `${hours(v)}h`} tickUnit={3600} name="Coding" />
               </ChartFrame>
             )}
 
@@ -194,7 +189,7 @@ export default function WakatimeStats() {
             {weekdayData.some((d) => d.seconds > 0) && (
               <div className="grid gap-6 md:col-span-2 md:grid-cols-[3fr_2fr]">
                 <ChartFrame id="waka-weekdays" title="By day of week" unit="hours" table={tableOf(weekdayData, ["Day", "Time"], { key: "seconds", format: fmt })}>
-                  <BarChart data={weekdayData} dataKey="seconds" xKey="name" height={200} valueFormatter={fmt} tickFormatter={(v) => `${hours(v)}h`} name="Coding" />
+                  <BarChart data={weekdayData} dataKey="seconds" xKey="name" height={200} valueFormatter={fmt} tickFormatter={(v) => `${hours(v)}h`} tickUnit={3600} name="Coding" />
                 </ChartFrame>
                 <ChartFrame id="waka-week-split" title="Weekdays and weekends" unit="share of time">
                   <PieChart data={weekSplit} valueFormatter={fmt} centreLabel="Coded" height={180} />

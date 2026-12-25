@@ -8,3 +8,5 @@ export function formatLabel(value: string | null | undefined, map?: Record<strin
     .map((w, i) => (ACRONYMS.has(w) ? w.toUpperCase() : i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w))
     .join(" ")
 }
+
+export const dotList = (parts: readonly string[]) => parts.join("\u00a0· ")

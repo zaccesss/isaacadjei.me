@@ -20,7 +20,7 @@ export default function Navigation() {
               aria-current={isActive ? "page" : undefined}
               aria-label={link.label === "More" ? "More: every page on the site" : undefined}
               className={cn(
-                "relative text-sm font-medium transition-colors hover:text-foreground pb-1 after:absolute after:-inset-x-2.5 after:-inset-y-2.5 after:content-['']",
+                "relative min-w-6 text-center text-sm font-medium transition-colors hover:text-foreground pb-1 after:absolute after:-inset-x-2.5 after:-inset-y-2.5 after:content-['']",
                 isActive ? "text-primary" : "text-muted-foreground"
               )}
             >

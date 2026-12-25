@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
@@ -107,11 +108,11 @@ export default function AllPagesPage() {
         title="All Pages"
         description={
           <>
-            Every public page on this site. Use{" "}
-            <CommandShortcut />{" "}
-            to search them instantly from anywhere or type{" "}
+            Every public page on this site. Use the search button at the top{" "}
+            <span className="max-sm:hidden">or <CommandShortcut />{" "}</span>
+            to find one from anywhere. Typing{" "}
             <Link href="/lab" className="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-mono text-primary hover:bg-primary/20 transition-colors">pages</Link>{" "}
-            in the lab terminal.
+            in the lab terminal lists them too.
           </>
         }
       />
@@ -131,9 +132,9 @@ export default function AllPagesPage() {
                     rel="noopener noreferrer"
                     className="group flex items-center justify-between rounded-md px-3 py-2.5 transition-colors hover:bg-muted/50"
                   >
-                    <div className="flex items-center gap-4">
-                      <span className="w-28 shrink-0 truncate font-mono text-xs text-muted-foreground">
-                        {href.replace(/^https:\/\//, "")}
+                    <div className="flex items-center gap-4 max-xs:flex-col max-xs:items-start max-xs:gap-0.5">
+                      <span className="w-28 shrink-0 wrap-break-word font-mono text-xs text-muted-foreground max-xs:w-auto sm:w-44">
+                        {href.replace(/^https:\/\//, "").split(/(?<=\.)/).map((part) => <Fragment key={part}>{part}<wbr /></Fragment>)}
                       </span>
                       <div>
                         <p className="text-sm font-medium group-hover:text-primary transition-colors">

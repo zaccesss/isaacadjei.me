@@ -82,7 +82,7 @@ export const profileLinks: LinkItem[] = [
   },
   {
     title: "Zacess",
-    description: "Free, open-source accessibility tools: a reader, themes, Profile, Scenes and Games",
+    description: "Free, open-source accessibility tools: an app, themes, Profile, Contrast, Scenes and Games",
     url: "https://zacess.com",
     icon: "globe",
     iconImage: "/images/ventures/zacess.png",

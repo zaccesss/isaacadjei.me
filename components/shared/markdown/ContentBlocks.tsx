@@ -5,9 +5,13 @@ import CodeBlock from "@/components/shared/markdown/CodeBlock"
 import Callout from "@/components/shared/markdown/Callout"
 import HeadingLink from "@/components/shared/markdown/HeadingLink"
 import { Diagram } from "@/components/analytics/Diagram"
+import { blockLook, shortColumns } from "@/lib/content/table-columns"
 import { CODE_SPAN, readCode, readLink, splitLinks } from "@/lib/content/markdown-links"
+import { cn } from "@/lib/utils"
 
 const INLINE_CODE = "rounded border border-border bg-muted/60 px-1 py-0.5 font-mono text-[0.9em]"
+
+const LONE_LINK = "max-sm:[&_a]:tap"
 
 function renderCode(text: string): React.ReactNode {
   const parts = text.split(new RegExp(`(${CODE_SPAN})`, "g"))
@@ -99,9 +103,9 @@ export function renderBlock(
       return (
         <ul key={i} className="space-y-2 list-none pl-0">
           {block.items.map((item, j) => (
-            <li key={j} className="flex gap-3 text-lg leading-[1.7] text-foreground/90">
+            <li key={j} className={cn("flex gap-3 text-lg leading-[1.7] text-foreground/90", readLink(item) && [LONE_LINK, "max-sm:not-last:mb-3.5"])}>
               <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-muted-foreground" aria-hidden="true" />
-              <span>{renderInline(item)}</span>
+              <span className="min-w-0">{renderInline(item)}</span>
             </li>
           ))}
         </ul>
@@ -114,7 +118,7 @@ export function renderBlock(
               <span className="w-6 shrink-0 text-right tabular-nums text-muted-foreground">
                 {j + 1}.
               </span>
-              <span>{renderInline(item)}</span>
+              <span className="min-w-0">{renderInline(item)}</span>
             </li>
           ))}
         </ol>
@@ -132,19 +136,19 @@ export function renderBlock(
       )
     case "ol-links":
       return (
-        <ol key={i} className="space-y-2 list-none pl-0">
+        <ol key={i} className="space-y-2 list-none pl-0 max-sm:space-y-0">
           {block.items.map((item, j) => (
-            <li key={j} className="flex gap-3 text-sm text-foreground/90">
+            <li key={j} className="flex gap-3 text-sm text-foreground/90 max-sm:*:py-2.75">
               <span className="shrink-0 font-mono text-sm text-primary">
                 {String(j + 1).padStart(2, "0")}.
               </span>
-              <span>
+              <span className="min-w-0">
                 {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="body-link"
+                    className="body-link max-sm:-my-2.75 max-sm:inline-block max-sm:py-2.75"
                   >
                     {item.text}
                   </a>
@@ -213,21 +217,22 @@ export function renderBlock(
     case "diagram":
       return (
         <figure key={i} className="space-y-2 my-4 rounded-lg border border-border/60 p-4">
-          <Diagram code={block.code} />
+          <Diagram code={block.code} label={block.caption} readable="phone" />
           {block.caption && (
             <figcaption className="text-sm text-center text-foreground/80">{block.caption}</figcaption>
           )}
         </figure>
       )
-    case "table":
+    case "table": {
+      const short = shortColumns(block.headers, block.rows)
       return (
         <figure key={i} className="my-4 space-y-2">
           <div role="region" aria-label={block.caption || block.headers.join(", ")} tabIndex={0} className="overflow-x-auto rounded-lg border border-border/60 focus-visible:outline-2 focus-visible:outline-primary">
-            <table className="w-full text-sm">
+            <table data-blocks={blockLook(block.headers, block.rows)} className="w-full text-sm">
               <thead className="bg-muted/40">
                 <tr>
                   {block.headers.map((h, j) => (
-                    <th key={j} scope="col" className="px-3 py-2 text-left font-semibold">{h}</th>
+                    <th key={j} scope="col" data-short={short.has(j) || undefined} className="px-3 py-2 text-left font-semibold">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -235,7 +240,7 @@ export function renderBlock(
                 {block.rows.map((row, r) => (
                   <tr key={r} className="border-t border-border/40">
                     {row.map((cell, c) => (
-                      <td key={c} className="px-3 py-2 align-top text-foreground/90">{renderInline(cell)}</td>
+                      <td key={c} data-head={block.headers[c]} data-short={short.has(c) || undefined} className={cn("px-3 py-2 align-top text-foreground/90", readLink(cell) && LONE_LINK)}>{renderInline(cell)}</td>
                     ))}
                   </tr>
                 ))}
@@ -247,6 +252,7 @@ export function renderBlock(
           )}
         </figure>
       )
+    }
     case "callout":
       return (
         <Callout key={i} kind={block.tone}>
@@ -256,7 +262,7 @@ export function renderBlock(
     case "clip":
       return (
         <figure key={i} className="space-y-2 my-4">
-          <video controls playsInline preload="none" poster={mediaSrc(block.poster)} aria-label={block.alt} className="w-full rounded-lg border border-border/60">
+          <video controls playsInline preload="none" poster={mediaSrc(block.poster)} aria-label={block.alt} className="aspect-[auto_16/10] w-full rounded-lg border border-border/60">
             <source src={mediaSrc(block.src)} type="video/mp4" />
             {block.captions && <track kind="captions" src={block.captions} srcLang="en" label="English" default />}
           </video>

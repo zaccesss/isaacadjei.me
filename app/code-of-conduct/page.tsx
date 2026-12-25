@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
 import {
@@ -40,7 +40,7 @@ export default function CodeOfConductPage() {
           belittled, whether they are opening an issue, leaving a comment, sending a change or helping
           with a hardware build.
         </p>
-        <Callout kind="note" className="my-0">
+        <Callout kind="note" className="mt-0">
           To report a concern, reach me privately at{" "}
           <a
             href="mailto:contact@isaacadjei.me"
@@ -66,7 +66,7 @@ export default function CodeOfConductPage() {
             href="https://github.com/zaccesss/code-of-conduct"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 body-link"
+            className="tap inline-flex items-center gap-1.5 body-link"
           >
             <Github className="h-4 w-4" />
             Also on GitHub: zaccesss/code-of-conduct

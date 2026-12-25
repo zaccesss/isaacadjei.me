@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import type { PlacedMarker } from "@/lib/stats/stats-milestone-place"
 import { dayName } from "@/lib/stats/stats-helpers"
 import { PLOT_INSET } from "@/components/analytics/charts"
+import { cn } from "@/lib/utils"
 
 function Badge({ children }: { children: ReactNode }) {
   return (
@@ -41,9 +42,9 @@ export function ChartMarkers({
           ))}
         </div>
       </div>
-      <div aria-hidden className="relative mt-1 h-6">
-        {markers.map((m) => (
-          <span key={m.index} className="absolute top-0 -translate-x-1/2" style={{ left: left(m.index) }}>
+      <div aria-hidden className="relative mt-1 h-6 max-sm:h-11.5">
+        {markers.map((m, i) => (
+          <span key={m.index} className={cn("absolute top-0 -translate-x-1/2", i % 2 === 1 && "max-sm:top-5.5")} style={{ left: left(m.index) }}>
             <Badge>{m.items.map((x) => x.n).join(",")}</Badge>
           </span>
         ))}

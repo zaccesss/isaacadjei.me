@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "@/components/shared/media/MediaImage"
 import { publications } from "@/data/respub"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { useModKey } from "@/hooks/useModKey"
+import { hoursMinutes } from "@/lib/time/duration"
 import BrailleDivider from "@/components/shared/marks/BrailleDivider"
 import dynamic from "next/dynamic"
 import s from "./terminal.module.css"
@@ -1179,12 +1180,7 @@ const THEATRICAL_COMMANDS: Record<string, TheatricalStep[]> = {
 }
 
 function fmtSec(s: number): string {
-  if (s < 60) return `${s}s`
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  if (h === 0) return `${m}m`
-  if (m === 0) return `${h}h`
-  return `${h}h ${m}m`
+  return s < 60 ? `${s}s` : hoursMinutes(Math.floor(s / 60))
 }
 
 function pctOf(part: number, total: number): string {
@@ -2386,7 +2382,7 @@ export default function LabPage({ data }: { data: LabData }) {
                 title="Close terminal"
                 aria-label="Close terminal"
                 onClick={() => setWinState("closed")}
-                className="grid place-items-center h-7 w-7 cursor-pointer"
+                className="grid place-items-center size-7 max-sm:size-11 pointer-coarse:size-11 cursor-pointer"
               >
                 <span className="h-3 w-3 rounded-full" style={{ background: "var(--t-red)" }} />
               </button>
@@ -2395,7 +2391,7 @@ export default function LabPage({ data }: { data: LabData }) {
                 title="Minimise terminal"
                 aria-label={isMinimized ? "Restore terminal" : "Minimise terminal"}
                 onClick={() => setWinState(isMinimized ? "normal" : "minimized")}
-                className="grid place-items-center h-7 w-7 cursor-pointer"
+                className="grid place-items-center size-7 max-sm:size-11 pointer-coarse:size-11 cursor-pointer"
               >
                 <span className="h-3 w-3 rounded-full" style={{ background: "var(--t-yellow)" }} />
               </button>
@@ -2404,17 +2400,17 @@ export default function LabPage({ data }: { data: LabData }) {
                 title="Maximise terminal"
                 aria-label={isMaximized ? "Restore terminal size" : "Maximise terminal"}
                 onClick={() => setWinState(isMaximized ? "normal" : "maximized")}
-                className="grid place-items-center h-7 w-7 cursor-pointer"
+                className="grid place-items-center size-7 max-sm:size-11 pointer-coarse:size-11 cursor-pointer"
               >
                 <span className="h-3 w-3 rounded-full" style={{ background: "var(--t-green)" }} />
               </button>
             </div>
             <span className="text-xs truncate min-w-0" aria-hidden="true">
-              {nameHandle(name)}@isaacadjei.me - {SHELL_TITLE[shell]}
+              <span className="max-xs:hidden">{nameHandle(name)}@</span>isaacadjei.me<span className="max-sm:hidden"> - {SHELL_TITLE[shell]}</span>
               {theme ? <span className="hidden md:inline"> - {theme.name}</span> : null}
               <span className="hidden sm:inline"> - 80x24</span>
             </span>
-            <span className="w-7 sm:w-21 shrink-0" />
+            <span className="w-21 shrink-0 max-sm:hidden" />
           </div>
 
           {!isMinimized && (
@@ -2573,7 +2569,7 @@ export default function LabPage({ data }: { data: LabData }) {
       {!isMaximized && <BrailleDivider className="max-w-md mx-auto pt-2" />}
 
       {!isMaximized && (
-        <p className="text-center text-xs text-muted-foreground font-mono">
+        <p className="text-center text-xs text-muted-foreground font-mono max-sm:hidden">
           use{" "}
           <kbd suppressHydrationWarning className="rounded border border-border bg-muted px-1.5 py-0.5 text-xs">
             {modLabel}

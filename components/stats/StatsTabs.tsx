@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useSyncExternalStore } from "react"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import dynamic from "next/dynamic"
 import { ArrowRight } from "lucide-react"
 import { HubOverview, OverviewMore, CodingMore, MusicMore, GamingMore, ApplicationsMore, WritingStats, GitHubPatterns } from "./StatsCharts"
@@ -91,7 +91,7 @@ export function StatsTabs({ s, c, os, rs, milestones = [], wx }: { s: PublicStat
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <p className="text-sm text-muted-foreground max-w-xl">{active.blurb}</p>
           <Link href={active.page} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-2">
-            Open the {active.label.toLowerCase()} page <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            Open the {active.label.replace(/^[A-Z](?=[a-z]+( |$))/, (first) => first.toLowerCase())} page <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </div>
       )}

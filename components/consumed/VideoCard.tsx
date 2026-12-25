@@ -41,7 +41,7 @@ export function VideoCard({
               </div>
               <Link
                 href={subpageHref}
-                className="text-xs font-medium text-foreground leading-snug line-clamp-2 block hover:text-primary transition-colors"
+                className="tap block text-xs font-medium text-foreground leading-snug hover:text-primary transition-colors"
               >
                 {video.title}
               </Link>
@@ -51,7 +51,7 @@ export function VideoCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open playlist on YouTube"
-              className="shrink-0 text-muted-foreground hover:text-foreground transition-colors mt-0.5"
+              className="-my-3 -mr-3 flex size-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
             >
               <ExternalLink className="h-3 w-3" />
             </a>
@@ -61,8 +61,7 @@ export function VideoCard({
             <p className="text-xs text-muted-foreground leading-relaxed">{video.description}</p>
           )}
           <LedTo links={video.ledTo} />
-          <LedTo links={video.ledTo} />
-        <div className="flex flex-wrap gap-1 items-center">
+          <div className="flex flex-wrap gap-1 items-center">
             <span className="inline-flex items-center text-xs font-medium text-muted-foreground">
               {video.month.slice(0, 3)}
             </span>
@@ -77,7 +76,7 @@ export function VideoCard({
             ))}
             <Link
               href={subpageHref}
-              className="ml-auto inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2"
+              className="tap ml-auto inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2"
             >
               <FileText className="h-3 w-3" />
               Notes
@@ -125,7 +124,7 @@ export function VideoCard({
         <div className="flex items-start justify-between gap-2">
           <Link
             href={subpageHref}
-            className="text-xs font-medium text-foreground leading-snug line-clamp-2 flex-1 hover:text-primary transition-colors"
+            className="tap flex-1 text-xs font-medium text-foreground leading-snug hover:text-primary transition-colors"
           >
             {video.title}
           </Link>
@@ -134,7 +133,7 @@ export function VideoCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open on YouTube"
-            className="shrink-0 text-muted-foreground hover:text-foreground transition-colors mt-0.5"
+            className="-my-3 -mr-3 flex size-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
           >
             <ExternalLink className="h-3 w-3" />
           </a>
@@ -159,7 +158,7 @@ export function VideoCard({
           ))}
           <Link
             href={subpageHref}
-            className="ml-auto inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2"
+            className="tap ml-auto inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2"
           >
             <FileText className="h-3 w-3" />
             Notes

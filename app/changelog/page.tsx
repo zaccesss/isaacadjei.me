@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
 import { changelogChannel, feedAlternates } from "@/lib/content/feeds"
@@ -17,7 +16,6 @@ export const metadata: Metadata = sharePage({
 
 export default function ChangelogPage() {
   const rows = liveReleases(releases)
-  const months = new Set(rows.map((r) => r.date.slice(0, 7))).size
   return (
     <div className="container max-w-3xl py-24 space-y-12">
       <PageHeader
@@ -33,15 +31,9 @@ export default function ChangelogPage() {
             .
           </>
         }
-      >
-        <p className="text-sm text-muted-foreground">
-          {rows.length} releases over {months} months.
-        </p>
-      </PageHeader>
+      />
 
-      <Suspense>
-        <ChangelogList rows={rows} />
-      </Suspense>
+      <ChangelogList rows={rows} />
     </div>
   )
 }

@@ -6,7 +6,7 @@ const _git_unlocked: Project = {
     description:
       "A free, open source Git course in 182 files across 12 sections, with Windows, Mac and Linux side by side.",
     longDescription:
-      "git-unlocked is a free, community-built course that takes someone who has never heard of version control all the way to using Git, GitHub, GitLab and the other major platforms confidently in a real team. It is 182 files across 12 sections covering Git itself, GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Forgejo and Codeberg. Every file is tagged beginner, intermediate or advanced and shows commands for Windows, Mac and Linux side by side, so every reader knows where they stand.\n\nI built it after watching people at university struggle not with the ideas behind version control but with how scattered the documentation is. Every platform has its own docs, every tutorial starts somewhere different and almost none of them cover what to do when things go wrong. git-unlocked is the single resource I wished had existed: opinionated, progressive, honest about the hard parts and free with no paywall or account.\n\nThe course is released under CC BY-SA 4.0 so educators and self-taught learners can reuse, fork and extend it. Markdown lint and link checks run in CI on every push, a first-contribution sandbox lets anyone make their first open source pull request in under ten minutes and the project is archived on Zenodo with a permanent DOI.",
+      "git-unlocked is a free, community-built course that takes someone who has never heard of version control all the way to using Git, GitHub, GitLab and the other major platforms confidently in a real team. Every file says whether it is for beginners, intermediate or advanced readers.\n\nI built it after watching people at university struggle not with the ideas behind version control but with how scattered the documentation is. Every platform has its own docs, every tutorial starts somewhere different and almost none of them cover what to do when things go wrong. It is the single resource I wished had existed: opinionated, progressive, honest about the hard parts and free with no paywall or account.\n\nThe course is under CC BY-SA 4.0: educators and self-taught learners can reuse, fork and extend it. The project is archived on Zenodo with a permanent DOI.",
     technologies: [
       "Git",
       "GitHub",
@@ -33,23 +33,23 @@ const _git_unlocked: Project = {
     date: "2025",
     highlights: [
       "182 files across 12 sections: Git, GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Forgejo and Codeberg",
-      "Every file tagged beginner, intermediate or advanced, with Windows, Mac and Linux commands side by side",
-      "Real-world section on GitOps with Argo CD and Flux, monorepos with Nx and Turborepo and recovering from force pushes and leaked secrets",
-      "Security reference covering gitleaks, TruffleHog, push protection, commit signing and SLSA supply chain levels",
-      "IDE section for VS Code, JetBrains, Neovim, Zed and more and a terminal section for lazygit, delta, fzf, bat and tig",
-      "First-contribution sandbox, a 120+ link resource index and markdownlint plus link checks in CI on every push",
+      "Windows, Mac and Linux commands side by side, with every file tagged beginner, intermediate or advanced",
+      "What most tutorials leave out: GitOps, monorepos and recovering from force pushes and leaked secrets",
+      "A security reference on secret scanning, push protection, commit signing and supply chain levels",
+      "A sandbox where anyone can make their first open source pull request in under ten minutes",
+      "A list of 120+ books, videos, tools and communities, with the style and the links checked on every push",
     ],
     links: [
-      { label: "Zenodo DOI: 10.5281/zenodo.20694983", url: "https://doi.org/10.5281/zenodo.20694983" },
       { label: "Start the course", url: "https://github.com/zaccesss/git-unlocked/blob/main/00-welcome/README.md" },
       { label: "First-contribution sandbox", url: "https://github.com/zaccesss/git-unlocked/blob/main/11-first-contribution/README.md" },
+      { label: "Zenodo DOI: 10.5281/zenodo.20694983", url: "https://doi.org/10.5281/zenodo.20694983" },
       { label: "Changelog", url: "https://github.com/zaccesss/git-unlocked/blob/main/CHANGELOG.md" },
     ],
     sections: [
       { type: "h2", text: "What is in the course" },
       {
         type: "p",
-        text: "The course is split into twelve numbered sections. Each one opens with an overview file that gives its own table of contents and reading order, so a reader can start at the top and work down or jump straight to the platform they use at work.",
+        text: "The course is split into twelve numbered sections. Each one opens with an overview file that gives its own table of contents and reading order. A reader can start at the top and work down or jump straight to the platform they use at work.",
       },
       {
         type: "table",
@@ -95,7 +95,7 @@ const _git_unlocked: Project = {
       { type: "h2", text: "Writing for every platform at once" },
       {
         type: "p",
-        text: "The hardest rule to keep was that nothing is assumed and nothing is skipped. A command that differs between operating systems is shown three times with Windows, Mac and Linux labels. One that is identical appears once without labels, so the page does not triple in length for no reason. The same discipline applies across platforms: the comparison files set GitHub, GitLab and the rest side by side so a reader moving jobs can map what they already know onto the new tool.",
+        text: "The hardest rule to keep was that nothing is assumed and nothing is skipped. A command that differs between operating systems is shown three times with Windows, Mac and Linux labels. One that is identical appears once without labels and the page does not triple in length for no reason. The same discipline applies across platforms: the comparison files set GitHub, GitLab and the rest side by side so a reader moving jobs can map what they already know onto the new tool.",
       },
       {
         type: "p",
@@ -125,7 +125,7 @@ const _git_unlocked: Project = {
       { type: "h2", text: "Keeping 182 files healthy" },
       {
         type: "p",
-        text: "A course this size goes stale quietly, so the checks are automated. One GitHub Actions workflow runs markdownlint-cli2 across every file and another runs the lychee link checker, both with read-only permissions. The link checker has caught real rot: hosts that restructured their docs, demo servers that drop out from CI runners and redirects that loop. The changelog follows Keep a Changelog with semantic versions, so a patch release means fixes and a minor release means new material.",
+        text: "A course this size goes stale quietly. The checks are automated. One GitHub Actions workflow runs markdownlint-cli2 across every file and another runs the lychee link checker, both with read-only permissions. The link checker has caught real rot: hosts that restructured their docs, demo servers that drop out from CI runners and redirects that loop. The changelog follows Keep a Changelog with semantic versions: a patch release means fixes and a minor release means new material.",
       },
       {
         type: "p",

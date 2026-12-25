@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { ResponsiveContainer, BarChart as RBarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, LabelList } from "recharts"
 import EmptyState from "@/components/shared/EmptyState"
 import { chartVar } from "@/lib/ui/chart-palette"
@@ -67,37 +68,37 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 
 type Tick = { offset: number; label: string }
 
-function dateAxis(firstDay: number, lastDay: number): { start: number; end: number; ticks: Tick[] } {
-  const span = lastDay - firstDay
-  if (span <= 120) {
+const DATE_PX = 72
+
+export function dateAxis(firstDay: number, lastDay: number, fit = 12): { start: number; end: number; ticks: Tick[] } {
+  const every = (units: number, steps: number[]) => steps.find((s) => Math.floor(units / s) + 1 <= fit) ?? steps[steps.length - 1]
+  if (lastDay - firstDay <= 120) {
     const start = firstDay - ((firstDay + 3) % 7)
-    const end = lastDay + ((7 - ((lastDay + 3) % 7)) % 7)
+    const weeks = Math.max(1, Math.ceil((lastDay - start) / 7))
+    const step = every(weeks, [1, 2, 4, 8])
     const ticks: Tick[] = []
-    for (let d = start; d <= end; d += 7) {
-      const dt = fromDayNum(d)
-      ticks.push({ offset: d - start, label: `${dt.getUTCDate()} ${MONTHS[dt.getUTCMonth()]}` })
+    for (let w = 0; w <= weeks; w += step) {
+      const dt = fromDayNum(start + w * 7)
+      ticks.push({ offset: w * 7, label: `${dt.getUTCDate()} ${MONTHS[dt.getUTCMonth()]}` })
     }
-    return { start, end, ticks }
+    return { start, end: start + weeks * 7, ticks }
   }
-  const step = span > 730 ? 3 : 1
-  const first = fromDayNum(firstDay)
-  let y = first.getUTCFullYear()
-  let m = first.getUTCMonth() - (first.getUTCMonth() % step)
-  const start = Math.floor(Date.UTC(y, m, 1) / dayMs)
+  const monthOf = (n: number) => { const d = fromDayNum(n); return d.getUTCFullYear() * 12 + d.getUTCMonth() }
+  const firstOf = (month: number) => Math.floor(Date.UTC(Math.floor(month / 12), month % 12, 1) / dayMs)
+  const last = monthOf(lastDay) + (firstOf(monthOf(lastDay)) === lastDay ? 0 : 1)
+  const step = every(last - monthOf(firstDay), [1, 2, 3, 6, 12, 24, 60])
+  const first = monthOf(firstDay) - (monthOf(firstDay) % step)
+  const start = firstOf(first)
   const ticks: Tick[] = []
-  let end = start
-  for (let i = 0; i < 400; i++) {
-    const d = Math.floor(Date.UTC(y, m, 1) / dayMs)
-    ticks.push({ offset: d - start, label: m === 0 || i === 0 ? `${MONTHS[m]} ${y}` : MONTHS[m] })
-    end = d
-    if (d > lastDay) break
-    m += step
-    if (m > 11) { m -= 12; y += 1 }
+  for (let m = first; m <= last; m += step) {
+    const newYear = m === first || Math.floor(m / 12) !== Math.floor((m - step) / 12)
+    ticks.push({ offset: firstOf(m) - start, label: newYear ? `${MONTHS[m % 12]} ${Math.floor(m / 12)}` : MONTHS[m % 12] })
   }
-  return { start, end, ticks }
+  return { start, end: firstOf(last), ticks }
 }
 
 export function Gantt({ tasks, height, axis = "days", today, colours, statusLabels, legend, emptyText }: GanttProps) {
+  const [width, setWidth] = useState(0)
   if (!tasks.length) {
     return <EmptyState title="No tasks yet" description={emptyText ?? "Add a task with a start and end date to plot a timeline."} className="py-8" />
   }
@@ -112,7 +113,8 @@ export function Gantt({ tasks, height, axis = "days", today, colours, statusLabe
   if (dates) {
     const first = Math.min(...sorted.map((t) => dayNum(t.start_date)))
     const last = Math.max(...sorted.map((t) => dayNum(t.end_date) + 1))
-    const a = dateAxis(first, last)
+    const plot = width - LABEL_WIDTH - (statusLabels ? 108 : 20)
+    const a = dateAxis(first, last, width ? Math.max(2, Math.floor(plot / DATE_PX)) : undefined)
     domainStart = a.start
     domainEnd = a.end - a.start
     ticks = a.ticks
@@ -137,8 +139,27 @@ export function Gantt({ tasks, height, axis = "days", today, colours, statusLabe
 
   const maxLines = Math.max(1, ...rows.map((r) => wrapLabel(r.name, LABEL_CHARS).length))
   const rowHeight = Math.max(34, maxLines * LINE_PX + 12)
+  const total = domainEnd ?? Math.max(1, ...rows.map((r) => r.offsetDays + r.durationDays))
+  const share = (days: number) => `${(days / total) * 100}%`
   const chart = (
-      <ResponsiveContainer width="100%" height={height ?? Math.max(160, rows.length * rowHeight + 36 + (showToday ? 16 : 0))}>
+    <div className="@container">
+      <ol className="space-y-4 @lg:hidden">
+        {rows.map((r) => (
+          <li key={r.id}>
+            <p className="flex items-baseline justify-between gap-3 text-sm">
+              <span className="min-w-0 break-words font-medium">{r.name}</span>
+              {statusLabels && <span className="shrink-0 text-muted-foreground">{r.statusLabel}</span>}
+            </p>
+            <p className="text-sm text-muted-foreground">{ukShortDate(r.start_date)} to {ukShortDate(r.end_date)}</p>
+            <div aria-hidden="true" className="relative mt-1.5 h-3 rounded-sm bg-muted">
+              <span className="absolute inset-y-0 min-w-1 rounded-sm" style={{ left: share(r.offsetDays), width: share(r.durationDays), backgroundColor: statusColour(r.status, colours) }} />
+              {showToday && <span className="absolute -inset-y-1 border-l-2 border-dashed border-foreground" style={{ left: share(todayOffset) }} />}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="hidden @lg:block">
+      <ResponsiveContainer width="100%" height={height ?? Math.max(160, rows.length * rowHeight + 36 + (showToday ? 16 : 0))} onResize={setWidth}>
         <RBarChart data={rows} layout="vertical" margin={{ top: showToday ? 20 : 6, right: statusLabels ? 100 : 12, bottom: 0, left: 8 }} barCategoryGap={10}>
           <CartesianGrid stroke="hsl(var(--border))" horizontal={false} />
           {dates && ticks ? (
@@ -150,8 +171,7 @@ export function Gantt({ tasks, height, axis = "days", today, colours, statusLabe
               tick={TICK}
               tickLine={false}
               axisLine={false}
-              interval="preserveStartEnd"
-              minTickGap={8}
+              interval={0}
               tickFormatter={(v: number) => tickLabel.get(v) ?? ""}
             />
           ) : (
@@ -206,34 +226,32 @@ export function Gantt({ tasks, height, axis = "days", today, colours, statusLabe
           )}
         </RBarChart>
       </ResponsiveContainer>
+      <ul className="sr-only">
+        {rows.map((r) => <li key={r.id}>{r.name}: {ukShortDate(r.start_date)} to {ukShortDate(r.end_date)}, {r.statusLabel}</li>)}
+      </ul>
+      </div>
+    </div>
   )
 
-  if (!dates && !legend?.length) return chart
+  if (!legend?.length) return chart
 
   return (
     <div className="flex flex-col gap-3">
       {chart}
-      {legend && legend.length > 0 && (
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Legend">
-          {legend.map((s) => (
-            <li key={s} className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: statusColour(s, colours) }} />
-              {labelOf(s)}
-            </li>
-          ))}
-          {showToday && (
-            <li className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="h-3 w-0 border-l-2 border-dashed border-foreground" />
-              Today
-            </li>
-          )}
-        </ul>
-      )}
-      {dates && (
-        <ul className="sr-only">
-          {rows.map((r) => <li key={r.id}>{r.name}: {ukShortDate(r.start_date)} to {ukShortDate(r.end_date)}, {r.statusLabel}</li>)}
-        </ul>
-      )}
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Legend">
+        {legend.map((s) => (
+          <li key={s} className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: statusColour(s, colours) }} />
+            {labelOf(s)}
+          </li>
+        ))}
+        {showToday && (
+          <li className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="h-3 w-0 border-l-2 border-dashed border-foreground" />
+            Today
+          </li>
+        )}
+      </ul>
     </div>
   )
 }

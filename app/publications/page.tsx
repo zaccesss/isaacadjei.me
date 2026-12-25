@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight, FileText, Mail } from "lucide-react"
 import { SiOrcid, SiGooglescholar, SiResearchgate, SiZotero } from "react-icons/si"
 import { publications } from "@/data/respub"
@@ -52,10 +52,10 @@ export default function PublicationsPage() {
           <Link href="/research" className="body-link">Research page</Link>.
         </p>
 
-        <div className="flex items-center gap-x-4 gap-y-2 flex-wrap">
+        <div className="flex items-center gap-x-4 gap-y-2 flex-wrap max-sm:gap-y-5.5">
           <a
             href="mailto:academic@isaacadjei.me"
-            className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="tap flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <Mail className="h-5 w-5 shrink-0" />
             <span className="text-primary hover:underline">academic@isaacadjei.me</span>
@@ -71,7 +71,7 @@ export default function PublicationsPage() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="tap flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span className="text-primary hover:underline">{label}</span>
@@ -99,7 +99,7 @@ export default function PublicationsPage() {
                     <span className="text-xs text-muted-foreground">{pub.year}</span>
                   </div>
 
-                  <Link href={`/publications/${pub.id}`} className="block group">
+                  <Link href={`/publications/${pub.id}`} className="tap block group">
                     <h3 className="text-base font-semibold leading-snug group-hover:text-primary transition-colors">{pub.title}</h3>
                   </Link>
                   <p className="text-sm text-muted-foreground">{pub.authors.join(", ")}</p>
@@ -111,7 +111,7 @@ export default function PublicationsPage() {
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <Link
                       href={`/publications/${pub.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                      className="tap inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       Read details and citation

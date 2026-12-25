@@ -1,9 +1,13 @@
 "use client"
 
+import { useMemo, useState } from "react"
+import { useElementWidth } from "@/hooks/useElementWidth"
 import ReactECharts from "./EChart"
 import { useChartSeries, useEChartsColours, type EChartsColours } from "./echarts-theme"
 import type { TreeNode } from "./BarList"
-import { SeriesLegend } from "./charts"
+import { DEFAULT_CHART_COLOURS, SeriesLegend } from "./charts"
+import { RING, RING_LINE, ringGroups, ringSlices } from "./ring-names"
+import { pageFont, textWidth } from "@/lib/ui/text-width"
 
 export type { TreeNode }
 
@@ -22,6 +26,8 @@ function axis(c: EChartsColours, name?: string, extra: Record<string, unknown> =
     ...extra,
   }
 }
+const UNDER = { nameLocation: "middle", nameGap: 28 }
+
 function Chart({ option, height }: { option: Record<string, unknown>; height: number }) {
   return <ReactECharts option={option} style={{ height, width: "100%" }} opts={{ renderer: "svg" }} notMerge />
 }
@@ -58,42 +64,70 @@ export function ParallelCoordinates({ dimensions, rows, height = 260 }: { dimens
   )
 }
 
-export function Sunburst({ data, height = 300 }: { data: TreeNode[]; height?: number }) {
+const plain = (v: number) => v.toLocaleString("en-GB", { maximumFractionDigits: 1 })
+const percent = (share: number) => `${share * 100}%`
+
+export function Sunburst({ data, height = 300, valueFormatter = plain }: { data: TreeNode[]; height?: number; valueFormatter?: (value: number) => string }) {
   const c = useEChartsColours()
   const series = useChartSeries()
-  return (
-    <Chart
-      height={height}
-      option={{
-        tooltip: tooltip(c),
-        color: series,
-        series: [{ type: "sunburst", data, radius: ["14%", "94%"], label: { color: c.card, fontSize: 13, minAngle: 12 }, itemStyle: { borderColor: c.card, borderWidth: 2 } }],
-      }}
-    />
-  )
-}
+  const [measure, width] = useElementWidth<HTMLDivElement>()
+  const [only, setOnly] = useState<string | null>(null)
+  const events = useMemo(() => ({
+    click: (p: { treePathInfo?: { name: string }[] }) => {
+      const group = p.treePathInfo?.[1]?.name
+      setOnly((now) => (now === null && group ? group : null))
+    },
+  }), [])
 
-const ukDay = (v: number) => new Date(v).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" })
-
-export function ThemeRiver({ data, height = 240 }: { data: [string, number, string][]; height?: number }) {
-  const c = useEChartsColours()
-  const series = useChartSeries()
-  const names = [...new Set(data.map((d) => d[2]))]
+  const groups = ringGroups(data)
+  const alone = groups.filter((g) => g.name === only)
+  const { slices, unnamed } = ringSlices(alone.length ? alone : groups, series, Math.min(width || height, height) / 2, textWidth)
+  const nothing = valueFormatter(0)
   return (
     <div>
-      <Chart
-        height={height}
-        option={{
-          tooltip: { trigger: "axis", ...tooltip(c) },
-          color: series,
-          singleAxis: { type: "time", top: 8, bottom: 28, axisLabel: { color: c.mutedForeground, fontSize: 13, formatter: ukDay }, axisLine: { lineStyle: { color: c.border } } },
-          series: [{ type: "themeRiver", data, label: { show: false } }],
-        }}
-      />
-      <SeriesLegend items={names.map((name, i) => ({ name, colour: series[i % series.length] }))} />
+      <div ref={measure}>
+        <ReactECharts
+          style={{ height, width: "100%" }}
+          opts={{ renderer: "svg" }}
+          notMerge
+          onEvents={events}
+          option={{
+            tooltip: { ...tooltip(c), valueFormatter: (v: unknown) => valueFormatter(Number(v)) },
+            series: [{
+              type: "sunburst",
+              data: slices,
+              sort: null,
+              nodeClick: false,
+              levels: [{}, { r0: percent(RING.hole), r: percent(RING.meet) }, { r0: percent(RING.meet), r: percent(RING.rim) }],
+              label: { color: c.card, fontSize: 13, lineHeight: RING_LINE, fontFamily: pageFont() },
+              itemStyle: { borderColor: c.card, borderWidth: 2 },
+            }],
+          }}
+        />
+      </div>
+      {alone.length > 0
+        ? <p className="mt-2 text-sm text-muted-foreground">Only {only} is shown. Press the ring to bring back the rest.</p>
+        : unnamed && <p className="mt-2 text-sm text-muted-foreground max-sm:hidden">Point at a slice for its name. Press it to see its group on its own.</p>}
+      <ul className="mt-3 space-y-2 text-sm sm:hidden">
+        {groups.map((g) => {
+          const parts = g.parts.filter((p) => valueFormatter(p.value) !== nothing)
+          return (
+            <li key={g.name} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-2">
+              <span aria-hidden className="h-3 w-3 rounded-sm" style={{ background: DEFAULT_CHART_COLOURS[g.place % DEFAULT_CHART_COLOURS.length] }} />
+              <span className="font-medium">{g.name}</span>
+              <span className="font-medium tabular-nums">{valueFormatter(g.value)}</span>
+              {parts.length > 0 && !(parts.length === 1 && parts[0].name === g.name) && (
+                <span className="col-span-2 col-start-2 text-muted-foreground">{parts.map((p) => `${p.name} (${valueFormatter(p.value)})`).join(", ")}</span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }
+
+const leafNames = (n: TreeNode): string[] => (n.children?.length ? n.children.flatMap(leafNames) : [n.name])
 
 export function TreeChart({ data, height = 300 }: { data: TreeNode; height?: number }) {
   const c = useEChartsColours()
@@ -103,9 +137,10 @@ export function TreeChart({ data, height = 300 }: { data: TreeNode; height?: num
       option={{
         tooltip: tooltip(c),
         series: [{
-          type: "tree", data: [data], top: "4%", bottom: "4%", left: "12%", right: "22%", symbolSize: 8, initialTreeDepth: 3,
+          type: "tree", data: [{ ...data, label: { position: "left", verticalAlign: "middle", align: "right" } }], top: 20, bottom: 12, symbolSize: 8, initialTreeDepth: 3,
+          left: Math.ceil(textWidth(data.name)) + 12, right: Math.ceil(Math.max(...leafNames(data).map((n) => textWidth(n)))) + 12,
           lineStyle: { color: c.mutedForeground, width: 1.2 }, itemStyle: { color: c.accent, borderColor: c.accent },
-          label: { position: "left", verticalAlign: "middle", align: "right", color: c.foreground, fontSize: 13 },
+          label: { position: "top", distance: 6, color: c.foreground, fontSize: 13 },
           leaves: { label: { position: "right", verticalAlign: "middle", align: "left" } },
         }],
       }}
@@ -143,8 +178,8 @@ export function Nyquist({ points, height = 260 }: { points: { re: number; im: nu
       height={height}
       option={{
         tooltip: { trigger: "item", ...tooltip(c) },
-        grid: { left: 48, right: 16, top: 16, bottom: 36 },
-        xAxis: axis(c, "Real"),
+        grid: { left: 48, right: 16, top: 28, bottom: 44 },
+        xAxis: axis(c, "Real", UNDER),
         yAxis: axis(c, "Imaginary"),
         series: [
           { type: "line", showSymbol: false, smooth: true, data: points.map((p) => [p.re, p.im]), lineStyle: { color: c.accent, width: 2 } },
@@ -163,8 +198,8 @@ export function Constellation({ points, height = 260 }: { points: { i: number; q
       height={height}
       option={{
         tooltip: tooltip(c),
-        grid: { left: 40, right: 16, top: 16, bottom: 36 },
-        xAxis: axis(c, "I", { min: -2, max: 2 }),
+        grid: { left: 40, right: 16, top: 28, bottom: 44 },
+        xAxis: axis(c, "I", { min: -2, max: 2, ...UNDER }),
         yAxis: axis(c, "Q", { min: -2, max: 2 }),
         series: [{ type: "scatter", symbolSize: 5, itemStyle: { color: c.accent, opacity: 0.45 }, data: points.map((p) => [p.i, p.q]) }],
       }}
@@ -179,8 +214,8 @@ export function EyeDiagram({ traces, height = 240 }: { traces: number[][]; heigh
     <Chart
       height={height}
       option={{
-        grid: { left: 40, right: 16, top: 12, bottom: 28 },
-        xAxis: axis(c, "Time (symbol periods)", { min: 0, max: 2 }),
+        grid: { left: 40, right: 16, top: 28, bottom: 44 },
+        xAxis: axis(c, "Time (symbol periods)", { min: 0, max: 2, ...UNDER }),
         yAxis: axis(c, "Amplitude"),
         series: traces.map((t) => ({ type: "line", showSymbol: false, silent: true, lineStyle: { color: c.accent, width: 1, opacity: 0.22 }, data: t.map((v, k) => [(k / Math.max(len - 1, 1)) * 2, v]) })),
       }}

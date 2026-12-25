@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Section, SectionHeading } from "@/components/layout/Section"
 import ArrowLink from "@/components/shared/ArrowLink"
 import { getMainListPosts } from "@/data/blog"

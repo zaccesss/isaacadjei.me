@@ -1,5 +1,6 @@
 import { type Experience } from "@/data/experience"
 import TimelineMarker from "@/components/changelog/TimelineMarker"
+import { dotList } from "@/lib/ui/labels"
 
 const typeLabel: Record<Experience["type"], string> = {
   work: "Work",
@@ -62,7 +63,7 @@ function Details({ exp }: { exp: Experience }) {
         ))}
       </ul>
       {exp.technologies && exp.technologies.length > 0 && (
-        <p className="text-sm text-muted-foreground pt-1">{exp.technologies.join(" · ")}</p>
+        <p className="text-sm text-muted-foreground pt-1">{dotList(exp.technologies)}</p>
       )}
     </>
   )

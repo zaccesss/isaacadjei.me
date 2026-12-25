@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { Check, Copy } from "lucide-react"
 
 export default function CommandLine({ label, command, prompt = true }: { label: string; command: string; prompt?: boolean }) {
@@ -16,20 +16,21 @@ export default function CommandLine({ label, command, prompt = true }: { label: 
   }
 
   return (
-    <div className="flex items-stretch overflow-hidden rounded-lg border border-border bg-muted/40">
-      <span className="hidden sm:flex w-28 shrink-0 items-center border-r border-border px-3 text-xs font-medium text-muted-foreground">
+    <div className="flex flex-wrap items-stretch overflow-hidden rounded-lg border border-border bg-muted/40 sm:flex-nowrap">
+      <span className="flex min-w-0 flex-1 items-center px-3 text-xs font-medium text-muted-foreground sm:w-28 sm:flex-none sm:border-r sm:border-border">
         {label}
       </span>
-      <code tabIndex={0} className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto whitespace-nowrap px-3 py-2.5 font-mono text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
-        <span className="sm:hidden text-xs font-sans font-medium text-muted-foreground">{label}</span>
-        {prompt && <span aria-hidden className="select-none text-muted-foreground">$</span>}
-        <span className="text-foreground">{command}</span>
+      <code tabIndex={0} className="order-last basis-full px-3 pb-3 font-mono text-sm wrap-break-word sm:order-none sm:min-w-0 sm:flex-1 sm:basis-auto sm:self-center sm:overflow-x-auto sm:whitespace-nowrap sm:py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+        {prompt && <span aria-hidden className="mr-2 select-none text-muted-foreground">$</span>}
+        {command.split(" ").map((word, i) => (
+          <Fragment key={i}>{i > 0 && " "}<span className="inline-block max-w-full text-foreground">{word}</span></Fragment>
+        ))}
       </code>
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? `Copied: ${command}` : `Copy the ${label} command: ${command}`}
-        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center border-l border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center border-border text-muted-foreground transition-colors hover:bg-muted sm:border-l hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
       >
         {copied ? <Check className="h-4 w-4 text-foreground" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
       </button>

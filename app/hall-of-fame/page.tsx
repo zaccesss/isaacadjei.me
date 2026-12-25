@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
 import { Heart, Shield, Users } from "lucide-react"
@@ -98,15 +98,6 @@ export default function HallOfFamePage() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               The youngest of us three. She reminds me every day why it matters to keep going and
               to be someone worth looking up to.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-border/60 bg-muted/20 px-6 py-5 space-y-2">
-            <p className="font-semibold text-foreground">My girlfriend</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              The woman who pushes me. She holds me to a standard I would not always hold myself to
-              and she does it with patience and belief in equal measure. Having someone in your corner
-              who genuinely wants to see you win changes everything.
             </p>
           </div>
 

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight } from "lucide-react"
 import type { LedToLink } from "@/data/consumed/types"
 import { cn } from "@/lib/utils"
@@ -10,7 +10,7 @@ export function LedTo({ links, className, size = "sm" }: { links?: LedToLink[]; 
       <ArrowRight className={size === "sm" ? "h-3 w-3" : "h-3.5 w-3.5"} aria-hidden="true" />
       <span className="font-medium text-foreground/80">Led to:</span>
       {links.map((l, i) => (
-        <span key={l.href}>
+        <span key={l.href} className="relative z-1">
           <Link href={l.href} className="body-link">
             {l.label}
           </Link>

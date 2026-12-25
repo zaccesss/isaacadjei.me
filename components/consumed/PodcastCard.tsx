@@ -12,7 +12,7 @@ export function PodcastCard({ podcast, compact = false }: { podcast: PodcastEntr
         <div className="min-w-0 flex-1 space-y-0.5">
           <Link
             href={subpageHref}
-            className="text-xs font-medium text-foreground line-clamp-1 hover:text-primary transition-colors block"
+            className="tap block text-xs font-medium text-foreground hover:text-primary transition-colors"
           >
             {podcast.title}
           </Link>
@@ -23,7 +23,7 @@ export function PodcastCard({ podcast, compact = false }: { podcast: PodcastEntr
           <LedTo links={podcast.ledTo} className="pt-0.5" />
           <Link
             href={subpageHref}
-            className="inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2 pt-0.5"
+            className="tap inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2 pt-0.5"
           >
             <FileText className="h-3 w-3" />
             Notes

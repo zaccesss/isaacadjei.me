@@ -93,10 +93,10 @@ export const researchLines: ResearchLine[] = [
     question:
       "Can one free tool turn the formats people find hardest to read (slides, scanned PDFs, photos of handouts, Word files and web pages) into text laid out for each reader, read it aloud and keep every file on the reader's own device without losing what the original said?",
     method:
-      "A Rust core compiled to WebAssembly (440 KB) turns every import into one document model in which each run of text keeps its place on the original page. pdf.js, Tesseract and mammoth read PDFs, scans and Word files in the browser. Reading profiles set the font, size up to 96 points, line and letter spacing, line length and theme, with presets for low vision (Atkinson Hyperlegible at 24 points, 1.6 line spacing and 45-character lines) and dyslexia (Lexend with 0.12 em letter spacing and 1.75 line spacing on cream). Every recognised word carries a confidence and doubtful ones are marked for checking. Read aloud uses the voices on the device and highlights each sentence. HTML and EPUB 3 exports are checked with axe-core and EPUBCheck in CI. The matching code themes come from one palette, hold every syntax colour at 7:1 or more and are checked under simulated protanopia, deuteranopia and tritanopia.",
+      "A Rust core compiled to WebAssembly (952 KB, 375 KB compressed) turns every import into one document model in which each run of text keeps its place on the original page. pdf.js, Tesseract and mammoth read PDFs, scans and Word files in the browser and Rust readers open slides, spreadsheets and e-books. Capture reads each new slide or board through the camera. Reading profiles set the font, size up to 96 points, line and letter spacing, line length and theme, with presets for low vision (Atkinson Hyperlegible at 24 points, 1.6 line spacing and 45-character lines) and dyslexia (Lexend with 0.12 em letter spacing and 1.75 line spacing on cream). Every recognised word carries a confidence and doubtful ones are marked for checking. Read aloud uses the voices on the device and highlights each sentence. HTML and EPUB 3 exports are checked with axe-core and EPUBCheck in CI. The matching code themes come from one palette, hold every syntax colour at 7:1 or more and are checked under simulated protanopia, deuteranopia and tritanopia.",
     status: "live",
     found:
-      "The browser version is live with zero axe-core violations at WCAG 2.2 A and AA on its main screens, checked on WebKit as well as Chromium. Text recognition on scanned, number-heavy notes misreads symbols such as kΩ as kQ, which is why every word's confidence is shown rather than hidden. A braille-ready export exists in the core but needs liblouis built for WebAssembly before it reaches the browser. The code themes are on the VS Code Marketplace, Open VSX, the JetBrains Marketplace, the Zed extension store and the Obsidian community directory.",
+      "The browser version is live with zero axe-core violations at WCAG 2.2 A and AA on every screen, checked on WebKit as well as Chromium. Text recognition on scanned, number-heavy notes misreads symbols such as kΩ as kQ, which is why every word's confidence is shown rather than hidden. A braille-ready export exists in the core but needs liblouis built for WebAssembly before it reaches the browser. The code themes are on the VS Code Marketplace, Open VSX, the JetBrains Marketplace, the Zed extension store and the Obsidian community directory. The contrast check behind them is a tool of its own that anyone can run on a terminal theme.",
     links: [
       { label: "Project page", href: "/projects/zacess" },
       { label: "app.zacess.com", href: "https://app.zacess.com" },
@@ -107,6 +107,7 @@ export const researchLines: ResearchLine[] = [
       { label: "Source code", href: "https://github.com/zacesshq/zacess" },
       { label: "Documentation", href: "https://github.com/zacesshq/zacess/tree/main/docs" },
       { label: "Code themes source", href: "https://github.com/zacesshq/themes" },
+      { label: "Contrast checker source", href: "https://github.com/zacesshq/contrast" },
     ],
   },
 ]

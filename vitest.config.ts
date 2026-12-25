@@ -3,5 +3,9 @@ import path from "path"
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname, ".") } },
-  test: { include: ["tests/unit/**/*.test.ts"], environment: "node" },
+  test: {
+    include: ["tests/unit/**/*.test.ts"],
+    environment: "node",
+    server: { deps: { inline: ["next-auth"] } },
+  },
 })

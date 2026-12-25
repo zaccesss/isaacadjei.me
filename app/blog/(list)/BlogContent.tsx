@@ -128,12 +128,12 @@ export default function BlogPage({
                 <h2 className="text-lg font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors leading-snug">
                   {post.title}
                 </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                <p className="max-w-[80ch] text-sm text-muted-foreground leading-relaxed line-clamp-2">
                   {post.description}
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-muted-foreground tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-xs text-muted-foreground tabular-nums">
                 <span className="flex items-center gap-1.5">
                   <Calendar className="h-3 w-3" />
                   {writtenDate(post.date)}

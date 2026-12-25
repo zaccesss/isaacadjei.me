@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import Image from "next/image"
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Calendar, CalendarDays, Clock, Lightbulb, NotebookPen } from "lucide-react"
 import Tag, { postTypeLabelClass } from "@/components/shared/lists/Tag"
@@ -118,7 +118,7 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
           <span className={postTypeLabelClass("newsletter")}>Newsletter · {issueLabel(issue)}</span>
           <h1 className="text-[2rem] sm:text-[2.5rem] font-bold tracking-tight leading-tight">{issue.title}</h1>
           <p className="max-w-[68ch] text-lg text-muted-foreground leading-relaxed">{issue.subtitle}</p>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted-foreground tabular-nums">
             <span className="flex items-center gap-1.5">
               <Calendar className="h-3 w-3" aria-hidden="true" />
               <time dateTime={issue.date}>{formatDate(issue.date)}</time>
@@ -244,7 +244,7 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
                 ))}
               </div>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1 max-sm:space-y-3">
               <p className="text-xs">
                 {SIGNATURE.links.map((l, i) => (
                   <span key={l.href}>
@@ -254,7 +254,7 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
                 ))}
               </p>
               <p className="text-sm">
-                <a href={SIGNATURE.booking.href} className="inline-flex items-center gap-1.5 font-semibold body-link">
+                <a href={SIGNATURE.booking.href} className="tap inline-flex items-center gap-1.5 font-semibold body-link">
                   <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {SIGNATURE.booking.label}
                 </a>
@@ -285,14 +285,14 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
 
         <Separator />
 
-        <nav className="grid grid-cols-2 gap-4" aria-label="Other issues">
+        <nav className="grid grid-cols-2 gap-4 max-xs:grid-cols-1" aria-label="Other issues">
           {older ? (
-            <Link href={`/newsletter/${older.slug}`} className="group flex flex-col gap-1">
+            <Link href={`/newsletter/${older.slug}`} className="group flex min-h-11 flex-col gap-1">
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
                 <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                 Previous issue
               </span>
-              <span className="text-sm font-medium group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+              <span className="text-sm font-medium group-hover:text-primary transition-colors leading-snug">
                 {older.title}
               </span>
             </Link>
@@ -300,12 +300,12 @@ export default async function NewsletterIssuePage({ params }: { params: Promise<
             <div />
           )}
           {newer ? (
-            <Link href={`/newsletter/${newer.slug}`} className="group flex flex-col gap-1 text-right">
+            <Link href={`/newsletter/${newer.slug}`} className="group flex min-h-11 flex-col gap-1 text-right">
               <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
                 Next issue
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
               </span>
-              <span className="text-sm font-medium group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+              <span className="text-sm font-medium group-hover:text-primary transition-colors leading-snug">
                 {newer.title}
               </span>
             </Link>

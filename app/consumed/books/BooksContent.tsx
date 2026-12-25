@@ -1,6 +1,6 @@
 "use client"
-import { useSearchParams } from "next/navigation"
-import Link from "next/link"
+import { usePreview } from "@/components/shared/lists/useListQuery"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft } from "lucide-react"
 import { type BookEntry, type ConsumedTotals } from "@/data/consumed/types"
 import ListControls from "@/components/shared/lists/ListControls"
@@ -12,8 +12,7 @@ import { BookCard } from "@/components/consumed/BookCard"
 import PageHeader from "@/components/layout/PageHeader"
 
 export default function BooksContent({ books, totals }: { books: BookEntry[]; totals: ConsumedTotals }) {
-  const searchParams = useSearchParams()
-  const preview = searchParams.get("preview") === "1"
+  const preview = usePreview()
   const { query, groups, filtered, paginated, page, totalPages, perPage, setPerPage } = useConsumedList(books, {
     storageKey: "books",
     preview,

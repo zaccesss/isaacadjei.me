@@ -6,7 +6,7 @@ const _cad_portfolio: Project = {
     description:
       "Three AutoCAD projects covering 2D technical drawing, 3D solid modelling and full product design to the BS 8888 standard.",
     longDescription:
-      "I completed a portfolio of three computer-aided design projects in AutoCAD, spanning precision component drawing, mechanical assembly design and consumer product design. All drawings comply with BS 8888 (Technical Product Documentation), ISO 128 (General Principles of Representation) and ASME Y14.5 (GD&T), with proper title blocks, revision clouds and layer management throughout.\n\nWorking to these standards for the first time made clear how much information a well-constructed engineering drawing must communicate without ambiguity. Every tolerance zone, every surface finish symbol and every datum reference frame is a specification that a machinist or manufacturer will act on directly. Getting those details right was the core learning across all three projects: understanding the difference between bilateral and unilateral tolerances and why a datum reference frame must follow the functional requirements of the assembly rather than drawing convenience.\n\nThe three projects build on each other: a fully documented machined component, then the full design cycle of a mechanical assembly, then a hairdryer designed for injection moulding with safety compliance and assembly instructions.",
+      "I completed a portfolio of three computer-aided design projects in AutoCAD: a fully documented machined component, the full design cycle of a mechanical assembly and a hairdryer designed for injection moulding. Each one builds on the last.\n\nWorking to BS 8888 and its related standards for the first time made clear how much an engineering drawing must communicate without ambiguity. Every tolerance zone, surface finish symbol and datum reference frame is a specification that a machinist or manufacturer will act on directly.",
     technologies: ["AutoCAD", "CAD", "GD&T", "BS 8888", "3D Modelling", "Technical Drawing"],
     category: "academic",
     featured: false,
@@ -35,13 +35,25 @@ const _cad_portfolio: Project = {
       },
       {
         type: "diagram",
-        code: `flowchart LR
-    S["Functional and<br/>environmental specification"] --> D["2D orthographic views<br/>first-angle projection"]
-    D --> T["Dimensions, tolerances<br/>and GD&T"]
-    T --> M["3D solid model<br/>extrude, revolve, fillet"]
-    M --> A["Assembly, section views<br/>and exploded drawing"]
-    A --> B["BOM and assembly<br/>instructions"]`,
+        code: `flowchart TB
+    subgraph one[" "]
+        direction LR
+        S["Functional and<br/>environmental specification"] --> D["2D orthographic views<br/>first-angle projection"]
+        D --> T["Dimensions, tolerances<br/>and GD&T"]
+    end
+    subgraph two[" "]
+        direction LR
+        M["3D solid model<br/>extrude, revolve, fillet"] --> A["Assembly, section views<br/>and exploded drawing"]
+        A --> B["BOM and assembly<br/>instructions"]
+    end
+    one --> two
+    style one fill:none,stroke:none
+    style two fill:none,stroke:none`,
         caption: "The design and documentation path across the three projects",
+      },
+      {
+        type: "p",
+        text: "Getting those details right was the core learning across all three: the difference between bilateral and unilateral tolerances and why a datum reference frame must follow the functional requirements of the assembly rather than drawing convenience. All of the drawings carry proper title blocks, revision clouds and tidy layers.",
       },
       { type: "h2", text: "Project 1: precision component" },
       {
@@ -67,7 +79,7 @@ const _cad_portfolio: Project = {
       {
         type: "callout",
         tone: "tip",
-        text: "The biggest shift was choosing datums by function. A datum picked because it is convenient to draw from can produce a part that measures correctly and still does not fit, because the tolerances are referenced to the wrong surface.",
+        text: "The biggest shift was choosing datums by function. A datum picked because it is convenient to draw from can produce a part that measures correctly and still does not fit, as the tolerances are referenced to the wrong surface.",
       },
     ],
     references: [

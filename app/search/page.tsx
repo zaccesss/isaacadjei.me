@@ -10,6 +10,7 @@ import { publications } from "@/data/respub"
 import { researchLines } from "@/data/respub/research"
 import { books as allBooks, videos as allVideos, podcasts as allPodcasts, articles as allArticles, resources as allResources, others as allOthers, liveConsumed } from "@/data/consumed"
 import { consumedSlug } from "@/lib/content/tags"
+import { stripCode, stripLinks } from "@/lib/content/markdown-links"
 import SearchClient from "@/components/search/SearchClient"
 import { releases } from "@/data/changelog/releases"
 import { liveReleases } from "@/lib/content/archive"
@@ -57,9 +58,9 @@ export default function SearchPage() {
   const posts = getPublishedPosts().sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   )
-  const tils = getPublishedTILEntries().sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  )
+  const tils = getPublishedTILEntries()
+    .map((entry) => ({ ...entry, body: stripCode(stripLinks(entry.body)) }))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   return (
     <Suspense>
     <SearchClient

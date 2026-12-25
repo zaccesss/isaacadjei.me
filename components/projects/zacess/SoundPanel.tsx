@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import { Volume2, VolumeX } from "lucide-react"
+import { ChevronDown, Volume2, VolumeX } from "lucide-react"
 import { EFFECT_LABEL, EVENT_LABEL, SOUND_EFFECTS, SOUND_EVENTS, SOUND_SETS, useZacessSound, type SoundKind } from "./sound"
 
 const BUTTON =
@@ -14,12 +14,19 @@ export function SoundPanel({ kind, id }: { kind: SoundKind; id: string }) {
   const [set, setSet] = useState("bells")
   const [tone, setTone] = useState<string>(SOUND_EVENTS[0])
   const [effect, setEffect] = useState<string>(SOUND_EFFECTS[0])
+  const [open, setOpen] = useState(false)
   const sound = useZacessSound(kind, id)
   if (!sound.supported) return null
   return (
-    <section aria-labelledby={`${uid}-title`} className="mt-5 border-t border-border pt-4">
-      <h3 id={`${uid}-title`} className="text-sm font-semibold">Sound</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Off until you turn it on. The background loop and music are the ones the programs play.</p>
+    <section>
+      <h3>
+        <button type="button" aria-expanded={open} aria-controls={`${uid}-panel`} onClick={() => setOpen(!open)} className={`${BUTTON} w-full justify-between`}>
+          <span>Sound <span className="font-normal text-muted-foreground">({sound.on ? "on" : "off"})</span></span>
+          <ChevronDown aria-hidden="true" className={`h-4 w-4 motion-safe:transition-transform motion-safe:duration-150 ${open ? "rotate-180" : ""}`} />
+        </button>
+      </h3>
+      <div id={`${uid}-panel`} hidden={!open}>
+      <p className="mt-3 text-sm text-muted-foreground">Off until you turn it on. The background loop and music are the ones the programs play.</p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" className={`${BUTTON} min-w-32`} aria-pressed={sound.on} onClick={sound.toggle}>
           {sound.on ? <VolumeX className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
@@ -66,6 +73,7 @@ export function SoundPanel({ kind, id }: { kind: SoundKind; id: string }) {
           </div>
         </div>
       )}
+      </div>
     </section>
   )
 }

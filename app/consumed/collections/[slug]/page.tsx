@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { CONSUMED_COLLECTIONS, findCollection } from "@/data/consumed/collections"
@@ -39,9 +39,9 @@ export default async function ConsumedCollectionPage({ params }: { params: Promi
   return (
     <div className="container max-w-4xl py-24 space-y-10">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href="/consumed" className="hover:text-foreground transition-colors">Consumed</Link>
+        <Link href="/consumed" className="tap hover:text-foreground transition-colors">Consumed</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/consumed#collections" className="hover:text-foreground transition-colors">Collections</Link>
+        <Link href="/consumed#collections" className="tap hover:text-foreground transition-colors">Collections</Link>
       </nav>
 
       <PageHeader title={collection.title} description={collection.description} className="max-w-2xl">
@@ -58,10 +58,10 @@ export default async function ConsumedCollectionPage({ params }: { params: Promi
 
       <section aria-labelledby="more-collections" className="space-y-3 border-t border-border/60 pt-8">
         <h2 id="more-collections" className="text-xs text-muted-foreground font-semibold">More collections</h2>
-        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm max-sm:gap-y-5.5">
           {others.map((c) => (
             <li key={c.slug}>
-              <Link href={`/consumed/collections/${c.slug}`} className="body-link">
+              <Link href={`/consumed/collections/${c.slug}`} className="tap inline-block body-link">
                 {c.title}
               </Link>
             </li>
@@ -69,7 +69,7 @@ export default async function ConsumedCollectionPage({ params }: { params: Promi
         </ul>
       </section>
 
-      <Link href="/consumed" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
+      <Link href="/consumed" className="tap inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Consumed
       </Link>

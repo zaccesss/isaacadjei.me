@@ -70,7 +70,7 @@ export default function GitHubStats() {
             href="https://github.com/zaccesss"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+            className="tap text-sm font-medium text-foreground hover:text-primary transition-colors"
           >
             github / zaccesss
           </a>
@@ -79,7 +79,7 @@ export default function GitHubStats() {
           href="https://github.com/zaccesss"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-foreground transition-colors"
+          className="tap text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Open GitHub profile"
         >
           <ExternalLink className="h-3.5 w-3.5" />
@@ -155,8 +155,6 @@ export default function GitHubStats() {
               <CalendarHeatmap
                 data={stats.contributions.days.map((d) => ({ date: d.date, value: d.count }))}
                 valueLabel="contributions"
-                height={140}
-                cellSize={10}
               />
 
               <p className="text-xs text-muted-foreground font-semibold">
@@ -194,8 +192,8 @@ export default function GitHubStats() {
                     className="group flex items-start justify-between gap-3 rounded-lg border border-border/60 bg-muted/20 px-3 py-2.5 hover:border-primary/40 hover:bg-muted/30 transition-colors"
                   >
                     <div className="min-w-0 space-y-0.5">
-                      <p className="text-xs font-medium text-foreground group-hover:text-primary transition-colors truncate">{repo.name}</p>
-                      <p className="text-xs text-muted-foreground line-clamp-1">{repo.description}</p>
+                      <p className="text-xs font-medium text-foreground group-hover:text-primary transition-colors truncate max-sm:wrap-anywhere max-sm:whitespace-normal">{repo.name}</p>
+                      <p className="text-xs text-muted-foreground sm:line-clamp-1">{repo.description}</p>
                     </div>
                     {repo.stars > 0 && (
                       <div className="flex items-center gap-1 shrink-0 text-muted-foreground">

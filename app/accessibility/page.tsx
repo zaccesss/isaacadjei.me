@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
 import {
@@ -63,7 +63,7 @@ export default function AccessibilityPage() {
             href="https://github.com/zaccesss/accessibility"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 body-link"
+            className="tap inline-flex items-center gap-1.5 body-link"
           >
             <Github className="h-4 w-4" />
             Also on GitHub: zaccesss/accessibility
@@ -179,9 +179,15 @@ export default function AccessibilityPage() {
           </li>
           <li>Images carry alt text. Code, commands and output are shown as text, never as screenshots.</li>
           <li>Code examples and wide tables can be scrolled from the keyboard.</li>
+          <li>
+            The goods lift and CNC simulations work from the keyboard, by touch and with a mouse. Every state is written in
+            words as well as drawn, down to a list of each wire. A button that has to be held for three seconds has one
+            beside it that holds it for you. Sound is off until you turn it on.
+          </li>
         </ul>
         <Callout kind="warning" className="my-0">
-          Known limitations: the maps and 3D views on the lab and stats pages are visual by nature.
+          Known limitations: the maps on the stats pages and the 3D views on the project and stats pages are visual by nature.
+          The circuit drawings scroll sideways on a phone.
           Most charts carry their figures in a table, but not every chart has one yet. The signature and
           drawing boards on the guestbook need a mouse, a finger or a pen.
           Both are optional, so the guestbook can still be signed from the keyboard alone. Where a
@@ -216,7 +222,7 @@ export default function AccessibilityPage() {
           the colours and contrast, the key bindings, the motion and what to change for a different
           need. That file takes precedence over this statement.
         </p>
-        <Callout kind="note" className="my-0">
+        <Callout kind="note" className="mt-0">
           Many of those settings are preferences rather than requirements. Change them freely in your
           own copy. If a change would help other people too, open an issue or a pull request on that
           repository so I can consider it for everyone.

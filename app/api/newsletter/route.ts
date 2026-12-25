@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { readJsonObject } from "@/lib/core/request-body"
 import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 import { sendConfirmEmail } from "@/lib/newsletter/newsletter-subscribe"
@@ -38,7 +39,8 @@ export async function POST(request: Request) {
       }
     }
 
-    const body = await request.json()
+    const body = await readJsonObject(request)
+    if (!body) return json({ error: "Invalid request" }, { status: 400 })
     const { email } = body
 
     if (!email || typeof email !== "string") {

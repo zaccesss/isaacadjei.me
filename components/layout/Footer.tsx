@@ -64,13 +64,13 @@ const LEGAL: FooterLink[] = [
   { href: "/copyright", label: "Copyright" },
 ]
 
-const linkClass = "inline-flex min-h-11 items-center text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+const linkClass = "inline-flex min-h-11 min-w-11 items-center text-[13px] text-muted-foreground hover:text-foreground transition-colors"
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t bg-background">
+    <footer className="border-t bg-background max-lg:in-[body:has([data-contents-button])]:pb-16">
       <div className="container pt-12 pb-6">
         <div className="grid gap-10 lg:grid-cols-[19rem_2fr_1.2fr] lg:gap-x-20 xl:gap-x-28">
           <div className="flex flex-col items-start gap-8">

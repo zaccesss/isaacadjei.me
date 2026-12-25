@@ -47,6 +47,12 @@ export const LEGACY_SLUGS = {
   "outside-13-silicon-photonics-reliability-standard": "silicon-photonics-gets-its-first-reliability-standard",
   "midweek-13-penalty-shootout-pressure": "why-penalty-shoot-outs-are-a-test-of-nerve",
   "issue-14-safety-and-seven-languages": "software-safety-seven-languages-and-placement-season",
+  // search engines hold these five from before the addresses changed
+  "outside-14-intel-4004-first-microprocessor": "the-intel-4004-and-the-first-microprocessor",
+  "midweek-14-mpesa-kenya-mobile-money": "m-pesa-and-how-kenya-leapfrogged-the-bank-branch",
+  "issue-15-units-and-voltages": "units-voltages-sign-in-and-a-lost-spacecraft",
+  "outside-15-chicago-pile-1-chain-reaction": "chicago-pile-1-and-the-first-chain-reaction",
+  "issue-16-1202-alarm": "the-1202-alarm-2038-and-a-guide-to-placements",
 }
 
 // the permanent redirects for next.config.mjs, one per old address

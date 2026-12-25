@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { projects } from "@/data/projects"
 import { supabase } from "@/lib/core/supabase"
 import ProjectDetail from "@/components/projects/ProjectDetail"
+import HashScroll from "@/components/shared/scroll/HashScroll"
 import { highlightBlocks } from "@/lib/content/highlight"
 import { latestRelease } from "@/lib/integrations/github-releases"
 import { routeShareImage, sharePage } from "@/lib/content/share-image"
@@ -63,5 +64,10 @@ export default async function ProjectPage({ params }: Props) {
     (project.releaseRepos ?? []).map(async (r) => ({ name: r.name, repo: r.repo, release: await latestRelease(r.repo) })),
   )
 
-  return <ProjectDetail project={project} measurements={measurements} highlighted={highlighted} releases={releases} />
+  return (
+    <>
+      <HashScroll />
+      <ProjectDetail project={project} measurements={measurements} highlighted={highlighted} releases={releases} />
+    </>
+  )
 }

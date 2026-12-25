@@ -1,8 +1,10 @@
 "use client"
 
 import dynamic from "next/dynamic"
+import { fragmentId } from "@/lib/ui/address"
 import { useCallback, useEffect, useRef, useState } from "react"
 import HeadingLink from "@/components/shared/markdown/HeadingLink"
+import SectionErrorBoundary from "@/components/shared/SectionErrorBoundary"
 import { mediaSrc } from "@/lib/content/media"
 import type { HardwareModel } from "@/data/projects"
 
@@ -11,7 +13,26 @@ const ModelCanvas = dynamic(() => import("./ModelCanvas"), {
   loading: () => <p className="text-sm text-muted-foreground" role="status">Loading the 3D viewer.</p>,
 })
 
+function Still({ model }: { model: HardwareModel }) {
+  if (!model.still) return null
+  // eslint-disable-next-line @next/next/no-img-element -- already sized and served beside the model
+  return <img src={mediaSrc(model.still, 1600)} alt={model.stillAlt ?? ""} width={1280} height={800} loading="lazy" className="h-auto w-full rounded-lg border border-border" />
+}
+
+function NoModel({ model }: { model: HardwareModel }) {
+  return (
+    <div className="space-y-2">
+      <Still model={model} />
+      <p role="status" className="text-sm text-muted-foreground">
+        {model.still ? "The 3D view did not load. This is a picture of it." : "The 3D view did not load. The text above says what it shows."}
+      </p>
+    </div>
+  )
+}
+
 const KIND_LABEL = { board: "Boards", case: "Cases", scene: "In place" } as const
+
+const fileOf = (src: string) => (process.env.NODE_ENV === "development" ? src : mediaSrc(src))
 
 export default function HardwareModels({ models }: { models: HardwareModel[] }) {
   const [picked, setPicked] = useState(models[0].id)
@@ -20,7 +41,7 @@ export default function HardwareModels({ models }: { models: HardwareModel[] }) 
   const model = models.find((m) => m.id === picked) ?? models[0]
 
   const fromHash = useCallback(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
+    const id = fragmentId(window.location.hash)
     if (!models.some((m) => m.id === id)) return
     setPicked(id)
     setNear(true)
@@ -81,12 +102,13 @@ export default function HardwareModels({ models }: { models: HardwareModel[] }) 
       </div>
 
       {near ? (
-        <ModelCanvas src={mediaSrc(model.src)} name={model.name} dimensions={model.kind === "board"} />
+        <SectionErrorBoundary resetKey={model.id} fallback={<NoModel model={model} />}>
+          <ModelCanvas src={fileOf(model.src)} name={model.name} dimensions={model.kind === "board"} />
+        </SectionErrorBoundary>
       ) : model.still ? (
-        // eslint-disable-next-line @next/next/no-img-element -- served from the site itself beside the model, at one fixed size
-        <img src={mediaSrc(model.still, 1600)} alt={model.stillAlt ?? ""} width={1280} height={800} loading="lazy" className="h-auto w-full rounded-lg border border-border" />
+        <Still model={model} />
       ) : (
-        <div className="aspect-video w-full rounded-xl border border-border bg-card/30" aria-hidden="true" />
+        <div className="aspect-video w-full rounded-lg border border-border bg-muted/40" aria-hidden="true" />
       )}
 
       <noscript>
@@ -95,7 +117,7 @@ export default function HardwareModels({ models }: { models: HardwareModel[] }) 
             <li key={m.id} className="space-y-2">
               <p className="font-semibold">{m.name}</p>
               <p>{m.description}</p>
-              {m.still && <img src={mediaSrc(m.still, 1600)} alt={m.stillAlt ?? ""} width={1280} height={800} className="h-auto w-full rounded-lg border border-border" />}
+              <Still model={m} />
             </li>
           ))}
         </ul>

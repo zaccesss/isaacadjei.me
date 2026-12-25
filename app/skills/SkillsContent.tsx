@@ -3,6 +3,7 @@ import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 import { CHIP_CLASS } from "@/components/shared/lists/Tag"
 import PageHeader from "@/components/layout/PageHeader"
+import { BrandIcon } from "@/components/shared/media/BrandIcon"
 
 const TILE =
   "group flex flex-col items-center gap-2 px-1.5 py-3 w-[88px] rounded-xl border bg-card hover:border-primary/50 transition-colors duration-150"
@@ -11,15 +12,7 @@ function SkillCard({ skill }: { skill: Skill }) {
   const body = (
     <>
       {skill.icon ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={skill.icon}
-          alt=""
-          width={36}
-          height={36}
-          className="w-9 h-9 object-contain"
-          loading="lazy"
-        />
+        <BrandIcon src={skill.icon} size={36} className="w-9 h-9" />
       ) : (
         <div aria-hidden="true" className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
           {skill.name.slice(0, 2).toUpperCase()}

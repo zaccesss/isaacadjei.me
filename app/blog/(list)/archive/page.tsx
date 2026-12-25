@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
 import { feedAlternates } from "@/lib/content/feeds"
-import { Suspense } from "react"
 import BlogContent from "../BlogContent"
 import { getArchivedPosts, toCard } from "@/data/blog"
 
@@ -17,8 +16,6 @@ export const metadata: Metadata = sharePage({
 export default function BlogArchivePage() {
   const archived = getArchivedPosts().map(toCard)
   return (
-    <Suspense>
-      <BlogContent posts={archived} view="archive" archiveCount={archived.length} />
-    </Suspense>
+    <BlogContent posts={archived} view="archive" archiveCount={archived.length} />
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { fragmentId } from "@/lib/ui/address"
 import type { ChangeEntry } from "@/data/changelog/releases"
 import TimelineMarker from "./TimelineMarker"
 import { QuietRelease, Release } from "./Release"
@@ -22,7 +23,7 @@ export default function ChangelogList({ rows }: { rows: ChangeEntry[] }) {
   const { update } = query
   useEffect(() => {
     function visit() {
-      const id = decodeURIComponent(location.hash.slice(1))
+      const id = fragmentId(location.hash)
       if (!id || document.getElementById(id)) return
       if (rows.some((r) => r.version === id)) location.replace(`/changelog/${id}`)
       else if (/^\d{4}-(0[1-9]|1[0-2])$/.test(id)) update({ year: id.slice(0, 4), month: String(Number(id.slice(5))) }, { replace: true })

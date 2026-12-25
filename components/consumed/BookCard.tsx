@@ -18,7 +18,7 @@ export function BookCard({ book }: { book: BookEntry }) {
         <div className="space-y-0.5 flex-1 min-w-0">
           <Link
             href={subpageHref}
-            className="text-sm font-semibold text-foreground leading-snug hover:text-primary transition-colors line-clamp-2 block"
+            className="tap block text-sm font-semibold text-foreground leading-snug hover:text-primary transition-colors"
           >
             {book.title}
           </Link>
@@ -42,7 +42,7 @@ export function BookCard({ book }: { book: BookEntry }) {
             href={book.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+            className="tap inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             <ExternalLink className="h-3 w-3" />
             {book.link.includes("amazon") ? "Amazon" : "Free resource"}
@@ -50,7 +50,7 @@ export function BookCard({ book }: { book: BookEntry }) {
         )}
         <Link
           href={subpageHref}
-          className="ml-auto inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2"
+          className="tap ml-auto inline-flex items-center gap-1 text-xs text-primary hover:underline underline-offset-2"
         >
           <FileText className="h-3 w-3" />
           Notes

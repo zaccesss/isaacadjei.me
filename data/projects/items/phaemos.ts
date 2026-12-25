@@ -6,9 +6,9 @@ const _phaemos: Project = {
     id: "phaemos",
     title: "PHAEMOS: Predictive Maintenance Platform",
     description:
-      "An open industrial IoT platform that streams sensor readings from four microcontroller nodes, scores every reading with a calibrated Isolation Forest and turns sustained anomalies into alerts and maintenance tickets on a live dashboard.",
+      "An open platform that reads sensors on a machine, scores every reading against what is normal for it and turns a lasting change into an alert and a maintenance ticket.",
     longDescription:
-      "PHAEMOS (pronounced FAY-mos, from the Ancient Greek roots for \"to reveal\" and \"system or order\") is a predictive maintenance platform I am building from the hardware up. Sensor nodes report what a machine is doing, a FastAPI backend scores and stores every reading and a Next.js dashboard shows it live, so a machine that is drifting away from normal is caught before it breaks down. The tagline is reveal before failure.\n\nThe software runs end to end today: ingest, storage, anomaly scoring, alert rules, tickets, notifications and the dashboard, with a simulator that can inject faults such as a failing bearing standing in for real machines. Four nodes are planned (an ESP32 gateway with 11 sensors, an STM32 Black Pill running a vibration FFT at 100 Hz, an Arduino Nano and a Raspberry Pi Pico 2W). Their firmware is written and each has a carrier board that is designed and waiting to be made. The latest release, v2.9.0 on 22 December 2026, makes the software ready to launch apart from the hosted accounts it needs. Every release now publishes a signed backend container image.\n\nThe project lives in its own GitHub organisation as a monorepo. Each component folder (backend, frontend, firmware, hardware, the Rust edge gateway, the client tools, the infrastructure and the Discord worker) is published to its own read-only repository on every merge to main. Software is licensed under AGPL-3.0 and the hardware designs under the CERN Open Hardware Licence v2.",
+      "PHAEMOS (pronounced FAY-mos, from the Ancient Greek roots for \"to reveal\" and \"system or order\") is a predictive maintenance platform I am building from the hardware up. Sensor nodes report what a machine is doing, a FastAPI backend scores and stores every reading and a Next.js dashboard shows it live. A machine that drifts away from normal is caught before it breaks down. The tagline is reveal before failure.\n\nThe software runs end to end today, with a simulator standing in for real machines. The firmware for all four nodes is written. Each node has a carrier board that is designed and waiting to be made.",
     technologies: [
       "Python",
       "FastAPI",
@@ -45,27 +45,27 @@ const _phaemos: Project = {
     getInvolved: { discussions: true, roadmap: "https://github.com/orgs/phaemos/projects/1" },
     date: "2026",
     highlights: [
-      "End-to-end pipeline: nodes and a Rust store-and-forward gateway post readings to FastAPI, which scores, stores and streams each one to the dashboard over WebSocket",
-      "Three checks per machine: an Isolation Forest, a per-sensor baseline and a CUSUM change detector, all on one 0 to 1 scale where 0.7 is outside normal",
-      "A new model has to prove itself before it goes live: at most one false alert per machine per week on readings it never trained on and at least 60% of injected faults caught",
-      "Measured on simulated machines: 0.67 false alerts per machine-week on a healthy week, a 5 °C step caught 89% of the time within 30 minutes and a doubled vibration 94%",
-      "An alert needs a sustained spell (most of two minutes) and clears only after 30 calm minutes. A fault that comes and goes keeps one alert and one ticket",
-      "Operations built in: alert rules, maintenance windows, webhooks to Slack, Discord and Teams, email and SMS, an audit log and role-based access with two-factor sign-in plus Google, GitHub and Microsoft accounts",
-      "Monorepo split into eight published component repositories, with a Python SDK and fault-injecting simulator plus a Go CLI for load testing",
-      "Every release carries `phaemosctl` for six systems, the edge gateway and the Python client with build provenance, plus a signed backend image for amd64 and arm64",
+      "End to end: nodes and a Rust gateway that survives outages post readings to FastAPI, which scores, stores and streams each one to the dashboard",
+      "Three checks per machine on one scale from 0 to 1: an Isolation Forest, a baseline for each sensor and a change detector",
+      "A new model goes live only if it raises at most one false alert per machine per week and catches at least 60% of injected faults",
+      "Measured on simulated machines: 0.67 false alerts per machine-week, with a doubled vibration caught 94% of the time within 30 minutes",
+      "Alert rules, tickets, maintenance windows, an audit log and role-based access with two-factor sign-in",
+      "Signed releases, with a Python client, a Go command line tool and a simulator that injects faults",
     ],
     cover: "/images/projects/phaemos/cover-dashboard-light.webp",
     coverDark: "/images/projects/phaemos/cover-dashboard.webp",
+    coverFromTop: true,
     order: 3,
     status: "in-progress",
+    releaseRepos: [{ name: "PHAEMOS", repo: "phaemos/phaemos" }],
     links: [
-      { label: "PHAEMOS on GitHub", url: "https://github.com/phaemos" },
+      { label: "All the repositories", url: "https://github.com/phaemos" },
       { label: "Documentation", url: "https://github.com/phaemos/phaemos/tree/main/docs" },
       { label: "Milestones", url: "https://github.com/phaemos/phaemos/milestones" },
-      { label: "Releases", url: "https://github.com/phaemos/phaemos/releases" },
       { label: "Changelog", url: "https://github.com/phaemos/phaemos/blob/main/CHANGELOG.md" },
     ],
     sections: [
+      { type: "h2", text: "See it work" },
       {
         type: "clip",
         src: "/videos/projects/phaemos/tour.mp4",
@@ -85,7 +85,7 @@ const _phaemos: Project = {
       },
       {
         type: "diagram",
-        code: `flowchart LR
+        code: `flowchart TB
     subgraph NODES["Sensor nodes"]
         STM["STM32 Black Pill<br/>vibration FFT"]
         NANO["Arduino Nano<br/>auxiliary sensors"]
@@ -100,7 +100,7 @@ const _phaemos: Project = {
     EDGE -- "forwards in order" --> API
     API["FastAPI<br/>scoring, rules, tickets"]
     API --> DB[("PostgreSQL 19")]
-    API -. "rate limits and locks" .-> REDIS[("Redis 8")]
+    API -. "rate limits<br/>and locks" .-> REDIS[("Redis 8")]
     API -- "WebSocket" --> UI["Next.js dashboard"]
     API --> OUT["Webhooks, email<br/>and SMS"]`,
         caption: "From the sensor nodes through the edge gateway and the API to storage and the dashboard.",
@@ -108,6 +108,10 @@ const _phaemos: Project = {
       {
         type: "p",
         text: "The backend is FastAPI on Python 3.12 with PostgreSQL 19 behind it. Redis 8 holds the rate limit counters and the lock that lets one API worker run each liveness sweep, with a fallback to memory when Redis is down so a request is never blocked. WebSocket fan-out still lives inside the API process. The dashboard is Next.js 16 with Tailwind CSS. It receives live readings over WebSocket and falls back to polling the latest reading every 5 seconds.",
+      },
+      {
+        type: "p",
+        text: "It all lives in one monorepo. Each component folder (backend, frontend, firmware, hardware, the Rust edge gateway, the client tools, the infrastructure and the Discord worker) is published to its own read-only repository on every merge to main. The client tools are a Python SDK, a simulator that injects faults such as a failing bearing and a Go command line tool for load testing. The software is under AGPL-3.0 and the hardware designs are under the CERN Open Hardware Licence v2.",
       },
       { type: "h3", text: "Ingesting and scoring a reading" },
       {
@@ -198,7 +202,7 @@ const _phaemos: Project = {
         tone: "note",
         text: "Every figure here comes from simulated machines. The next step is training on readings from the real nodes once they are wired, which will show how far the simulator's idea of normal matches a real motor.",
       },
-      { type: "h2", text: "Hardware" },
+      { type: "h2", text: "The sensor nodes" },
       {
         type: "table",
         headers: ["Board", "Language", "Role"],
@@ -212,9 +216,9 @@ const _phaemos: Project = {
       },
       {
         type: "p",
-        text: "The vibration node reports the peak frequency rather than a raw g value, because bearing faults, imbalance and misalignment each show up at characteristic frequencies. My first FFT was a hand-written DFT, which is O(N squared). It now runs a self-contained radix-2 FFT on a 128-point buffer. A CMSIS-DSP path is in the code too but stays switched off until a build with it has been tested. Every node's circuit is simulated in Proteus first and the boards that get manufactured are laid out in KiCad.",
+        text: "The vibration node reports the peak frequency rather than a raw g value. Bearing faults, imbalance and misalignment each show up at a frequency of their own. My first FFT was a hand-written DFT, which is O(N squared). It now runs a self-contained radix-2 FFT on a 128-point buffer. A CMSIS-DSP path is in the code too but stays switched off until a build with it has been tested. Every node's circuit is simulated in Proteus first and the boards that get manufactured are laid out in KiCad.",
       },
-      { type: "h3", text: "The four boards" },
+      { type: "h2", text: "The four boards" },
       {
         type: "p",
         text: "Each node has its own carrier board, designed in KiCad and waiting to be made. Pick a board or a case below to turn it in 3D. The board models show the copper, the printed labels and the parts. Every node has a case design too.",
@@ -222,7 +226,7 @@ const _phaemos: Project = {
       {
         type: "callout",
         tone: "note",
-        text: "Every board here is revision one and has passed the manufacturer's design review. They are waiting to be made, with bench testing and the printed cases to follow, so small details may still change. The ESP32 node case is an early draft: it leaves extra room for the plug-in modules and needs a fit check against the real parts before it is printed.",
+        text: "Every board here is revision one and has passed the manufacturer's design review. They are waiting to be made, with bench testing and the printed cases to follow. Small details may still change. The ESP32 node case is an early draft: it leaves extra room for the plug-in modules and needs a fit check against the real parts before it is printed.",
       },
       {
         type: "models",
@@ -318,7 +322,7 @@ const _phaemos: Project = {
       { type: "h2", text: "The dashboard" },
       {
         type: "p",
-        text: "The latest redesign came from using the dashboard every day against the simulator. Live readings are drawn as one small chart per sensor with its own scale, unit and latest value, so pressure near 1000 hPa no longer flattens a 23 degree temperature. The anomaly score comes first with the 0.7 threshold and a 10-reading average drawn on it. Filters are single segmented controls and status, severity and priority show as a dot plus a word, so colour is never the only signal. The dashboard opens on the machine with the newest active alert.",
+        text: "The latest redesign came from using the dashboard every day against the simulator. Live readings are drawn as one small chart per sensor with its own scale, unit and latest value. Pressure near 1000 hPa no longer flattens a 23 degree temperature. The anomaly score comes first with the 0.7 threshold and a 10-reading average drawn on it. Filters are single segmented controls and status, severity and priority show as a dot plus a word. Colour is never the only signal. The dashboard opens on the machine with the newest active alert.",
       },
       {
         type: "clip",
@@ -329,9 +333,13 @@ const _phaemos: Project = {
       },
       {
         type: "p",
-        text: "The redesign also exposed two quiet bugs. The palette was missing shades such as surface-300 and every -400 step, so much of the text and many borders rendered with no colour, above all in the light theme. Separately, layout classes had been spelt the British way (items-centre, justify-centre, transition-colours), which Tailwind silently ignores, so alignment and transitions were lost on 16 components.",
+        text: "The redesign also exposed two quiet bugs. The palette was missing shades such as surface-300 and every -400 step. Much of the text and many borders rendered with no colour, above all in the light theme. Separately, layout classes had been spelt the British way (items-centre, justify-centre, transition-colours), which Tailwind silently ignores. Alignment and transitions were lost on 16 components.",
       },
       { type: "h2", text: "Security and operations" },
+      {
+        type: "p",
+        text: "The tools to run it day to day are built in: alert rules, maintenance windows, webhooks to Slack, Discord and Teams, email and SMS.",
+      },
       {
         type: "ul",
         items: [
@@ -355,13 +363,17 @@ const _phaemos: Project = {
       { type: "h2", text: "Recent releases" },
       {
         type: "table",
-        headers: ["Release", "What arrived"],
+        headers: ["Release", "Date", "What arrived"],
         rows: [
-          ["v2.7.0 (27 November 2026)", "A signed backend container image on every release for amd64 and arm64, with a software bill of materials and build provenance. CI runs in about half the time"],
-          ["v2.8.0 (14 December 2026)", "PostgreSQL 15 to 19, rehearsed on a stack holding 60,000 readings with every table unchanged. Three more views of every node board and dependency fixes for published advisories"],
-          ["v2.9.0 (22 December 2026)", "A hardening pass across the API, dashboard, edge gateway, clients and firmware. A rehearsal that deploys the whole production stack on any computer with Docker, scripts that check DNS and the live services, browser and accessibility tests for the dashboard, Redis 8 and Grafana 13"],
+          ["v2.7.0", "27 November 2026", "A signed backend container image on every release for amd64 and arm64, with a software bill of materials and build provenance. CI runs in about half the time"],
+          ["v2.8.0", "14 December 2026", "PostgreSQL 15 to 19, rehearsed on a stack holding 60,000 readings with every table unchanged. Three more views of every node board and dependency fixes for published advisories"],
+          ["v2.9.0", "22 December 2026", "A hardening pass across the API, dashboard, edge gateway, clients and firmware. A rehearsal that deploys the whole production stack on any computer with Docker, scripts that check DNS and the live services, browser and accessibility tests for the dashboard, Redis 8 and Grafana 13"],
         ],
-        caption: "The three releases since the page was last updated. The changelog in the repository has every change.",
+        caption: "The three newest releases. The changelog in the repository has every change.",
+      },
+      {
+        type: "p",
+        text: "Every release carries `phaemosctl` for six systems, the edge gateway and the Python client with build provenance, plus the signed backend image. With v2.9.0 the software is ready to launch apart from the hosted accounts it needs.",
       },
       { type: "h2", text: "What is next" },
       {
@@ -373,7 +385,7 @@ const _phaemos: Project = {
       {
         title: "Isolation Forest (Liu, Ting and Zhou, ICDM 2008)",
         url: "https://doi.org/10.1109/ICDM.2008.17",
-        note: "The original paper behind the anomaly model: anomalies are few and different, so they are isolated in fewer random splits.",
+        note: "The original paper behind the anomaly model: anomalies are few and different, which isolates them in fewer random splits.",
       },
       {
         title: "Isolation Forest, author's copy (PDF)",

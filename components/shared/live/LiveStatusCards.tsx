@@ -29,8 +29,7 @@ interface SpotifyData {
   progressMs?: number
   durationMs?: number
   device?: string | null
-  audioFeatures?: { energy: number; tempo: number; valence: number; danceability: number; loudness?: number } | null
-  beats?: number[] | null
+  tempo?: { bpm: number; energy: number | null } | null
   lastPlayed?: LastPlayed | null
 }
 
@@ -401,24 +400,22 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
   return (
     <div ref={rootRef} className="w-full max-w-md mx-auto space-y-3 text-left">
 
-      <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 flex items-center justify-between gap-4">
-        <div className="min-w-0">
+      <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="min-w-0 flex-1 basis-34">
           <p className="text-xs font-medium text-muted-foreground">
             Currently in {countryName(mac.countryCode)}
           </p>
-          <p className="text-2xl font-semibold font-mono tabular-nums leading-tight mt-1.5">
+          <p className="text-2xl font-semibold font-mono tabular-nums leading-tight whitespace-nowrap mt-1.5 max-sm:text-xl">
             {time || " "}
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">{tz || "local time"}</p>
         </div>
         {(mac.weatherEmoji || mac.weatherCondition || mac.tempC !== null) && (
-          <div className="text-right shrink-0">
-            <div className="flex items-center justify-end gap-1.5">
-              <span className="text-2xl leading-none">{mac.weatherEmoji}</span>
-              <span className="text-sm font-medium text-foreground/80">{mac.weatherCondition}</span>
-            </div>
+          <div className="grid max-w-full shrink-0 grid-cols-[auto_auto] items-center gap-x-1.5 gap-y-1">
+            <span className="text-2xl leading-none">{mac.weatherEmoji}</span>
+            <span className="text-sm font-medium text-foreground/80">{mac.weatherCondition}</span>
             {mac.tempC !== null && (
-              <p className="text-xs text-muted-foreground mt-1">{mac.tempC}°C</p>
+              <p className="col-start-2 text-xs text-muted-foreground sm:text-right">{mac.tempC}°C</p>
             )}
           </div>
         )}
@@ -437,7 +434,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Spotify profile"
-                className="relative text-muted-foreground hover:text-foreground transition-colors shrink-0 after:absolute after:-inset-1.5 after:content-['']"
+                className="tap text-muted-foreground hover:text-foreground transition-colors shrink-0"
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
@@ -461,16 +458,16 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                     target="_blank"
                     rel="noopener noreferrer"
                     title={spotify.track ?? undefined}
-                    className="font-semibold text-sm leading-tight hover:underline block truncate"
+                    className="font-semibold text-sm leading-tight hover:underline block truncate max-sm:line-clamp-3 max-sm:whitespace-normal"
                   >
                     {spotify.track}
                   </a>
                 ) : (
-                  <p title={spotify.track ?? undefined} className="font-semibold text-sm leading-tight truncate">
+                  <p title={spotify.track ?? undefined} className="font-semibold text-sm leading-tight truncate max-sm:line-clamp-3 max-sm:whitespace-normal">
                     {spotify.track}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground truncate mt-0.5">{spotify.artist}</p>
+                <p className="text-xs text-muted-foreground truncate mt-0.5 max-sm:line-clamp-2 max-sm:whitespace-normal">{spotify.artist}</p>
               </div>
               {spotify.paused && (
                 <span className="text-xs text-muted-foreground font-mono shrink-0">
@@ -490,25 +487,22 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               </div>
               <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
                 <span>{formatMs(liveProgressMs)}</span>
+                {spotify.tempo && <span title="The bars below move at this speed">{spotify.tempo.bpm} BPM</span>}
                 <span>{formatMs(spotify.durationMs ?? 0)}</span>
               </div>
             </div>
             <div className="relative overflow-hidden rounded-lg">
-              {spotify.albumArt && (() => {
-                const ld = spotify.audioFeatures?.loudness
-                const bgOpacity = ld != null
-                  ? Math.max(0.08, Math.min(0.28, 0.08 + 0.20 * ((ld + 25) / 25)))
-                  : 0.13
-                return (
-                  <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                    <img src={spotify.albumArt} alt="" className="w-full h-full object-cover blur-2xl scale-110" style={{ opacity: bgOpacity }} />
-                  </div>
-                )
-              })()}
+              {spotify.albumArt && (
+                <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                  <img src={spotify.albumArt} alt="" className="w-full h-full object-cover blur-2xl scale-110" style={{ opacity: spotify.tempo?.energy != null ? 0.08 + 0.16 * spotify.tempo.energy : 0.13 }} />
+                </div>
+              )}
               <div className="relative">
                 <SpotifyBars
                   playing={spotify.playing}
                   albumArt={spotify.albumArt}
+                  bpm={spotify.tempo?.bpm ?? null}
+                  energy={spotify.tempo?.energy ?? null}
                 />
               </div>
             </div>
@@ -525,7 +519,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Spotify profile"
-                className="relative text-muted-foreground hover:text-foreground transition-colors shrink-0 after:absolute after:-inset-1.5 after:content-['']"
+                className="tap text-muted-foreground hover:text-foreground transition-colors shrink-0"
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
@@ -547,8 +541,8 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-sm leading-tight truncate">{spotify.lastPlayed.track}</p>
-                <p className="text-xs text-muted-foreground truncate mt-0.5">{spotify.lastPlayed.artist}</p>
+                <p className="font-semibold text-sm leading-tight truncate max-sm:line-clamp-3 max-sm:whitespace-normal">{spotify.lastPlayed.track}</p>
+                <p className="text-xs text-muted-foreground truncate mt-0.5 max-sm:line-clamp-2 max-sm:whitespace-normal">{spotify.lastPlayed.artist}</p>
               </div>
             </div>
           </div>
@@ -568,7 +562,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Spotify profile"
-                  className="ml-auto relative text-muted-foreground hover:text-foreground transition-colors shrink-0 after:absolute after:-inset-1.5 after:content-['']"
+                  className="ml-auto tap text-muted-foreground hover:text-foreground transition-colors shrink-0"
                 >
                   <ExternalLink className="h-3 w-3" />
                 </a>
@@ -579,7 +573,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 items-start">
+      <div className="grid grid-cols-2 gap-3 items-start max-xs:grid-cols-1">
 
         <div className="rounded-2xl border border-border/60 bg-card shadow-xs p-4 space-y-3">
           <div className="flex items-center gap-2">
@@ -671,7 +665,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   <div className="flex items-start justify-between gap-2 pt-0.5">
                     <div className="min-w-0">
                       <p className="text-xs text-muted-foreground">Playing</p>
-                      <p className="text-xs font-medium truncate">{gamingPC.currentGame}</p>
+                      <p className="text-xs font-medium line-clamp-3 wrap-break-word">{gamingPC.currentGame}</p>
                     </div>
                     {gamingPC.gameImage && (
                       <img src={gamingPC.gameImage} alt={gamingPC.currentGame} className="h-10 w-10 rounded shrink-0 object-cover" />
@@ -682,7 +676,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   <div className="flex items-start justify-between gap-2 pt-0.5">
                     <div className="min-w-0">
                       <p className="text-xs text-muted-foreground">Last played</p>
-                      <p className="text-xs text-muted-foreground truncate">{gamingPC.lastGame}</p>
+                      <p className="text-xs text-muted-foreground line-clamp-3 wrap-break-word">{gamingPC.lastGame}</p>
                     </div>
                     {gamingPC.lastGameImage && (
                       <img src={gamingPC.lastGameImage} alt={gamingPC.lastGame} className="h-10 w-10 rounded shrink-0 object-cover" />
@@ -726,7 +720,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   <div className="flex items-start justify-between gap-2 pt-0.5">
                     <div className="min-w-0">
                       <p className="text-xs text-muted-foreground">{ps5Data.status}</p>
-                      <p className="text-xs font-medium truncate">{ps5Data.game}</p>
+                      <p className="text-xs font-medium line-clamp-3 wrap-break-word">{ps5Data.game}</p>
                     </div>
                     {ps5Data.gameImage && (
                       <img
@@ -743,7 +737,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                   <div className="flex items-start justify-between gap-2 pt-0.5">
                     <div className="min-w-0">
                       <p className="text-xs text-muted-foreground">Last played</p>
-                      <p className="text-xs text-muted-foreground truncate">{ps5Data.lastGame}</p>
+                      <p className="text-xs text-muted-foreground line-clamp-3 wrap-break-word">{ps5Data.lastGame}</p>
                     </div>
                     {ps5Data.lastGameImage && (
                       <img
@@ -761,14 +755,16 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
 
       </div>
 
-      <div className="rounded-2xl border border-border/60 bg-card shadow-xs py-3 px-4 flex items-center gap-2 text-sm">
+      <div className="rounded-2xl border border-border/60 bg-card shadow-xs py-3 px-4 flex items-center gap-2 max-sm:flex-wrap text-sm">
         <Github className="h-4 w-4 text-muted-foreground dark:text-muted-foreground shrink-0" />
         <span className="text-foreground/30 dark:text-foreground/25 select-none">|</span>
         <GitBranch className="h-3.5 w-3.5 text-muted-foreground dark:text-foreground/40 shrink-0" />
         {github.repo ? (
           <>
             <span className="text-xs text-muted-foreground">pushed</span>
-            <span className="text-xs font-medium text-foreground/80 truncate">{github.repo}</span>
+            <span className="text-xs font-medium text-foreground/80 truncate max-sm:order-last max-sm:basis-full max-sm:wrap-break-word max-sm:whitespace-normal">
+              {github.repo.split("/").map((part, i) => <span key={i}>{i > 0 && <>/<wbr /></>}{part}</span>)}
+            </span>
             <div className="flex items-center gap-1.5 shrink-0 ml-auto">
               <span className="text-xs text-muted-foreground">{github.relativeTime}</span>
               <span className="text-foreground/20 dark:text-foreground/15 select-none">|</span>
@@ -777,7 +773,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="tap text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
@@ -791,7 +787,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="ml-auto relative text-muted-foreground hover:text-foreground transition-colors shrink-0 after:absolute after:-inset-1.5 after:content-['']"
+              className="ml-auto tap text-muted-foreground hover:text-foreground transition-colors shrink-0"
             >
               <ExternalLink className="h-3 w-3" />
             </a>
@@ -822,7 +818,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord profile"
-                className="ml-auto relative text-muted-foreground hover:text-foreground transition-colors shrink-0 after:absolute after:-inset-1.5 after:content-['']"
+                className="ml-auto tap text-muted-foreground hover:text-foreground transition-colors shrink-0"
               >
                 <ExternalLink className="h-3 w-3" />
               </a>
@@ -857,12 +853,12 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
                             {activity.verb ?? (activity.type === 2 ? "Listening" : activity.type === 3 ? "Watching" : "Playing")}
                           </span>
                         </div>
-                        <p className="text-xs font-medium truncate">{activity.name}</p>
+                        <p className="text-xs font-medium truncate max-sm:line-clamp-3 max-sm:whitespace-normal">{activity.name}</p>
                         {activity.details && (
-                          <p className="text-xs text-muted-foreground truncate">{activity.details}</p>
+                          <p className="text-xs text-muted-foreground truncate max-sm:line-clamp-2 max-sm:whitespace-normal">{activity.details}</p>
                         )}
                         {activity.state && (
-                          <p className="text-xs text-muted-foreground truncate">{activity.state}</p>
+                          <p className="text-xs text-muted-foreground truncate max-sm:line-clamp-2 max-sm:whitespace-normal">{activity.state}</p>
                         )}
                       </div>
                     </div>
@@ -871,7 +867,7 @@ export default function LiveStatusCards({ alwaysShowDiscord = false }: { alwaysS
               </div>
             )}
             {!offline && richActivities.length === 0 && customStatus?.state && (
-              <p className="text-xs text-muted-foreground truncate">{customStatus.state}</p>
+              <p className="text-xs text-muted-foreground truncate max-sm:line-clamp-3 max-sm:whitespace-normal">{customStatus.state}</p>
             )}
             {offline && alwaysShowDiscord && (
               <p className="text-xs text-muted-foreground">

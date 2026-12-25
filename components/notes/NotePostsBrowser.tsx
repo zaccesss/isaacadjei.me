@@ -1,5 +1,5 @@
 "use client"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight } from "lucide-react"
 import Tag from "@/components/shared/lists/Tag"
 import { relevanceScore } from "@/lib/content/search"
@@ -82,7 +82,7 @@ export default function NotePostsBrowser({ notes }: { notes: NotePostCard[] }) {
                       {formatNoteDate(note.date)}
                     </time>
                     <h3 className="font-semibold group-hover:text-primary transition-colors">{note.title}</h3>
-                    <p className="text-sm text-muted-foreground">{note.description}</p>
+                    <p className="max-w-[80ch] text-sm text-muted-foreground">{note.description}</p>
                     {note.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {note.tags.map((t) => <Tag key={t}>{t}</Tag>)}

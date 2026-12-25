@@ -11,6 +11,10 @@ import { placeOnMonths, type Milestone } from "@/lib/stats/stats-milestone-place
 
 export type RecordKey = "streak" | "codingDay" | "githubWeek" | "gamingSession" | "playsDay"
 
+function Figure({ value, unit }: { value: number; unit: string }) {
+  return <span className="max-sm:block max-sm:leading-6">{value.toLocaleString("en-GB")}<span className="max-sm:text-sm max-sm:font-medium"> {unit}</span></span>
+}
+
 function Sub({ children }: { children: string }) {
   return <span className="block mt-0.5 text-xs font-normal text-muted-foreground">{children}</span>
 }
@@ -18,18 +22,18 @@ function Sub({ children }: { children: string }) {
 export function RecordsRow({ s, show }: { s: PublicStats; show: RecordKey[] }) {
   const r = s.records
   const longest = s.gaming.longest[0]
-  const cards: { key: RecordKey; label: string; value: number; suffix: string; sub: string }[] = []
+  const cards: { key: RecordKey; label: string; value: number; unit: string; sub: string }[] = []
   for (const k of show) {
     if (k === "streak" && r?.longestStreak && r.longestStreak.days >= 2)
-      cards.push({ key: k, label: "Longest coding streak", value: r.longestStreak.days, suffix: " days", sub: `ending ${dayName(r.longestStreak.end)}` })
+      cards.push({ key: k, label: "Longest coding streak", value: r.longestStreak.days, unit: "days", sub: `ending ${dayName(r.longestStreak.end)}` })
     if (k === "codingDay" && r?.biggestDay && r.biggestDay.hours >= 1)
-      cards.push({ key: k, label: "Biggest coding day", value: r.biggestDay.hours, suffix: " h", sub: dayName(r.biggestDay.date) })
+      cards.push({ key: k, label: "Biggest coding day", value: r.biggestDay.hours, unit: "h", sub: dayName(r.biggestDay.date) })
     if (k === "githubWeek" && r?.githubWeek && r.githubWeek.count >= 5)
-      cards.push({ key: k, label: "Busiest GitHub week", value: r.githubWeek.count, suffix: " contributions", sub: `week of ${dayName(r.githubWeek.week)}` })
+      cards.push({ key: k, label: "Busiest GitHub week", value: r.githubWeek.count, unit: "contributions", sub: `week of ${dayName(r.githubWeek.week)}` })
     if (k === "gamingSession" && longest && longest.minutes >= 30)
-      cards.push({ key: k, label: "Longest gaming session", value: Math.round((longest.minutes / 60) * 10) / 10, suffix: " h", sub: `${longest.game}, ${dayName(longest.date)}` })
+      cards.push({ key: k, label: "Longest gaming session", value: Math.round((longest.minutes / 60) * 10) / 10, unit: "h", sub: `${longest.game}, ${dayName(longest.date)}` })
     if (k === "playsDay" && r?.playsDay && r.playsDay.count >= 20)
-      cards.push({ key: k, label: "Most plays in a day", value: r.playsDay.count, suffix: " plays", sub: dayName(r.playsDay.date) })
+      cards.push({ key: k, label: "Most plays in a day", value: r.playsDay.count, unit: "plays", sub: dayName(r.playsDay.date) })
   }
   if (cards.length === 0) return null
   return (
@@ -37,7 +41,7 @@ export function RecordsRow({ s, show }: { s: PublicStats; show: RecordKey[] }) {
       <h2 className="text-lg font-semibold">Records and streaks</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {cards.map((c) => (
-          <StatCard key={c.key} label={c.label} value={<>{`${c.value.toLocaleString("en-GB")}${c.suffix ?? ""}`}<Sub>{c.sub}</Sub></>} />
+          <StatCard key={c.key} label={c.label} value={<><Figure value={c.value} unit={c.unit} /><Sub>{c.sub}</Sub></>} />
         ))}
       </div>
     </section>

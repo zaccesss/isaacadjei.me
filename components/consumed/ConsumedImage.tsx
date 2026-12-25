@@ -50,19 +50,21 @@ export function ConsumedImage({
   )
 }
 
+const TILE_NAME = "hidden text-xs font-medium text-muted-foreground @[7.5rem]:block"
+
 function FallbackTile({ kind, sourceUrl, alt }: { kind: Kind; sourceUrl?: string; alt: string }) {
   const Icon = kind === "cover" ? BookOpen : kind === "thumb" ? Tv2 : Headphones
   return (
-    <div role="img" aria-label={alt} className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center">
+    <div role="img" aria-label={alt} className="@container absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center">
       {sourceUrl ? (
         <>
           <SiteIcon url={sourceUrl} size={32} />
-          <span className="text-xs font-medium text-muted-foreground break-all">{siteHost(sourceUrl)}</span>
+          <span className={cn(TILE_NAME, "break-all")}>{siteHost(sourceUrl)}</span>
         </>
       ) : (
         <>
           <Icon className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
-          <span className="text-xs font-medium text-muted-foreground line-clamp-3">{alt}</span>
+          <span className={TILE_NAME}><span className="line-clamp-3">{alt}</span></span>
         </>
       )}
     </div>

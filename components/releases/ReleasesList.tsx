@@ -1,5 +1,5 @@
 "use client"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
 import { Pagination } from "@/components/shared/lists/Pagination"
 import { useDatedQuery } from "@/components/shared/lists/useDatedQuery"

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight, Download, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 

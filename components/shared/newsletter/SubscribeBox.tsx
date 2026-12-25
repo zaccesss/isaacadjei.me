@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import NewsletterForm from "@/components/shared/newsletter/NewsletterForm"
 
 export default function SubscribeBox({ id }: { id?: string }) {

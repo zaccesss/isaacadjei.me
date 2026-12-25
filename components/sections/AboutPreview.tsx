@@ -13,8 +13,8 @@ export default function AboutPreview() {
         </p>
         <p>
           My late father was a mechanical engineer. His words, &ldquo;Always strive to make things better&rdquo;, still guide
-          what I build. Much of it is about accessibility, such as Zacess, a free reader that turns documents and web pages
-          into notes in your own reading profile.
+          what I build. Much of it is about accessibility, such as Zacess, a free app that turns documents, photos and web
+          pages into clear text in your own reading profile.
         </p>
       </div>
       <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">

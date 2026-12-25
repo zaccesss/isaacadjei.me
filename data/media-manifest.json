@@ -187,6 +187,12 @@
   "w": 1200,
   "ht": 800
  },
+ "/images/blog/covers/ada-lovelace-first-program.webp": {
+  "h": "08e50eabb7",
+  "t": "img",
+  "w": 1200,
+  "ht": 800
+ },
  "/images/blog/covers/alerts-that-do-not-cry-wolf-shot-dark.webp": {
   "h": "d0ff0b0c06",
   "t": "img",
@@ -1117,11 +1123,17 @@
   "w": 1224,
   "ht": 789
  },
- "/images/projects/cnc-control/cover.webp": {
-  "h": "83e9ab1946",
+ "/images/projects/cnc-control/circuit.webp": {
+  "h": "db48b5ee54",
   "t": "img",
-  "w": 1600,
-  "ht": 1000
+  "w": 1300,
+  "ht": 819
+ },
+ "/images/projects/cnc-control/cover-v2.webp": {
+  "h": "d55eb8bf4b",
+  "t": "img",
+  "w": 1496,
+  "ht": 935
  },
  "/images/projects/cnc-control/lcd.webp": {
   "h": "07a30b4ced",
@@ -1129,11 +1141,11 @@
   "w": 657,
   "ht": 530
  },
- "/images/projects/cnc-control/main.webp": {
-  "h": "6acd7fbba8",
+ "/images/projects/cnc-control/main-v2.webp": {
+  "h": "7c90b8ddf5",
   "t": "img",
   "w": 1290,
-  "ht": 774
+  "ht": 722
  },
  "/images/projects/cnc-control/safety-test.webp": {
   "h": "2f2812a6f6",
@@ -1141,11 +1153,17 @@
   "w": 1920,
   "ht": 1044
  },
- "/images/projects/dev-environment/cover.webp": {
-  "h": "fb10505794",
+ "/images/projects/dev-environment/cover-dark-v2.webp": {
+  "h": "3cf53f9dba",
   "t": "img",
-  "w": 1600,
-  "ht": 1000
+  "w": 1920,
+  "ht": 1200
+ },
+ "/images/projects/dev-environment/cover-v2.webp": {
+  "h": "2fd4d3c416",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
  },
  "/images/projects/dev-environment/editors/eclipse-deep-contrast-light.webp": {
   "h": "bf67c0cd0c",
@@ -1176,6 +1194,18 @@
   "t": "img",
   "w": 1600,
   "ht": 884
+ },
+ "/images/projects/dev-environment/setup/build-failing-dark.webp": {
+  "h": "eb156bfa6c",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
+ },
+ "/images/projects/dev-environment/setup/whole-setup-dark.webp": {
+  "h": "bed8168394",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
  },
  "/images/projects/dev-environment/themes/tmux-cream-v2.webp": {
   "h": "ec91637cb7",
@@ -1237,6 +1267,18 @@
   "w": 1248,
   "ht": 720
  },
+ "/images/projects/footprints/cover-dark.webp": {
+  "h": "db08890ea5",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
+ },
+ "/images/projects/footprints/cover.webp": {
+  "h": "eba56ebcb9",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
+ },
  "/images/projects/footprints/demo.webp": {
   "h": "c662cc86cc",
   "t": "img",
@@ -1291,137 +1333,125 @@
   "w": 1600,
   "ht": 1000
  },
- "/images/projects/goods-lift/lcd.webp": {
-  "h": "4e570faa92",
-  "t": "img",
-  "w": 848,
-  "ht": 1246
- },
  "/images/projects/goods-lift/main.webp": {
   "h": "d423e09dbb",
   "t": "img",
   "w": 557,
   "ht": 627
  },
- "/images/projects/isaacadjei-me/about-light.webp": {
-  "h": "7ac6aa0129",
+ "/images/projects/isaacadjei-me/about-light-v2.webp": {
+  "h": "fe51c03ac9",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/blog-light.webp": {
-  "h": "1aaf4f7ca1",
+ "/images/projects/isaacadjei-me/blog-light-v2.webp": {
+  "h": "a1311b6acb",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/colophon-dark.webp": {
-  "h": "8e3db3e4aa",
+ "/images/projects/isaacadjei-me/colophon-dark-v2.webp": {
+  "h": "a849e10e43",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/consumed-light.webp": {
-  "h": "d0be2dcdff",
+ "/images/projects/isaacadjei-me/consumed-light-v2.webp": {
+  "h": "9a64d9b4b9",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/cover.webp": {
-  "h": "9c33637014",
-  "t": "img",
-  "w": 1600,
-  "ht": 1000
- },
- "/images/projects/isaacadjei-me/experience-dark.webp": {
-  "h": "35038059a5",
+ "/images/projects/isaacadjei-me/experience-dark-v2.webp": {
+  "h": "aecbc3eef8",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/guestbook-dark.webp": {
-  "h": "a8c47ccc2c",
+ "/images/projects/isaacadjei-me/guestbook-dark-v2.webp": {
+  "h": "c9d78201b9",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/home-dark.webp": {
-  "h": "a129bf625c",
+ "/images/projects/isaacadjei-me/home-dark-v2.webp": {
+  "h": "d4cbb78aa3",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/home-light.webp": {
-  "h": "9a38955c31",
+ "/images/projects/isaacadjei-me/home-light-v2.webp": {
+  "h": "9db83bda12",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/lab-dark.webp": {
-  "h": "ceb555a00f",
+ "/images/projects/isaacadjei-me/lab-dark-v2.webp": {
+  "h": "028a589ec8",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/links-light.webp": {
-  "h": "c39523c0ee",
+ "/images/projects/isaacadjei-me/links-light-v2.webp": {
+  "h": "77c0f7134b",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/now-light.webp": {
-  "h": "f78e2892a1",
+ "/images/projects/isaacadjei-me/now-light-v2.webp": {
+  "h": "07d756550c",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/projects-audio-amplifier-dark.webp": {
-  "h": "8e8268f389",
+ "/images/projects/isaacadjei-me/projects-audio-amplifier-dark-v2.webp": {
+  "h": "29ddd450a9",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/projects-light.webp": {
-  "h": "e024b834e2",
+ "/images/projects/isaacadjei-me/projects-light-v2.webp": {
+  "h": "24e47a9fe1",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/search-dark.webp": {
-  "h": "6ae1def4dd",
+ "/images/projects/isaacadjei-me/search-dark-v2.webp": {
+  "h": "844b107914",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/stats-light.webp": {
-  "h": "83881966b8",
+ "/images/projects/isaacadjei-me/stats-light-v2.webp": {
+  "h": "f5fad103cd",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/til-dark.webp": {
-  "h": "07acbd8463",
+ "/images/projects/isaacadjei-me/til-dark-v2.webp": {
+  "h": "547e4f1446",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/isaacadjei-me/uses-light.webp": {
-  "h": "40abde7849",
+ "/images/projects/isaacadjei-me/uses-light-v2.webp": {
+  "h": "30509f3c39",
   "t": "img",
   "w": 1920,
   "ht": 1200
  },
- "/images/projects/led-cube/build-layer.webp": {
-  "h": "eb42bee85d",
+ "/images/projects/led-cube/build-layer-v2.webp": {
+  "h": "b12956efe4",
   "t": "img",
   "w": 708,
-  "ht": 1536
+  "ht": 398
  },
- "/images/projects/led-cube/build-lit.webp": {
-  "h": "77f7d8d7df",
+ "/images/projects/led-cube/build-lit-v2.webp": {
+  "h": "9fbb86392d",
   "t": "img",
   "w": 708,
-  "ht": 1536
+  "ht": 400
  },
  "/images/projects/led-cube/cover-enclosure.webp": {
   "h": "3beb4ee4f2",
@@ -1441,11 +1471,11 @@
   "w": 1080,
   "ht": 1920
  },
- "/images/projects/led-cube/frame-angle.webp": {
-  "h": "b8ec55bfde",
+ "/images/projects/led-cube/frame-angle-v2.webp": {
+  "h": "69ce6ad153",
   "t": "img",
   "w": 708,
-  "ht": 1536
+  "ht": 400
  },
  "/images/projects/led-cube/internals-1.webp": {
   "h": "ef9a3d322d",
@@ -1809,11 +1839,29 @@
   "w": 1919,
   "ht": 994
  },
+ "/images/projects/zacess/app-dark-v2.webp": {
+  "h": "195d1c1be9",
+  "t": "img",
+  "w": 2560,
+  "ht": 1600
+ },
  "/images/projects/zacess/app-dark.webp": {
   "h": "d239ed4d5c",
   "t": "img",
   "w": 1280,
   "ht": 800
+ },
+ "/images/projects/zacess/app-home.webp": {
+  "h": "076693b3a8",
+  "t": "img",
+  "w": 2560,
+  "ht": 1600
+ },
+ "/images/projects/zacess/app-light-v2.webp": {
+  "h": "57af1334d8",
+  "t": "img",
+  "w": 2560,
+  "ht": 1600
  },
  "/images/projects/zacess/app-light.webp": {
   "h": "26f78c78cf",
@@ -1821,11 +1869,35 @@
   "w": 1280,
   "ht": 800
  },
+ "/images/projects/zacess/capture.webp": {
+  "h": "169d997bbf",
+  "t": "img",
+  "w": 2560,
+  "ht": 1600
+ },
+ "/images/projects/zacess/contrast/report.webp": {
+  "h": "88316f40d0",
+  "t": "img",
+  "w": 2272,
+  "ht": 1222
+ },
+ "/images/projects/zacess/cover-dark-v3.webp": {
+  "h": "ab50e717f8",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
+ },
  "/images/projects/zacess/cover-dark.webp": {
   "h": "d44231c09f",
   "t": "img",
   "w": 1200,
   "ht": 630
+ },
+ "/images/projects/zacess/cover-v3.webp": {
+  "h": "07324d9215",
+  "t": "img",
+  "w": 1920,
+  "ht": 1200
  },
  "/images/projects/zacess/cover.webp": {
   "h": "e981bf06b0",
@@ -1833,65 +1905,71 @@
   "w": 1200,
   "ht": 630
  },
- "/images/projects/zacess/games/learn-to-code-v2.webp": {
-  "h": "69442eff0e",
+ "/images/projects/zacess/games/learn-to-code-v3.webp": {
+  "h": "1d9d08348e",
   "t": "img",
-  "w": 1736,
-  "ht": 1136
+  "w": 1910,
+  "ht": 1250
  },
- "/images/projects/zacess/games/menu.webp": {
-  "h": "35ab324e86",
+ "/images/projects/zacess/games/menu-v2.webp": {
+  "h": "21978923f8",
   "t": "img",
-  "w": 1736,
-  "ht": 1136
+  "w": 1910,
+  "ht": 1250
  },
- "/images/projects/zacess/links-list.webp": {
-  "h": "0338397884",
+ "/images/projects/zacess/links-list-v2.webp": {
+  "h": "3ca83d348d",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 2560,
+  "ht": 1600
  },
- "/images/projects/zacess/phone.webp": {
-  "h": "cf394a664a",
+ "/images/projects/zacess/phone-v2.webp": {
+  "h": "b350c8a752",
   "t": "img",
   "w": 780,
   "ht": 1688
  },
- "/images/projects/zacess/reading-profile.webp": {
-  "h": "d4b1f462d2",
+ "/images/projects/zacess/reading-profile-v2.webp": {
+  "h": "ffb1357749",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 2560,
+  "ht": 1600
  },
- "/images/projects/zacess/scan-doubtful.webp": {
-  "h": "95d35535f7",
+ "/images/projects/zacess/scan-doubtful-v2.webp": {
+  "h": "602af962e6",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 2560,
+  "ht": 1600
  },
- "/images/projects/zacess/scenes/koi-pond-v2.webp": {
-  "h": "b458481812",
+ "/images/projects/zacess/scenes/koi-pond-v3.webp": {
+  "h": "2c621b92d3",
   "t": "img",
-  "w": 1867,
-  "ht": 1243
+  "w": 1869,
+  "ht": 1244
  },
- "/images/projects/zacess/scenes/watch-pass-v2.webp": {
-  "h": "84f41188d4",
+ "/images/projects/zacess/scenes/watch-pass-v3.webp": {
+  "h": "3c02e9a5b5",
   "t": "img",
-  "w": 1867,
-  "ht": 1243
+  "w": 1869,
+  "ht": 1244
  },
- "/images/projects/zacess/site-home.webp": {
-  "h": "acf93fb7e9",
+ "/images/projects/zacess/site-home-v2.webp": {
+  "h": "161c1713ed",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 2560,
+  "ht": 1600
  },
- "/images/projects/zacess/site-how-it-works.webp": {
-  "h": "8ff5f8df32",
+ "/images/projects/zacess/site-studio.webp": {
+  "h": "8cd0e47ce9",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 2560,
+  "ht": 1600
+ },
+ "/images/projects/zacess/themes/ten-themes-v2.webp": {
+  "h": "66164f0fcc",
+  "t": "img",
+  "w": 2396,
+  "ht": 2439
  },
  "/images/projects/zacess/themes/ten-themes.webp": {
   "h": "3b32ba3d10",
@@ -2177,95 +2255,75 @@
   "w": 1400,
   "ht": 980
  },
- "/videos/projects/isaacadjei-me/command.mp4": {
-  "h": "d459be3e30",
+ "/videos/projects/isaacadjei-me/command-v2.mp4": {
+  "h": "b1c609a3c4",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/command.webp": {
-  "h": "9e62020081",
+ "/videos/projects/isaacadjei-me/command-v2.webp": {
+  "h": "0ca8d0cb50",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
- "/videos/projects/isaacadjei-me/lab-dark.mp4": {
-  "h": "e9126e5ef4",
+ "/videos/projects/isaacadjei-me/lab-v2.mp4": {
+  "h": "cc731b7aaa",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/lab-dark.webp": {
-  "h": "11688d3d59",
+ "/videos/projects/isaacadjei-me/lab-v2.webp": {
+  "h": "5da4e61d37",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
- "/videos/projects/isaacadjei-me/lab.mp4": {
-  "h": "fa45a62cf2",
+ "/videos/projects/isaacadjei-me/live-v2.mp4": {
+  "h": "2132f25ddc",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/lab.webp": {
-  "h": "bb64bce879",
+ "/videos/projects/isaacadjei-me/live-v2.webp": {
+  "h": "c0dc749006",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
- "/videos/projects/isaacadjei-me/live-dark.mp4": {
-  "h": "f55089713d",
+ "/videos/projects/isaacadjei-me/projects-v2.mp4": {
+  "h": "457013ba4d",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/live-dark.webp": {
-  "h": "f7ba0bf211",
+ "/videos/projects/isaacadjei-me/projects-v2.webp": {
+  "h": "d4c8ca84b2",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
- "/videos/projects/isaacadjei-me/live.mp4": {
-  "h": "4c2ce26f11",
+ "/videos/projects/isaacadjei-me/theme-v2.mp4": {
+  "h": "78066dbe0b",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/live.webp": {
-  "h": "66b67d76b3",
+ "/videos/projects/isaacadjei-me/theme-v2.webp": {
+  "h": "b6f94fc96b",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
- "/videos/projects/isaacadjei-me/projects.mp4": {
-  "h": "d1c4f48e88",
+ "/videos/projects/isaacadjei-me/tour-v2.mp4": {
+  "h": "e82e6bde45",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/projects.webp": {
-  "h": "8dbe60c0ca",
+ "/videos/projects/isaacadjei-me/tour-v2.webp": {
+  "h": "45030ab7af",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
- "/videos/projects/isaacadjei-me/theme.mp4": {
-  "h": "017d679428",
+ "/videos/projects/isaacadjei-me/writing-v2.mp4": {
+  "h": "cb91c6005c",
   "t": "file"
  },
- "/videos/projects/isaacadjei-me/theme.webp": {
-  "h": "50e7d1b8d1",
+ "/videos/projects/isaacadjei-me/writing-v2.webp": {
+  "h": "af8bf8446a",
   "t": "img",
-  "w": 1280,
-  "ht": 800
- },
- "/videos/projects/isaacadjei-me/tour.mp4": {
-  "h": "5dd73f096c",
-  "t": "file"
- },
- "/videos/projects/isaacadjei-me/tour.webp": {
-  "h": "a0a8e22c1b",
-  "t": "img",
-  "w": 1280,
-  "ht": 800
- },
- "/videos/projects/isaacadjei-me/writing.mp4": {
-  "h": "869803fb4c",
-  "t": "file"
- },
- "/videos/projects/isaacadjei-me/writing.webp": {
-  "h": "5fef60d961",
-  "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
  },
  "/videos/projects/led-cube/demo.mp4": {
   "h": "da1451d31c",
@@ -2417,6 +2475,26 @@
   "w": 1280,
   "ht": 800
  },
+ "/videos/projects/zacess/capture-v2.mp4": {
+  "h": "e7439a7f82",
+  "t": "file"
+ },
+ "/videos/projects/zacess/capture-v2.webp": {
+  "h": "f0895a1772",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
+ },
+ "/videos/projects/zacess/links-export-v2.mp4": {
+  "h": "74ca77c0a8",
+  "t": "file"
+ },
+ "/videos/projects/zacess/links-export-v2.webp": {
+  "h": "f5c2bff517",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
+ },
  "/videos/projects/zacess/links-export.mp4": {
   "h": "73d80555f4",
   "t": "file"
@@ -2426,6 +2504,16 @@
   "t": "img",
   "w": 1280,
   "ht": 800
+ },
+ "/videos/projects/zacess/open-v2.mp4": {
+  "h": "05a688af94",
+  "t": "file"
+ },
+ "/videos/projects/zacess/open-v2.webp": {
+  "h": "1be1dada21",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
  },
  "/videos/projects/zacess/open.mp4": {
   "h": "81774e2ae7",
@@ -2437,6 +2525,16 @@
   "w": 1280,
   "ht": 800
  },
+ "/videos/projects/zacess/phone-v2.mp4": {
+  "h": "7c76b59721",
+  "t": "file"
+ },
+ "/videos/projects/zacess/phone-v2.webp": {
+  "h": "231563739c",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
+ },
  "/videos/projects/zacess/phone.mp4": {
   "h": "3fa35f4802",
   "t": "file"
@@ -2446,6 +2544,16 @@
   "t": "img",
   "w": 1280,
   "ht": 800
+ },
+ "/videos/projects/zacess/profile-v2.mp4": {
+  "h": "07331b9fea",
+  "t": "file"
+ },
+ "/videos/projects/zacess/profile-v2.webp": {
+  "h": "d61e2c1f48",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
  },
  "/videos/projects/zacess/profile.mp4": {
   "h": "1482509cb3",
@@ -2457,6 +2565,16 @@
   "w": 1280,
   "ht": 800
  },
+ "/videos/projects/zacess/read-aloud-v2.mp4": {
+  "h": "4d047cc68f",
+  "t": "file"
+ },
+ "/videos/projects/zacess/read-aloud-v2.webp": {
+  "h": "ae8239fffb",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
+ },
  "/videos/projects/zacess/read-aloud.mp4": {
   "h": "4c31402b1e",
   "t": "file"
@@ -2466,6 +2584,16 @@
   "t": "img",
   "w": 1280,
   "ht": 800
+ },
+ "/videos/projects/zacess/scan-v2.mp4": {
+  "h": "0fa5645dfe",
+  "t": "file"
+ },
+ "/videos/projects/zacess/scan-v2.webp": {
+  "h": "52ba1621b3",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
  },
  "/videos/projects/zacess/scan.mp4": {
   "h": "cff7eb668e",
@@ -2477,15 +2605,25 @@
   "w": 1280,
   "ht": 800
  },
- "/videos/projects/zacess/site-tour.mp4": {
-  "h": "09dfb62598",
+ "/videos/projects/zacess/site-tour-v2.mp4": {
+  "h": "86637d6e2a",
   "t": "file"
  },
- "/videos/projects/zacess/site-tour.webp": {
-  "h": "54625acda9",
+ "/videos/projects/zacess/site-tour-v2.webp": {
+  "h": "d3f89b41a5",
   "t": "img",
-  "w": 1280,
-  "ht": 800
+  "w": 1600,
+  "ht": 1000
+ },
+ "/videos/projects/zacess/themes-v2.mp4": {
+  "h": "7849efad97",
+  "t": "file"
+ },
+ "/videos/projects/zacess/themes-v2.webp": {
+  "h": "96b715a976",
+  "t": "img",
+  "w": 1600,
+  "ht": 1000
  },
  "/videos/projects/zacess/themes.mp4": {
   "h": "3cdc6b0c95",

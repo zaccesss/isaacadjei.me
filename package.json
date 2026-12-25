@@ -1,6 +1,6 @@
 {
   "name": "isaacadjei.me",
-  "version": "2.142.2",
+  "version": "2.143.0",
   "private": true,
   "description": "Source of isaacadjei.me: the pages, components and content of my portfolio site",
   "homepage": "https://isaacadjei.me",
@@ -31,6 +31,7 @@
     "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
     "@visx/wordcloud": "^4.0.0",
+    "avr8js": "^0.21.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "cmdk": "^1.0.0",
@@ -63,7 +64,6 @@
     "chokidar": "^4.0.3",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",
-    "html-to-docx": "^1.8.0",
     "image-size": "^2.3.0",
     "postcss": "^8.5.34",
     "prettier": "^3.10.2",

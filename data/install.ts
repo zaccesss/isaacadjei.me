@@ -30,6 +30,7 @@ export const installTools: InstallTool[] = [
       { name: "Zed", url: "https://zed.dev/extensions?query=zacess", note: "Open Extensions and search for Zacess." },
       { name: "Neovim", short: "lazy.nvim", shell: false, command: '{ "zacesshq/zacess.nvim", lazy = false, priority = 1000 }', url: "https://github.com/zacesshq/zacess.nvim", note: "Add the plugin to lazy.nvim." },
       { name: "Obsidian", url: "https://community.obsidian.md/themes/zacess", note: "Settings, Appearance, Themes, Manage, then search for Zacess." },
+      { name: "npm", command: "npm install zacess-tokens", url: "https://www.npmjs.com/package/zacess-tokens", note: "The same colours for a web project, as design tokens, CSS and JavaScript." },
       { name: "Chrome Web Store", url: "https://chromewebstore.google.com/search/zacess" },
       { name: "Firefox Add-ons", url: "https://addons.mozilla.org/firefox/search/?q=zacess&type=statictheme" },
     ],
@@ -47,6 +48,17 @@ export const installTools: InstallTool[] = [
       { name: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/afbflpkolnhidmopegadfnlhenhjkpdc" },
       { name: "Firefox Add-ons", url: "https://addons.mozilla.org/firefox/addon/zacess-profile/" },
       { name: "Microsoft Edge Add-ons", url: "https://microsoftedge.microsoft.com/addons/detail/kdihhdkcphgpaibeemcgheifijflonbg" },
+    ],
+  },
+  {
+    id: "zacess-contrast",
+    name: "Zacess Contrast",
+    summary: "Checks that a terminal theme can be read: every colour measured on the surface it is really drawn on, for eight theme formats, with a report in plain words, JSON or SARIF.",
+    repo: "zacesshq/contrast",
+    project: "/projects/zacess",
+    channels: [
+      { name: "Cargo", command: "cargo install zacess-contrast", url: "https://crates.io/crates/zacess-contrast" },
+      { name: "npm", command: "npx zacess-contrast theme.toml", url: "https://www.npmjs.com/package/zacess-contrast", note: "Runs with Node 20 or newer and nothing to build." },
     ],
   },
   {

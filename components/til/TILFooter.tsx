@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import type { TILEntry } from "@/data/til"
 
 const linkClass = "body-link"

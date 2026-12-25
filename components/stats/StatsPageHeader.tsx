@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft } from "lucide-react"
 import PageHeader from "@/components/layout/PageHeader"
 

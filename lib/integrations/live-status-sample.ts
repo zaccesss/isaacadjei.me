@@ -1,5 +1,14 @@
 const minutesAgo = (mins: number) => new Date(Date.now() - mins * 60_000).toISOString()
 
+export function sampleSpotify() {
+  const durationMs = 240_000
+  return {
+    playing: true, paused: false, type: "track", track: "Sample Song With Quite A Long Name (feat. A Guest)", artist: "Sample Artist, A Guest",
+    albumArt: null, url: "https://open.spotify.com", progressMs: Date.now() % durationMs, durationMs, device: "Sample Phone",
+    tempo: { bpm: 104, energy: 0.72 }, lastPlayed: null,
+  }
+}
+
 export function sampleLiveSnapshot() {
   return {
     macbook: {

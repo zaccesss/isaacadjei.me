@@ -1,6 +1,7 @@
 "use client"
 
-import { type Project, CATEGORY_LABELS } from "@/data/projects"
+import type { ProjectSummary } from "@/data/projects"
+import { CATEGORY_LABELS } from "@/data/projects/labels"
 import ProjectCard from "./ProjectCard"
 import { relevanceScore } from "@/lib/content/search"
 import { Pagination, usePageSize } from "@/components/shared/lists/Pagination"
@@ -9,7 +10,7 @@ const PROJECT_PAGE_SIZES = [18, 36, 54]
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
 import { countedOptions, sortItems, useListQuery, yearOptions } from "@/components/shared/lists/useListQuery"
 
-type Category = Project["category"] | "all"
+type Category = ProjectSummary["category"] | "all"
 
 const LIST_ID = "project-list"
 
@@ -18,7 +19,7 @@ function projectYear(dateStr: string): number {
 }
 
 interface Props {
-  projects: Project[]
+  projects: ProjectSummary[]
 }
 
 const STATUS_ORDER = ["in-progress", "live", "research", "completed", "archived"] as const

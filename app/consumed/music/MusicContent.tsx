@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 import { artists, genres } from "@/data/consumed/music"
 import { consumedTotals } from "@/data/consumed"

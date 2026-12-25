@@ -4,9 +4,9 @@ const _astoncv: Project = {
     id: "astoncv",
     title: "AstonCV: Full-Stack CV Database",
     description:
-      "A CV database website built from scratch in plain PHP 8.2, MySQL and custom CSS with no frameworks: browse, search and download student CVs as PDFs, with accounts and a personal dashboard.",
+      "A CV database website built from scratch in plain PHP, MySQL and CSS with no frameworks: browse, search and download student CVs as PDFs, with accounts and a personal dashboard.",
     longDescription:
-      "AstonCV is a full-stack CV database website I built for a university web development portfolio, with no frameworks anywhere in the stack. Anyone can browse and search student CVs in a responsive card grid, filter by programming language, sort by name or view count and download any CV as a formatted PDF. Registered users get a dashboard with a CV completeness score, view statistics, a profile picture upload and forms to update their CV and password.\n\nBuilding without a framework was the point. Every route, every input check and every database call was written by hand, which taught me what frameworks actually do for you. Writing CSRF tokens, a brute-force lockout and bcrypt password flows myself made the security consequence of each decision concrete.\n\nThe site ran on the university's Apache server, which has since been retired. The repository is now archived as the coursework edition and the idea continues in Vitafolio, rebuilt from scratch in Laravel.",
+      "AstonCV is a full-stack CV database I built for a university web development portfolio. Anyone can browse and search student CVs, filter them by programming language and download one as a PDF. Registered users get a dashboard and forms to update their CV and password.\n\nBuilding without a framework was the point. Every route, every input check and every database call was written by hand, which taught me what frameworks actually do for you. The university server it ran on has since been retired and the idea continues in [Vitafolio](/projects/vitafolio).",
     technologies: [
       "PHP 8.2",
       "MySQL",
@@ -43,7 +43,6 @@ const _astoncv: Project = {
     order: 12,
     status: "archived",
     links: [
-      { label: "Vitafolio, where the work continues", url: "https://github.com/zaccesss/vitafolio" },
       { label: "Documentation", url: "https://github.com/zaccesss/astoncv/blob/main/DOCUMENTATION.md" },
       { label: "Changelog", url: "https://github.com/zaccesss/astoncv/blob/main/CHANGELOG.md" },
     ],
@@ -68,11 +67,7 @@ const _astoncv: Project = {
       },
     ],
     sections: [
-      { type: "h2", text: "What it does" },
-      {
-        type: "p",
-        text: "The brief was a CV database for programmers: public browsing and search, registration and login, a way for each person to update their own CV and nothing that a visitor could abuse. I added a PDF export, view counts, a completeness score and a dashboard on top. The clip below and the others in the gallery were recorded from a local copy with made-up people, since the original server no longer exists.",
-      },
+      { type: "h2", text: "See it work" },
       {
         type: "clip",
         src: "/videos/projects/astoncv/tour.mp4",
@@ -80,14 +75,19 @@ const _astoncv: Project = {
         alt: "A tour of AstonCV: the All CVs grid with search and filters, a CV detail page with a Download PDF button, the registration form, the login page and the Update Your CV page with a profile picture upload",
         caption: "A tour from browsing to updating a CV",
       },
+      { type: "h2", text: "What it does" },
+      {
+        type: "p",
+        text: "The brief was a CV database for programmers: public browsing and search, registration and login, a way for each person to update their own CV and nothing that a visitor could abuse. I added a PDF export, view counts, a completeness score and a dashboard on top. The clips on this page were recorded from a local copy with made-up people, since the original server no longer exists.",
+      },
       { type: "h2", text: "How a request flows" },
       {
         type: "diagram",
-        code: `flowchart LR
+        code: `flowchart TB
     Browser["Browser"] --> Apache["Apache<br/>public/ as web root"]
-    Apache --> Pages["PHP pages<br/>index, cv, register, login,<br/>dashboard, update"]
+    Apache --> Pages["PHP pages<br/>index, cv, register,<br/>login, dashboard,<br/>update"]
     Pages --> Session["Session and<br/>CSRF token checks"]
-    Session --> DB["db.php<br/>shared PDO connection"]
+    Session --> DB["db.php<br/>shared PDO<br/>connection"]
     DB --> MySQL[("MySQL<br/>cvs table")]
     Pages --> Export["export_cv.php"]
     Export --> mPDF["mPDF<br/>via Composer"]
@@ -122,9 +122,13 @@ const _astoncv: Project = {
       },
       {
         type: "p",
-        text: "The schema is a single cvs table, so the account and the CV share one row. The login attempt counter and lockout time live on the same row, which kept the lockout logic simple. That single-table design is also the clearest limit of the project: one person can only ever have one CV. Vitafolio fixes exactly that, with separate tables for users and their many CVs.",
+        text: "The schema is a single cvs table. The account and the CV share one row. The login attempt counter and lockout time live on the same row, which kept the lockout logic simple. That single-table design is also the clearest limit of the project: one person can only ever have one CV. Vitafolio fixes exactly that, with separate tables for users and their many CVs.",
       },
       { type: "h2", text: "Security" },
+      {
+        type: "p",
+        text: "Writing CSRF tokens, a brute-force lockout and bcrypt password flows myself made the security consequence of each decision concrete.",
+      },
       {
         type: "table",
         headers: ["Threat", "Control"],
@@ -160,7 +164,7 @@ const _astoncv: Project = {
       { type: "h2", text: "What came next" },
       {
         type: "p",
-        text: "AstonCV showed me the idea worked and also where hand-written PHP stops scaling. When the server was retired I rebuilt the concept as Vitafolio in Laravel, with many CVs per person, private and unlisted visibility, accessible tagged PDFs and proper hosting.",
+        text: "AstonCV showed me the idea worked and also where hand-written PHP stops scaling. When the server was retired I rebuilt the concept from scratch as Vitafolio in Laravel, with many CVs per person, private and unlisted visibility, accessible tagged PDFs and proper hosting.",
       },
     ],
     references: [

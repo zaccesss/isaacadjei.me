@@ -63,11 +63,11 @@ export default function CitationPicker({ styles, title, showText = true }: Props
 
   const selectId = `cite-style-${title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}${showText ? "" : "-card"}`
   const control =
-    "rounded-md border bg-background px-2.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary min-h-11 sm:min-h-8"
+    "rounded-md border bg-background px-2.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary min-h-11 sm:pointer-fine:min-h-8"
   const Icon = copied ? Check : Copy
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3">
       <div className="flex flex-wrap items-center gap-2">
         <label htmlFor={selectId} className="text-xs text-muted-foreground">
           Citation style
@@ -76,7 +76,7 @@ export default function CitationPicker({ styles, title, showText = true }: Props
           id={selectId}
           value={current.id}
           onChange={(e) => choose(e.target.value)}
-          className={`${control} pr-7`}
+          className={`${control} max-w-full pr-7`}
           aria-label={`Citation style for ${title}`}
         >
           {styles.map((s) => (
@@ -100,7 +100,7 @@ export default function CitationPicker({ styles, title, showText = true }: Props
       </div>
       {showText &&
         (current.code ? (
-          <pre className="overflow-x-auto rounded-md border bg-muted/40 p-4 text-xs leading-relaxed">
+          <pre tabIndex={0} role="region" aria-label={`${current.label} citation`} className="overflow-x-auto rounded-md border bg-muted/40 p-4 text-xs leading-relaxed">
             <code>{current.text}</code>
           </pre>
         ) : (

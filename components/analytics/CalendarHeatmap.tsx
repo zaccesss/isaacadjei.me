@@ -1,7 +1,9 @@
 "use client"
 
 import { useRef, useEffect } from "react"
+import { useElementWidth } from "@/hooks/useElementWidth"
 import ReactECharts from "./EChart"
+import { CALENDAR_SIDE, CALENDAR_TOP, daySize, weekColumns } from "./calendar-weeks"
 import { useEChartsColours, intensityScale, relativeLevel } from "./echarts-theme"
 import { ukShortDate } from "@/lib/time/short-date"
 
@@ -10,11 +12,11 @@ export interface CalendarHeatmapDatum {
   value: number
 }
 
+const CELL = 12
+
 interface CalendarHeatmapProps {
   data: CalendarHeatmapDatum[]
   range?: [string, string]
-  height?: number
-  cellSize?: number
   valueLabel?: string
   valueFormatter?: (value: number) => string
   colourScale?: string[]
@@ -31,8 +33,6 @@ function defaultRange(data: CalendarHeatmapDatum[]): [string, string] {
 export function CalendarHeatmap({
   data,
   range,
-  height = 180,
-  cellSize = 12,
   valueLabel = "",
   valueFormatter,
   colourScale,
@@ -43,14 +43,17 @@ export function CalendarHeatmap({
   const safe = data.map((d) => ({ ...d, value: Number.isFinite(d.value) ? d.value : 0 }))
   const max = Math.max(...safe.map((d) => d.value), 1)
 
-  const weeks = Math.ceil((new Date(end).getTime() - new Date(start).getTime()) / (7 * 86400000)) + 1
-  const chartWidth = weeks * (cellSize + 1) + 40
+  const [room, width] = useElementWidth<HTMLDivElement>()
+  const weeks = weekColumns(start, end)
+  const cell = daySize(width, weeks, CELL)
+  const chartWidth = Math.ceil(weeks * cell + 2 * CALENDAR_SIDE)
+  const scrolls = width > 0 && chartWidth > width + 1
 
   const scrollRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = scrollRef.current
     if (el) el.scrollLeft = el.scrollWidth
-  }, [chartWidth])
+  }, [chartWidth, width])
 
   const option = {
     tooltip: {
@@ -72,12 +75,14 @@ export function CalendarHeatmap({
     },
     calendar: {
       range: [start, end],
-      cellSize: [cellSize, cellSize],
+      left: CALENDAR_SIDE,
+      top: CALENDAR_TOP,
+      cellSize: [cell, cell],
       splitLine: { show: false },
       itemStyle: { borderWidth: 2, borderColor: colours.card, color: colours.border },
       yearLabel: { show: false },
       monthLabel: { color: colours.mutedForeground, fontSize: 13 },
-      dayLabel: { color: colours.mutedForeground, fontSize: 13, firstDay: 1, nameMap: ["", "Mon", "", "Wed", "", "Fri", ""] },
+      dayLabel: { show: false, firstDay: 1 },
     },
     series: [
       {
@@ -90,13 +95,26 @@ export function CalendarHeatmap({
 
   return (
     <div>
-      <div ref={scrollRef} tabIndex={0} role="region" aria-label="Calendar heatmap, scrolls sideways" className="overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
-        <ReactECharts
-          option={option}
-          style={{ height, width: chartWidth }}
-          opts={{ renderer: "svg" }}
-          notMerge
-        />
+      <div className="flex">
+        <div aria-hidden className="relative w-8 shrink-0 text-xs text-muted-foreground">
+          {["Mon", "Wed", "Fri"].map((day, i) => (
+            <span key={day} className="absolute left-0 -translate-y-1/2" style={{ top: CALENDAR_TOP + cell * (2 * i + 0.5) }}>{day}</span>
+          ))}
+        </div>
+        <div ref={room} className="min-w-0 flex-1">
+          <div
+            ref={scrollRef}
+            {...(scrolls ? { tabIndex: 0, role: "region", "aria-label": "Calendar heatmap, scrolls sideways" } : {})}
+            className="overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <ReactECharts
+              option={option}
+              style={{ height: Math.ceil(CALENDAR_TOP + 7 * cell + 4), width: chartWidth }}
+              opts={{ renderer: "svg" }}
+              notMerge
+            />
+          </div>
+        </div>
       </div>
       <div className="mt-1.5 flex items-center justify-end gap-1 text-xs text-muted-foreground" aria-hidden>
         <span>Less</span>

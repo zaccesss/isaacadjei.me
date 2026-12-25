@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import OpenSourceList from "@/components/opensource/OpenSourceList"
 import { getOpenSourceStats } from "@/lib/opensource/open-source"
 import { toListed } from "@/lib/opensource/open-source-list"

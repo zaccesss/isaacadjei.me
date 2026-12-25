@@ -6,7 +6,7 @@ const _avr_zac: Project = {
     description:
       "ATmega644P projects in bare metal C, writing straight to the registers with no framework: GPIO, interrupts, PWM, ADC and timers, building up to a nine-mode state machine.",
     longDescription:
-      "avr-zac is my personal project for learning bare metal AVR C, writing directly to hardware registers without Arduino or any abstraction layer. The ATmega644P runs at 20 MHz on a custom PCB designed by Richard Reeves, a lab technician at Aston University, with an external crystal, an LM317T voltage regulator and 10-way headers breaking out all 32 I/O pins. Richard also provided components and guidance throughout. I program it with a Pololu USB AVR Programmer v2.1 over STK500v2 and build with either PlatformIO in VS Code or Microchip Studio 7.\n\nThe point is to understand what microcontroller code is actually doing before using tools that hide it. Working without a HAL means reading the datasheet for every peripheral before writing a line. Knowing why EICRA sets the interrupt sense, why EIMSK enables that interrupt and why sei() has to come last builds intuition that carries over to any MCU. Each project in the repo is a new concept understood at that level, not just code that happens to work.\n\nSeven projects progress from a fuse check and a blink through GPIO, polling, interrupts and software PWM to a nine-mode state machine with a reaction game and a Tetris melody played on a buzzer. Alongside the code the repo carries a full build and flash workflow, wiring and hardware notes, the original PCB schematic, the ATmega644P datasheet and eight session notes with lab exercises. It is MIT licensed and I am still extending it.",
+      "avr-zac is my personal project for learning bare metal AVR C, writing directly to hardware registers without Arduino or any abstraction layer. The ATmega644P runs at 20 MHz on a custom PCB designed by Richard Reeves, a lab technician at Aston University, who also provided components and guidance throughout.\n\nSeven projects go from a fuse check and a blink to a nine-mode state machine with a reaction game and a Tetris melody played on a buzzer. Each one is a new concept understood at register level, not just code that happens to work.",
     technologies: ["C", "Embedded C", "ATmega644P", "AVR", "PlatformIO", "Microchip Studio", "avrdude", "Interrupts", "PWM", "ADC"],
     category: "embedded",
     featured: false,
@@ -23,10 +23,10 @@ const _avr_zac: Project = {
     getInvolved: {},
     date: "2024",
     highlights: [
-      "Seven projects from 00_fuse_test to 06_state_machine, all bare metal register access with no framework",
-      "Nine-mode state machine: Chase, Blink All, Alternate, PWM Fade, Knight Rider, Binary Counter, Random, Reaction Game and Tetris Melody",
-      "Custom AVR Project PCB designed by Richard Reeves (Aston University) with an LM317T regulator, 20 MHz crystal and ISP header",
-      "Pololu USB AVR Programmer v2.1 over STK500v2, buildable in PlatformIO or Microchip Studio 7",
+      "Seven projects, all bare metal register access with no framework",
+      "A nine-mode state machine: Chase, Blink All, Alternate, PWM Fade, Knight Rider, Binary Counter, Random, Reaction Game and Tetris Melody",
+      "A custom board with an LM317T regulator, a 20 MHz crystal and an ISP header",
+      "Built with PlatformIO or Microchip Studio 7 and flashed over STK500v2",
       "Buzzer notes played at their real frequency with Timer1 in CTC mode",
       "Eight session notes with lab exercises: AVR C, bit shifting, interrupts, timers, hardware PWM, UART and ADC",
     ],
@@ -39,7 +39,7 @@ const _avr_zac: Project = {
       { type: "h2", text: "The hardware" },
       {
         type: "p",
-        text: "The board is the AVR Project PCB designed by Richard Reeves for use at Aston University. It takes any of four DIP-40 parts (ATmega164P, 324P, 644P or 1284P) and I run the ATmega644P, with 64 KB of flash, 4 KB of RAM and 2 KB of EEPROM. A 12 V input feeds an LM317T regulator that gives 5 V (3.3 V with a jumper fitted) behind a 1N4007 for reverse polarity protection. A 20 MHz crystal with its 22 pF load capacitors is soldered on the board. The four ports each come out on a 10-way header, there is a 6-way ISP header for the programmer and a separate UART header.",
+        text: "The board is the AVR Project PCB designed by Richard Reeves for use at Aston University. It takes any of four DIP-40 parts (ATmega164P, 324P, 644P or 1284P) and I run the ATmega644P, with 64 KB of flash, 4 KB of RAM and 2 KB of EEPROM. A 12 V input feeds an LM317T regulator that gives 5 V (3.3 V with a jumper fitted) behind a 1N4007 for reverse polarity protection. A 20 MHz crystal with its 22 pF load capacitors is soldered on the board. All 32 I/O pins come out on four 10-way headers, one for each port. There is a 6-way ISP header for the programmer and a separate UART header.",
       },
       {
         type: "table",
@@ -55,7 +55,7 @@ const _avr_zac: Project = {
       },
       {
         type: "p",
-        text: "The LEDs, button and buzzer live on a breadboard that changes between sessions, so the wiring reference in the repo always reflects the current connections and header pins.",
+        text: "The LEDs, button and buzzer live on a breadboard that changes between sessions. The wiring reference in the repo always reflects the current connections and header pins.",
       },
       {
         type: "callout",
@@ -63,6 +63,10 @@ const _avr_zac: Project = {
         text: "The Pololu programmer times out at the default ISP speed. avrdude needs -B 40, which slows the ISP bit clock to about 25 kHz, together with -b 57600. Both flags live in upload_flags in platformio.ini so every build flashes the same way.",
       },
       { type: "h2", text: "The learning path" },
+      {
+        type: "p",
+        text: "The point is to understand what microcontroller code is actually doing before using tools that hide it. Working without a HAL means reading the datasheet for every peripheral before writing a line. Knowing why EICRA sets the interrupt sense, why EIMSK enables that interrupt and why sei() has to come last builds intuition that carries over to any MCU.",
+      },
       {
         type: "table",
         headers: ["#", "Project", "What it teaches"],
@@ -80,7 +84,7 @@ const _avr_zac: Project = {
       { type: "h2", text: "The nine-mode state machine" },
       {
         type: "p",
-        text: "The final project cycles through nine modes on each button press. The button is on INT0 (PD2), configured for a falling edge. The ISR waits out the contact bounce, checks the button is still held, then advances a volatile mode variable, clears the LEDs and beeps. The main loop just switches on that variable, so the mode can change mid-pattern without any polling.",
+        text: "The final project cycles through nine modes on each button press. The button is on INT0 (PD2), configured for a falling edge. The ISR waits out the contact bounce, checks the button is still held, then advances a volatile mode variable, clears the LEDs and beeps. The main loop just switches on that variable and the mode can change mid-pattern without any polling.",
       },
       {
         type: "diagram",
@@ -121,7 +125,7 @@ const _avr_zac: Project = {
       { type: "h3", text: "Making the buzzer play real notes" },
       {
         type: "p",
-        text: "My first tone() toggled the buzzer at a fixed 2 kHz and only used the frequency to work out the note length, so the melody had the right rhythm and the wrong pitch. The fix uses Timer1 in CTC mode with a prescaler of 8, which gives 2.5 MHz ticks at 20 MHz. OCR1A holds the half period of the note, so 440 Hz needs about 2,840 ticks. Polling the compare flag makes the timing independent of how long the loop body takes.",
+        text: "My first tone() toggled the buzzer at a fixed 2 kHz and only used the frequency to work out the note length. The melody had the right rhythm and the wrong pitch. The fix uses Timer1 in CTC mode with a prescaler of 8, which gives 2.5 MHz ticks at 20 MHz. OCR1A holds the half period of the note. 440 Hz needs about 2,840 ticks. Polling the compare flag makes the timing independent of how long the loop body takes.",
       },
       {
         type: "code",
@@ -132,12 +136,16 @@ TCCR1B = (1<<WGM12) | (1<<CS11);                         // CTC mode, prescaler 
       },
       {
         type: "p",
-        text: "Two other bugs taught me something about the toolchain. The PWM Fade never changed its duty cycle, so the LEDs sat at one dim level until I ramped the on time from 0 to 255 and back. And _delay_ms needs a compile-time constant once optimisation is on, so the Tetris rests now repeat a fixed 1 ms delay instead of passing a variable.",
+        text: "Two other bugs taught me something about the toolchain. The PWM Fade never changed its duty cycle and the LEDs sat at one dim level until I ramped the on time from 0 to 255 and back. And _delay_ms needs a compile-time constant once optimisation is on. The Tetris rests now repeat a fixed 1 ms delay instead of passing a variable.",
       },
       { type: "h2", text: "Documentation and session notes" },
       {
         type: "p",
         text: "The repo is meant to be followed, not just read. WORKFLOW.md covers IDE setup, switching projects, build tasks and troubleshooting. The hardware notes cover fuses, ISP clock speed, the register map and ADC setup. The PCB reference lists every component, connector and the soldering order. Eight sessions each have a notes file and a hands-on lab: AVR C fundamentals, bit shifting and data types, inputs and interrupts, timers, hardware PWM, UART transmission, ADC and UART reception.",
+      },
+      {
+        type: "p",
+        text: "The original PCB schematic and the ATmega644P datasheet are in there too. It is MIT licensed.",
       },
       { type: "h2", text: "Next" },
       {

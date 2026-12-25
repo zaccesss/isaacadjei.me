@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { keyPapers, researchInterests, researchLines, type ResearchLink } from "@/data/respub/research"
 import ResearchStatusBadge from "@/components/respub/ResearchStatusBadge"
@@ -19,7 +19,7 @@ export const metadata: Metadata = sharePage({
 const SECTION_HEADING = "text-lg font-semibold tracking-tight"
 
 function ResearchAnchor({ link, className }: { link: ResearchLink; className?: string }) {
-  const cls = className ?? "inline-flex items-center gap-1 text-xs font-medium body-link"
+  const cls = className ?? "tap inline-flex items-center gap-1 text-xs font-medium body-link"
   if (link.href.startsWith("/")) {
     return (
       <Link href={link.href} className={cls}>
@@ -64,7 +64,7 @@ export default function ResearchPage() {
             <article key={line.id} id={line.id} className="scroll-mt-24 rounded-xl border bg-card p-6 space-y-4">
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <h3 className="text-base font-semibold leading-snug">
-                  <Link href={`/projects/${line.projectSlug}`} className="hover:text-primary transition-colors">
+                  <Link href={`/projects/${line.projectSlug}`} className="tap inline-block hover:text-primary transition-colors">
                     {line.name}
                   </Link>
                 </h3>
@@ -86,7 +86,7 @@ export default function ResearchPage() {
                 </div>
               </dl>
 
-              <ul className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={`${line.name} links`}>
+              <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:gap-y-6.5" aria-label={`${line.name} links`}>
                 {line.links.map((link) => (
                   <li key={link.href}>
                     <ResearchAnchor link={link} />
@@ -113,7 +113,7 @@ export default function ResearchPage() {
                     <p className="text-xs text-muted-foreground">{paper.why}</p>
                     <ResearchAnchor
                       link={{ label: paper.identifier, href: paper.href }}
-                      className="inline-flex items-center gap-1 text-xs font-mono body-link"
+                      className="tap inline-flex items-center gap-1 text-xs font-mono body-link"
                     />
                   </li>
                 ))}
@@ -135,7 +135,7 @@ export default function ResearchPage() {
                 <p className="text-sm text-muted-foreground leading-relaxed">{line.materialsNote}</p>
               )}
               {line.materials.length > 0 && (
-                <ul className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label={`${line.name} open materials`}>
+                <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:gap-y-6.5" aria-label={`${line.name} open materials`}>
                   {line.materials.map((m) => (
                     <li key={m.href}>
                       <ResearchAnchor link={m} />
@@ -158,7 +158,7 @@ export default function ResearchPage() {
               <p className="text-sm font-semibold">{area}</p>
               <p className="text-sm text-muted-foreground leading-relaxed">{detail}</p>
               {links && links.length > 0 && (
-                <p className="flex flex-wrap gap-x-4 gap-y-1 pt-0.5">
+                <p className="flex flex-wrap gap-x-4 gap-y-1 pt-0.5 max-sm:gap-y-6.5">
                   {links.map((link) => (
                     <ResearchAnchor key={link.href} link={link} />
                   ))}

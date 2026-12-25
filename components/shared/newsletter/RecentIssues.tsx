@@ -106,11 +106,11 @@ export default function RecentIssues({ issues }: { issues: NewsletterIssue[] }) 
                   {issue.title}
                 </h2>
                 {issue.subtitle && (
-                  <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                  <p className="max-w-[80ch] text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                     {issue.subtitle}
                   </p>
                 )}
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 whitespace-nowrap">
                   <p className="text-xs tabular-nums text-muted-foreground">
                     {formatDate(issue.publishDate)}
                   </p>

@@ -103,6 +103,14 @@ describe("slugs and ids", () => {
   })
 })
 
+const HELD_BY_SEARCH = [
+  "outside-14-intel-4004-first-microprocessor",
+  "midweek-14-mpesa-kenya-mobile-money",
+  "issue-15-units-and-voltages",
+  "outside-15-chicago-pile-1-chain-reaction",
+  "issue-16-1202-alarm",
+]
+
 describe("redirects", () => {
   const redirects = newsletterRedirects()
   const live = new Set(issues.filter((i) => i.published).map((i) => `/newsletter/${i.slug}`))
@@ -118,16 +126,21 @@ describe("redirects", () => {
 
   it("lists every issue that has gone out", () => {
     for (const id of Object.keys(FIXED)) expect(Object.keys(LEGACY_SLUGS), id).toContain(id)
-    expect(Object.keys(LEGACY_SLUGS).length).toBe(Object.keys(FIXED).length + 1)
+    expect(Object.keys(LEGACY_SLUGS).length).toBe(Object.keys(FIXED).length + 1 + HELD_BY_SEARCH.length)
   })
 
-  it("lists no issue dated after the cut-off", () => {
+  it("lists no issue dated after the cut-off but the five a search engine holds", () => {
+    const held = new Set(HELD_BY_SEARCH)
+    for (const id of HELD_BY_SEARCH) {
+      const issue = byId.get(id)
+      if (issue) expect(LEGACY_SLUGS[id as keyof typeof LEGACY_SLUGS], id).toBe(issue.slug)
+    }
     const targets = new Set(Object.values(LEGACY_SLUGS))
-    for (const i of issues.filter((x) => x.date > LEGACY_CUT_OFF)) {
+    for (const i of issues.filter((x) => x.date > LEGACY_CUT_OFF && !held.has(x.id))) {
       expect(i.id in LEGACY_SLUGS, i.date).toBe(false)
       expect(targets.has(i.slug), i.date).toBe(false)
     }
-    for (const old of Object.keys(LEGACY_SLUGS)) {
+    for (const old of Object.keys(LEGACY_SLUGS).filter((x) => !held.has(x))) {
       const issue = byId.get(old)
       if (issue) expect(issue.date <= LEGACY_CUT_OFF, old).toBe(true)
     }

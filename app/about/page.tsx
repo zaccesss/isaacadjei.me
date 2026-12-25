@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { education } from "@/data/education"
 import { renderInline } from "@/components/shared/markdown/ContentBlocks"
 import { societies, isSocietyRoleVisible } from "@/data/societies"
@@ -10,6 +10,7 @@ import ApproachAnimation from "@/components/shared/motion/ApproachAnimation"
 import { BookOpen, GraduationCap, Users, HandHeart, Trophy, Quote, Languages, Heart, Sparkles, HeartHandshake } from "lucide-react"
 import { CHIP_CLASS } from "@/components/shared/lists/Tag"
 import PageHeader from "@/components/layout/PageHeader"
+import { dotList } from "@/lib/ui/labels"
 
 export const revalidate = 86400
 
@@ -64,7 +65,7 @@ const languages = [
 ]
 
 const LINK = "body-link"
-const TITLE_LINK = "underline decoration-border underline-offset-4 hover:decoration-primary hover:text-primary transition-colors"
+const TITLE_LINK = "tap inline-block underline decoration-border underline-offset-4 hover:decoration-primary hover:text-primary transition-colors"
 
 export default function AboutPage() {
   return (
@@ -84,7 +85,7 @@ export default function AboutPage() {
             At Aston I lead weekly Peer Assisted Learning sessions in Python and electronics, serve
             as Treasurer of the{" "}
             <a href="https://www.astonsu.com/society/electronicssociety/" className={LINK} target="_blank" rel="noopener noreferrer">Computing and Electronics Society</a>{" "}
-            and represent my course as a Student Representative. In 2026 I was shortlisted as a Top 40 Finalist for the Black
+            and represent students as a Student and School Representative. In 2026 I was shortlisted as a Top 40 Finalist for the Black
             Heritage Undergraduate of the Year Award, run by TargetJobs and Sky to recognise
             high-achieving undergraduates across the UK.
           </p>
@@ -102,10 +103,10 @@ export default function AboutPage() {
             I am also expanding into Java, cloud computing, cyber security and game development. My
             projects include{" "}
             <Link href="/projects/zacess" className={LINK}>Zacess</Link>{" "}
-            (a free, open-source reader that turns PDFs, scans, Word files and web pages into notes
-            in your own reading profile, with read aloud and every file kept on the device. It has
-            grown into a family built on one contrast-checked palette: code themes in seven editor
-            stores, terminal scenes, games and a profile tool),{" "}
+            (a free, open-source app that turns letters, slides, PDFs, photos and web pages into clear
+            text in your own reading profile, with read aloud and every file kept on the device. It has
+            grown into a family built on one contrast-checked palette: code themes in seven stores, a
+            contrast checker, terminal scenes, games and a profile tool),{" "}
             <Link href="/projects/vitafolio" className={LINK}>Vitafolio</Link>{" "}
             (a live app for building and sharing every version of a CV),{" "}
             <Link href="/projects/phaemos" className={LINK}>PHAEMOS</Link>{" "}
@@ -442,7 +443,7 @@ export default function AboutPage() {
           {interestGroups.map((g) => (
             <div key={g.title} className="rounded-lg border border-border/60 p-4">
               <dt className="text-base font-semibold">{g.title}</dt>
-              <dd className="mt-1 text-base text-muted-foreground">{g.items.join(" · ")}</dd>
+              <dd className="mt-1 text-base text-muted-foreground">{dotList(g.items)}</dd>
             </div>
           ))}
         </dl>

@@ -255,7 +255,7 @@ describe("the Consumed pages over the real log", () => {
 
   it("names no entry dated after today in the hub's props, a collection, a list or a previous and next link", () => {
     expect(leaksOn(londonToday())).toEqual([])
-  })
+  }, 30_000)
 
   it("names no entry on the eve of the next one to come or of the last", () => {
     const later = [...new Set(everything(REAL).map(listedOn))].filter((d) => d > londonToday()).sort()

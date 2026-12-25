@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import InstallList from "@/components/install/InstallList"
 import { installTools } from "@/data/install"
 import { latestRelease, releaseDate } from "@/lib/integrations/github-releases"
@@ -11,7 +11,7 @@ export const revalidate = 86400
 
 export const metadata: Metadata = sharePage({
   title: "Install",
-  description: "Every tool I publish and how to install it: Homebrew, winget, Cargo, editor marketplaces and browser stores. All free and open source.",
+  description: "Every tool I publish and how to install it: Homebrew, winget, Cargo, npm, editor marketplaces and browser stores. All free and open source.",
   alternates: { canonical: "https://isaacadjei.me/install" },
 }, { image: pageCard("/install") })
 

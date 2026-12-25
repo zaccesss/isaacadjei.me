@@ -42,7 +42,7 @@ export default function InspirationWidget() {
               setQuote(null)
               void loadQuote(true)
             }}
-            className="relative text-xs font-mono text-muted-foreground hover:text-primary transition-colors after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-['']"
+            className="tap text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
           >
             refresh ↻
           </button>
@@ -66,7 +66,7 @@ export default function InspirationWidget() {
               setBible(null)
               void loadVerse(true)
             }}
-            className="relative text-xs font-mono text-muted-foreground hover:text-primary transition-colors after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-['']"
+            className="tap text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
           >
             refresh ↻
           </button>

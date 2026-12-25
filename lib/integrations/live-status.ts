@@ -1,10 +1,9 @@
 import { redis } from "@/lib/core/redis"
+import { supabase } from "@/lib/core/supabase"
+import { spotifyToken } from "@/lib/integrations/spotify"
+import { getSongTempo, type SongTempo } from "@/lib/integrations/song-tempo"
 import { DISCORD_USER_ID } from "@/lib/site-config"
 import { publicActivities } from "@/lib/integrations/lanyard-public"
-
-const SPOTIFY_CLIENT_ID = process.env.SPOTIFY_CLIENT_ID
-const SPOTIFY_CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET
-const SPOTIFY_REFRESH_TOKEN = process.env.SPOTIFY_REFRESH_TOKEN
 
 interface LastPlayed {
   track: string
@@ -24,47 +23,30 @@ export interface SpotifyStatus {
   progressMs?: number
   durationMs?: number
   device?: string | null
-  audioFeatures?: null
-  beats?: null
+  tempo?: SongTempo | null
   lastPlayed?: LastPlayed | null
 }
 
-let spotifyToken: { value: string; expiresAt: number } | null = null
 let lastWrittenTrackKey: string | null = null
-
-async function getSpotifyAccessToken(): Promise<string | null> {
-  if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) return null
-  if (spotifyToken && spotifyToken.expiresAt > Date.now()) return spotifyToken.value
-
-  const res = await fetch("https://accounts.spotify.com/api/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}`,
-    },
-    body: new URLSearchParams({
-      grant_type: "refresh_token",
-      refresh_token: SPOTIFY_REFRESH_TOKEN,
-    }),
-  })
-  if (!res.ok) return null
-
-  const data = (await res.json()) as { access_token: string; expires_in: number }
-  spotifyToken = { value: data.access_token, expiresAt: Date.now() + (data.expires_in - 60) * 1000 }
-  return data.access_token
-}
+let lastPlayedCache: { value: LastPlayed | null; until: number } | null = null
 
 async function getLastPlayed(): Promise<LastPlayed | null> {
-  if (!redis) return null
-  try {
-    return await redis.get<LastPlayed>("spotify:last_played")
-  } catch {
-    return null
-  }
+  if (lastPlayedCache && lastPlayedCache.until > Date.now()) return lastPlayedCache.value
+  const [note, stored] = await Promise.all([
+    redis ? redis.get<LastPlayed & { at?: string }>("spotify:last_played").catch(() => null) : null,
+    supabase.from("listening_history").select("track_name, artist_name, album_art, played_at").order("played_at", { ascending: false }).limit(1).maybeSingle()
+      .then((r) => r.data as { track_name: string; artist_name: string; album_art: string | null; played_at: string } | null, () => null),
+  ])
+  const noteWins = note && (!stored || Date.parse(note.at ?? "") > Date.parse(stored.played_at))
+  const value: LastPlayed | null = noteWins
+    ? { track: note.track, artist: note.artist, albumArt: note.albumArt, type: note.type }
+    : stored ? { track: stored.track_name, artist: stored.artist_name, albumArt: stored.album_art, type: "track" } : null
+  lastPlayedCache = { value, until: Date.now() + 120_000 }
+  return value
 }
 
 export async function getSpotify(): Promise<SpotifyStatus> {
-  const token = await getSpotifyAccessToken()
+  const token = await spotifyToken()
   if (!token) return { playing: false, lastPlayed: await getLastPlayed() }
 
   let res: Response
@@ -77,6 +59,7 @@ export async function getSpotify(): Promise<SpotifyStatus> {
   }
 
   if (res.status === 204 || res.status === 404 || !res.ok) {
+    if (res.status !== 204 && res.status !== 404) console.warn(`[spotify] /me/player answered ${res.status}`)
     return { playing: false, lastPlayed: await getLastPlayed() }
   }
 
@@ -125,20 +108,21 @@ export async function getSpotify(): Promise<SpotifyStatus> {
     progressMs: data.progress_ms ?? 0,
     durationMs: data.item.duration_ms,
     device: data.device?.name ?? null,
-    audioFeatures: null,
-    beats: null,
+    tempo: isEpisode ? null : await getSongTempo(data.item.id),
     lastPlayed: null,
   }
 
   const trackKey = `${title}|${subtitle}`
   if (redis && trackKey !== lastWrittenTrackKey) {
     lastWrittenTrackKey = trackKey
+    lastPlayedCache = null
     try {
       await redis.set("spotify:last_played", {
         track: title,
         artist: subtitle,
         albumArt,
         type: isEpisode ? "episode" : "track",
+        at: new Date().toISOString(),
       })
     } catch {}
   }

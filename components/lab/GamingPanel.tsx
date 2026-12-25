@@ -94,7 +94,7 @@ export default function GamingPanel() {
               <p className="text-xs font-mono text-muted-foreground">{gpc?.online ? "idle" : "offline"}</p>
             )}
             {gpc?.online && (gpc.cpu != null || gpc.gpu != null) && (
-              <div className="flex gap-3 pt-0.5">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 pt-0.5">
                 {gpc.cpu != null && (
                   <div className="space-y-0.5">
                     <p className="text-xs font-mono text-muted-foreground">CPU</p>

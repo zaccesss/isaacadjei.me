@@ -322,7 +322,7 @@ export default function IsometricContributionCalendar({
 
   return (
     <div>
-      <div style={{ height }}>
+      <div style={{ height }} className="[&_*]:touch-pan-y!">
         <Canvas orthographic camera={{ position: DEFAULT_CAM_POS, zoom: 34, near: 0.1, far: 200 }} dpr={[1, 1.5]}>
           <Scene
             data={data}
@@ -334,9 +334,9 @@ export default function IsometricContributionCalendar({
           />
         </Canvas>
       </div>
-      <div className="mt-1.5 flex items-center justify-between gap-2">
-        <span className="shrink-0 text-xs text-muted-foreground">drag · scroll to zoom</span>
-        <div className="flex gap-1 flex-wrap justify-end">
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm text-muted-foreground">Drag to turn it. Scroll or pinch to zoom.</span>
+        <div className="flex gap-1 flex-wrap sm:justify-end">
           {VIEW_PRESETS.map(({ label, pos, up }) => {
             const active = camView.pos === pos
             return (

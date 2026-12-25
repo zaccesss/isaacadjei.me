@@ -166,7 +166,7 @@ export function CodingLanguages({ s }: { s: PublicStats }) {
       </Card>
       {c.languageGroups.length > 0 && (
         <Card title="What the languages are for" note={`${u.lead}, inner ring is the kind`} alt={topSummary(treeTotals(c.languageGroups), u.word)} table={treeTable(c.languageGroups, ["Kind", "Language", u.head], u.fmt)}>
-          <Sunburst data={c.languageGroups} height={240} />
+          <Sunburst data={c.languageGroups} height={240} valueFormatter={u.fmt} />
         </Card>
       )}
       {c.languageMonths.length > 0 && (
@@ -229,11 +229,17 @@ function WeekdayMonthGrid({ data }: { data: { month: string; day: number; value:
   const at = new Map(data.map((d) => [`${d.month}|${d.day}`, d.value]))
   const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
   return (
-    <div className="relative overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Plays by weekday for each month">
-      <table className="border-separate text-sm text-muted-foreground" style={{ borderSpacing: 3 }}>
+    <div className="relative">
+      <table className="border-separate border-spacing-[3px] text-sm text-muted-foreground max-sm:w-full max-sm:table-fixed max-sm:border-spacing-0.5 max-sm:text-xs">
         <caption className="sr-only">Plays by weekday for each month</caption>
         <thead>
-          <tr><th scope="col" className="sr-only">Day</th>{months.map((m) => <th key={m} scope="col" className="px-0.5 font-normal">{MONTH_SHORT[Number(m.slice(5, 7)) - 1] ?? m}</th>)}</tr>
+          <tr>
+            <th scope="col" className="w-8"><span className="sr-only">Day</span></th>
+            {months.map((m) => {
+              const name = MONTH_SHORT[Number(m.slice(5, 7)) - 1] ?? m
+              return <th key={m} scope="col" className="font-normal sm:px-0.5"><span className="max-sm:sr-only">{name}</span><span aria-hidden className="sm:hidden">{name[0]}</span></th>
+            })}
+          </tr>
         </thead>
         <tbody>
           {days.map((d, i) => (
@@ -242,7 +248,7 @@ function WeekdayMonthGrid({ data }: { data: { month: string; day: number; value:
               {months.map((m) => {
                 const v = at.get(`${m}|${i}`) ?? 0
                 return (
-                  <td key={m} title={`${d}, ${monthName(m)}: ${v} ${v === 1 ? "play" : "plays"}`} className="h-5 w-8 rounded-[3px] bg-primary" style={{ opacity: v === 0 ? 0.08 : 0.2 + (v / max) * 0.8 }}>
+                  <td key={m} title={`${d}, ${monthName(m)}: ${v} ${v === 1 ? "play" : "plays"}`} className="h-5 rounded-[3px] bg-primary sm:w-8" style={{ opacity: v === 0 ? 0.08 : 0.2 + (v / max) * 0.8 }}>
                     <span className="sr-only">{v} {v === 1 ? "play" : "plays"}</span>
                   </td>
                 )
@@ -338,7 +344,7 @@ export function GamingMore({ s }: { s: PublicStats }) {
         )}
         {s.gamingMore.deviceTree.length > 0 && (
           <Card title="What I play on each device" note="hours, inner ring is the device" alt={topSummary(treeTotals(s.gamingMore.deviceTree), "hours")} table={treeTable(s.gamingMore.deviceTree, ["Device", "Game", "Hours"], h)}>
-            <Sunburst data={s.gamingMore.deviceTree} height={260} />
+            <Sunburst data={s.gamingMore.deviceTree} height={260} valueFormatter={h} />
           </Card>
         )}
         {s.gamingMore.lengths.length > 0 && (
@@ -406,7 +412,7 @@ export function ApplicationsMore({ s }: { s: PublicStats }) {
         )}
         {categories.length > 0 && (
           <Card title="Which fields they are in" note="top ten fields, opportunities" wide alt={listSummary(categories, "opportunities")} table={tableOf(categories, ["Field", "Opportunities"])}>
-            <Treemap data={categories} height={240} />
+            <Treemap data={categories} height={320} />
           </Card>
         )}
         {a.regionTree.length > 0 && (
@@ -456,7 +462,7 @@ export function WritingStats({ c, milestones = [], extra }: { c: Content; milest
           <PieChart data={c.postTypes} centreLabel="Posts" />
         </Card>
         <Card title="What I write about" note="posts per tag" wide alt={topSummary(c.tags, "posts")} table={tableOf(c.tags, ["Tag", "Posts"])}>
-          <Treemap data={c.tags} height={240} />
+          <Treemap data={c.tags} height={280} />
         </Card>
         <Card title="How long the posts are" note="posts by reading time" alt={listSummary(reading, "posts")} table={foldedTable(reading, ["Reading time", "Posts"])}>
           <PieChart data={reading} centreLabel="Posts" sort={false} />
@@ -467,8 +473,8 @@ export function WritingStats({ c, milestones = [], extra }: { c: Content; milest
         <Card title="Technologies I use in projects" note="projects using each, bigger means more" wide alt={topSummary(c.techs, "projects")}>
           <WordCloud words={c.techs.map((t) => ({ text: t.name, value: t.value }))} height={240} valueLabel="projects" />
         </Card>
-        <Card title="What I learn" note="TIL entries per category" alt={topSummary(c.tilCategories, "entries")} table={tableOf(c.tilCategories, ["Category", "Entries"])}>
-          <Treemap data={c.tilCategories} height={220} />
+        <Card title="What I learn" note="TIL entries per category" wide alt={topSummary(c.tilCategories, "entries")} table={tableOf(c.tilCategories, ["Category", "Entries"])}>
+          <Treemap data={c.tilCategories} height={280} />
         </Card>
         <Card title="Projects by kind" note="projects" alt={listSummary(c.projectsByCategory, "projects")} table={foldedTable(c.projectsByCategory, ["Kind", "Projects"])}>
           <PieChart data={c.projectsByCategory} centreLabel="Projects" />
@@ -479,7 +485,7 @@ export function WritingStats({ c, milestones = [], extra }: { c: Content; milest
           </Card>
         )}
         {extra && extra.lengthByKind.length > 0 && (
-          <Card title="How long each kind of post is" note="reading time in minutes, the box is the middle half" alt={boxSummary(extra.lengthByKind, "minutes")}>
+          <Card title="How long each kind of post is" note="reading time in minutes, the box is the middle half" wide alt={boxSummary(extra.lengthByKind, "minutes")}>
             <BoxPlot groups={extra.lengthByKind} height={200} unit="post" valueFormatter={(v) => `${Math.round(v)} min`} />
           </Card>
         )}

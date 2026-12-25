@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { readJsonObject } from "@/lib/core/request-body"
 import { redis } from "@/lib/core/redis"
 import { publicApiLimiter, checkRateLimit, getIp } from "@/lib/core/ratelimit"
 import { getPublishedPosts } from "@/data/blog"
@@ -81,14 +82,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "rate limited" }, { status: 429 })
   }
   try {
-    const body = await req.json() as { slug: string; type: string; action?: string }
+    const body = await readJsonObject(req)
+    if (!body) return NextResponse.json({ error: "Invalid request" }, { status: 400 })
     const { slug, type } = body
     const action = body.action ?? "react"
 
-    if (!slug || !type || !VALID_SLUG.test(slug) || !knownSlug(slug)) {
+    if (typeof slug !== "string" || typeof type !== "string" || !VALID_SLUG.test(slug) || !knownSlug(slug)) {
       return NextResponse.json({ error: "slug and type required" }, { status: 400 })
     }
-    if (!isValidType(type)) {
+    if (!isValidType(type) || (action !== "react" && action !== "unreact")) {
       return NextResponse.json({ error: "invalid reaction type" }, { status: 400 })
     }
 

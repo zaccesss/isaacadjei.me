@@ -4,9 +4,9 @@ const _lidarsat: Project = {
     id: "lidarsat",
     title: "LidarSAT: GPS-Denied Drone Navigation",
     description:
-      "A four-person research project on locating a drone without GPS by matching LiDAR height profiles to public terrain maps, comparing a classic matcher with a learned one. I own the repository and tooling, the LiDAR simulator, the matcher test bench, the particle filter, error measurement and the drone side.",
+      "A four-person research project on finding a drone's position without GPS by matching the shape of the ground below it to public height maps of England.",
     longDescription:
-      "GPS can be jammed, spoofed or blocked. A drone without it only knows roughly how it has moved since take-off and that estimate drifts further every second. LidarSAT tests terrain-referenced navigation instead: a downward LiDAR measures the shape of the ground under the drone and that height profile is searched for on a very accurate public height map. The map data is the Environment Agency National LIDAR Programme, which covers England at one height value per square metre.\n\nThe research compares two ways of doing the matching on the same data. A classic template matcher follows the approach of a published winning system from the SPRIN-D challenge. A small neural network is trained only on readings from our own simulator. Three questions drive the work: whether the learned matcher beats the classic one, how much accuracy a cheap single-point LiDAR loses against a scanning one and whether a system trained in simulation still works on real flight data from a low-cost drone.\n\nIt is a team project of four under the ENGINERDS organisation, run in one-week cycles over about 20 weeks. I own the repository and its tooling, the flight path generator, the LiDAR simulator, the matcher test bench, the particle filter, error measurement, the drone build and its flight logs. My first milestone was a simulated drone flying a measured mission and producing a log the rest of the pipeline can read. Since then the simulator flies over real terrain, the drift of odometry alone is measured and the bench and filter that every matcher will run through are built.",
+      "GPS can be jammed, spoofed or blocked. A drone without it only knows roughly how it has moved since take-off and that estimate drifts further every second. LidarSAT uses the ground instead: a LiDAR pointing down measures the shape of the terrain and that height profile is searched for on a very accurate public height map.\n\nIt is a team project of four under the ENGINERDS organisation, which compares a classic matcher with a small neural network on the same data. I own the repository and its tooling, the flight path generator, the LiDAR simulator, the matcher test bench, the particle filter, error measurement, the drone build and its flight logs.",
     technologies: [
       "Python",
       "ArduPilot",
@@ -39,16 +39,12 @@ const _lidarsat: Project = {
     ],
     date: "2026",
     highlights: [
-      "A LiDAR simulator that flies generated flights over real one-metre height maps of England, with a straight-down beam, ray marching for tilted beams and the range noise of a real sensor",
-      "The first number to beat: over 160 simulated flights on four real map tiles, odometry alone is a median 37.9 m off after 2 km",
+      "A LiDAR simulator that flies over real one-metre height maps of England, with tilted beams and the range noise of a real sensor",
+      "The number to beat: over 160 simulated flights on four real map tiles, odometry alone is a median 37.9 m off after 2 km",
       "A test bench that scores every matcher on the same seeded samples, with two stand-in matchers that prove the scoring is right",
-      "A particle filter over position and heading that holds a 2 km flight to 0.3 m in the median when given a perfect matcher, against 20.2 m for odometry alone",
-      "Simulated ArduPilot Copter mission: a 200 m square at 30 m altitude and 10 m/s, holding 30.0 m on every leg and landing with 63% battery",
-      "Built ArduPilot Copter 4.7.1 SITL natively on an Ubuntu ARM64 virtual machine on Apple silicon, with the full setup written up as a guide",
-      "Troubleshooting log of 29 real problems with the exact error text and the fix for each, three of them bugs in the mission script's own MAVLink handling",
-      "Log trimming that cuts a 13 MB ArduPilot log to 366 KB while keeping every GPS, barometer, attitude and mode record the pipeline needs",
-      "Repository tooling: uv lock file, Ruff and pytest in CI, pre-commit, CODEOWNERS by area, Gitleaks scanning and each folder published to its own read-only repository",
-      "Team workflow: Linear cycles mirrored to GitHub issues and milestones, shared labels, a project board and Discord feeds with slash commands",
+      "A particle filter that holds a 2 km flight to 0.3 m in the median when given a perfect matcher",
+      "A simulated ArduPilot mission flown and logged from start to finish: a 200 m square at 30 m altitude and 10 m/s",
+      "The repository, its checks and the weekly team workflow, set up so four people could work in it from day one",
     ],
     cover: "/images/projects/lidarsat/cover-terrain-flight.webp",
     order: 7,
@@ -63,40 +59,53 @@ const _lidarsat: Project = {
       { name: "Emmanuel Boachie", github: "EB-Glitch08", role: "Simulator, classic matcher and learned matcher" },
     ],
     sections: [
+      { type: "h2", text: "What the drone sees" },
+      {
+        type: "p",
+        text: "The top half is a real map tile with a 1 km flight drawn across it. The bottom half is what the LiDAR reads along that flight: a height profile that works like a fingerprint of the ground. Finding where on the map that fingerprint fits is the whole problem.",
+      },
       {
         type: "image",
-        src: "/images/projects/lidarsat/flight-dark.webp",
-        alt: "Three plots of a simulated flight. Left: the flown path seen from above, a near-perfect 200 m square with take-off and landing at the origin. Top right: altitude above home climbing to 30 m, holding for about 95 seconds and descending to land. Bottom right: ground speed reaching 10 m/s on each of the four legs with a dip to near zero at each corner.",
-        caption: "The LID-23 mission in ArduPilot SITL: a 200 m square flown at 30 m altitude and 10 m/s, plotted from the flight log.",
+        src: "/images/projects/lidarsat/simulator-level0.webp",
+        alt: "Two plots. Top: a shaded height map of fields, hedges, trees and buildings with a straight 1 km flight line drawn across it. Bottom: the drone's level height at about 210 m above sea level and under it the surface the LiDAR saw along the flight, rising gently, dipping into a valley and spiking over trees and buildings.",
+        caption: "Simulator Level 0: a 1 km flight over a real tile and the height profile the LiDAR reads along it. Contains Environment Agency data, Open Government Licence v3.0.",
       },
       { type: "h2", text: "The idea" },
       {
         type: "p",
-        text: "One measurement works like this. The drone flies at a known height, say 30 m above take-off. The LiDAR pointing down reads 22 m to whatever is below, so the surface there is 8 m high, which could be a house. As the drone flies on, those heights form a profile, a fingerprint of the ground. The system searches the map for the place where the same fingerprint appears, then a particle filter tracks that position over time.",
-      },
-      {
-        type: "diagram",
-        code: `flowchart LR
-    EA["Environment Agency<br/>National LIDAR Programme"] --> DATA["Data pipeline<br/>height map tiles"]
-    DATA --> SIM["Simulator<br/>synthetic LiDAR readings"]
-    SIM --> CLASSIC["Classic matcher<br/>template matching"]
-    SIM --> LEARNED["Learned matcher<br/>small neural network"]
-    DRONE["Drone flight logs<br/>GPS as ground truth"] --> CLASSIC
-    DRONE --> LEARNED
-    CLASSIC -- "heat map" --> PF["Particle filter<br/>position over time"]
-    LEARNED -- "heat map" --> PF
-    PF --> EVAL["Evaluation<br/>error against ground truth"]
-    DRONE --> EVAL`,
-        caption: "The research pipeline. The two matchers share one input and output format, so they can be swapped and compared fairly.",
+        text: "The map is the Environment Agency National LIDAR Programme, which covers England at one height value per square metre. The classic template matcher follows the approach of a published winning system from the SPRIN-D challenge. The small neural network is trained only on readings from our own simulator. Three questions drive the work: whether the learned matcher beats the classic one, how much accuracy a cheap single-point LiDAR loses against a scanning one and whether a system trained in simulation still works on real flight data from a low-cost drone.",
       },
       {
         type: "p",
-        text: "The classic matcher slides a measurement over the map and scores every position, producing a heat map of where the drone probably is. The learned matcher has the same input and output but learns which ground features are stable, such as building edges and hills. It also learns which are not, such as tree tops and parked cars. The simulator adds noise, beam width, missing readings and drift, randomised per sample, so the network learns to ignore them. Version 1 deliberately leaves out obstacle avoidance and on-board inference: flights are recorded and processed on a laptop afterwards.",
+        text: "One measurement works like this. The drone flies at a known height, say 30 m above take-off. The LiDAR pointing down reads 22 m to whatever is below. The surface there is 8 m high, which could be a house. As the drone flies on, those heights form a profile, a fingerprint of the ground. The system searches the map for the place where the same fingerprint appears, then a particle filter tracks that position over time.",
+      },
+      {
+        type: "diagram",
+        code: `flowchart TB
+    EA["Environment Agency<br/>National LIDAR<br/>Programme"] --> DATA["Data pipeline<br/>height map tiles"]
+    DATA --> SIM["Simulator<br/>synthetic LiDAR<br/>readings"]
+    SIM --> CLASSIC["Classic matcher<br/>template<br/>matching"]
+    SIM --> LEARNED["Learned matcher<br/>small neural<br/>network"]
+    DRONE["Drone flight logs<br/>GPS as<br/>ground truth"] --> CLASSIC
+    DRONE --> LEARNED
+    CLASSIC -- "heat map" --> PF["Particle filter<br/>position<br/>over time"]
+    LEARNED -- "heat map" --> PF
+    PF --> EVAL["Evaluation<br/>error against<br/>ground truth"]
+    DRONE --> EVAL`,
+        caption: "The research pipeline. The two matchers share one input and output format, which lets them be swapped and compared fairly.",
+      },
+      {
+        type: "p",
+        text: "The classic matcher slides a measurement over the map and scores every position, producing a heat map of where the drone probably is. The learned matcher has the same input and output but learns which ground features are stable, such as building edges and hills. It also learns which are not, such as tree tops and parked cars. The simulator adds noise, beam width, missing readings and drift, randomised per sample. The network learns to ignore them. Version 1 deliberately leaves out obstacle avoidance and on-board inference: flights are recorded and processed on a laptop afterwards.",
       },
       { type: "h2", text: "My part: from a simulated flight to a usable log" },
       {
         type: "p",
-        text: "The software never waits for the drone. If parts arrive late or a flight goes wrong, the research still moves in simulation. My first job on the drone side was to prove the whole path from a flight to numbers on a laptop before any hardware exists, using [ArduPilot's software-in-the-loop simulator](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html). The real drone will run the same ArduPilot firmware, so everything learned here carries over.",
+        text: "My first milestone was a simulated drone flying a measured mission and producing a log the rest of the pipeline can read.",
+      },
+      {
+        type: "p",
+        text: "The software never waits for the drone. If parts arrive late or a flight goes wrong, the research still moves in simulation. My first job on the drone side was to prove the whole path from a flight to numbers on a laptop before any hardware exists, using [ArduPilot's software-in-the-loop simulator](https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html). The real drone will run the same ArduPilot firmware and everything learned here carries over.",
       },
       {
         type: "image",
@@ -106,7 +115,7 @@ const _lidarsat: Project = {
       },
       {
         type: "p",
-        text: "I ran ArduPilot at the stable Copter 4.7.1 tag on an Ubuntu ARM64 virtual machine in UTM on an Apple silicon Mac, with 8 GB of memory and 4 cores. SITL builds natively on ARM64, so nothing is emulated. The mission itself is a Python script using pymavlink. It waits for a GPS fix, arms, takes off to 30 m, flies four 200 m legs (north, east, south, then west back to the start) and lands, with a battery floor and a timeout on each leg so a stuck flight lands instead of hovering until the battery is empty.",
+        text: "I ran ArduPilot at the stable Copter 4.7.1 tag on an Ubuntu ARM64 virtual machine in UTM on an Apple silicon Mac, with 8 GB of memory and 4 cores. SITL builds natively on ARM64 and nothing is emulated. The mission itself is a Python script using pymavlink. It waits for a GPS fix, arms, takes off to 30 m, flies four 200 m legs (north, east, south, then west back to the start) and lands, with a battery floor and a timeout on each leg so a stuck flight lands instead of hovering until the battery is empty.",
       },
       {
         type: "diagram",
@@ -116,8 +125,8 @@ const _lidarsat: Project = {
     BIN --> TRIM["Trim the log<br/>GPS, BARO, ATT, MODE, MSG, POS"]
     TRIM --> SMALL["Trimmed log<br/>366 KB, kept out of Git"]
     SMALL --> READ["Log reader<br/>NumPy arrays and plots"]
-    READ --> CHECK["Check the mission<br/>square size and height"]
-    READ --> EVAL["Error measurement<br/>estimate against GPS"]`,
+    READ --> CHECK["Check the mission<br/>square size<br/>and height"]
+    READ --> EVAL["Error measurement<br/>estimate<br/>against GPS"]`,
         caption: "My flight-log workflow, from the simulator to the evaluation stage.",
       },
       {
@@ -135,17 +144,23 @@ const _lidarsat: Project = {
         caption: "The verified run that produced the mission log.",
       },
       {
+        type: "image",
+        src: "/images/projects/lidarsat/flight-dark.webp",
+        alt: "Three plots of a simulated flight. Left: the flown path seen from above, a near-perfect 200 m square with take-off and landing at the origin. Top right: altitude above home climbing to 30 m, holding for about 95 seconds and descending to land. Bottom right: ground speed reaching 10 m/s on each of the four legs with a dip to near zero at each corner.",
+        caption: "The LID-23 mission in ArduPilot SITL: a 200 m square flown at 30 m altitude and 10 m/s, plotted from the flight log.",
+      },
+      {
         type: "p",
-        text: "A full ArduPilot log is about 13 MB because it records hundreds of message types. The pipeline only needs a few, so I wrote a trimming script that keeps the GPS, barometer, attitude, mode, message and position records plus the format records needed to decode them. The trimmed file is 366 KB and gave exactly the same record counts and GPS and height ranges as the original when read back with pymavlink. Raw logs never go into Git. A log reader turns these records into NumPy arrays with a height plot and a path plot.",
+        text: "A full ArduPilot log is about 13 MB because it records hundreds of message types. The pipeline only needs a few. I wrote a trimming script that keeps the GPS, barometer, attitude, mode, message and position records plus the format records needed to decode them. The trimmed file is 366 KB and gave exactly the same record counts and GPS and height ranges as the original when read back with pymavlink. Raw logs never go into Git. A log reader turns these records into NumPy arrays with a height plot and a path plot.",
       },
       { type: "h3", text: "What went wrong along the way" },
       {
         type: "p",
-        text: "I logged every problem with its exact error text and fix, 29 in total, so the next person needs about 30 minutes instead of a day. A few were worth more than the rest. ArduPilot only sends a heartbeat to a new connection, so a bare pymavlink script has to request the other data streams itself or every wait times out. Reading one message per loop fell further and further behind, so the script acted on positions that were minutes old until it drained the queue and used the newest message (there is [a short note on waiting for one message type](/til/pymavlink-recv-match-type)). Setting the old waypoint speed parameter silently did nothing on 4.7.1, which names it WP_SPD. The flight only looked right because 10 m/s was already the default.",
+        text: "I logged every problem with its exact error text and fix, 29 in total and three of them bugs in the mission script's own MAVLink handling. The next person needs about 30 minutes instead of a day. A few were worth more than the rest. ArduPilot only sends a heartbeat to a new connection. A bare pymavlink script has to request the other data streams itself or every wait times out. Reading one message per loop fell further and further behind. The script acted on positions that were minutes old until it drained the queue and used the newest message (there is [a short note on waiting for one message type](/til/pymavlink-recv-match-type)). Setting the old waypoint speed parameter silently did nothing on 4.7.1, which names it WP_SPD. The flight only looked right because 10 m/s was already the default.",
       },
       {
         type: "p",
-        text: "Several of these were gaps in ArduPilot's own documentation, so I fixed them at the source. Five corrections to the ArduPilot wiki are merged, among them the 4.7 parameter and stream rate names that caught me out. A change that adds timeouts to pymavlink's waits for a GPS fix and for arming is in review. All of it is on the [open source page](/open-source?q=ardupilot).",
+        text: "Several of these were gaps in ArduPilot's own documentation and I fixed them at the source. Five corrections to the ArduPilot wiki are merged, among them the 4.7 parameter and stream rate names that caught me out. A change that adds timeouts to pymavlink's waits for a GPS fix and for arming is in review. All of it is on the [open source page](/open-source?q=ardupilot).",
       },
       {
         type: "callout",
@@ -155,22 +170,16 @@ const _lidarsat: Project = {
       { type: "h2", text: "Simulating the LiDAR on real terrain" },
       {
         type: "p",
-        text: "The matchers need thousands of measurements with a known right answer, long before a drone flies. So I built the simulator in levels. Level 0 flies a generated flight over a real map tile and reads the surface straight below the drone at every step. Level 1 adds ray marching, so a beam that tilts when the drone leans lands where a real one would, behind the drone and outwards in a turn. A noise model for the TF02-Pro, the single-point LiDAR we expect to fly, adds range error and drops the readings a real sensor would lose.",
-      },
-      {
-        type: "image",
-        src: "/images/projects/lidarsat/simulator-level0.webp",
-        alt: "Two plots. Top: a shaded height map of fields, hedges, trees and buildings with a straight 1 km flight line drawn across it. Bottom: the drone's level height at about 210 m above sea level and under it the surface the LiDAR saw along the flight, rising gently, dipping into a valley and spiking over trees and buildings.",
-        caption: "Simulator Level 0: a 1 km flight over a real tile and the height profile the LiDAR reads along it. Contains Environment Agency data, Open Government Licence v3.0.",
+        text: "The matchers need thousands of measurements with a known right answer, long before a drone flies. So I built the simulator in levels. Level 0 flies a generated flight over a real map tile and reads the surface straight below the drone at every step. Level 1 adds ray marching. A beam that tilts when the drone leans lands where a real one would, behind the drone and outwards in a turn. A noise model for the TF02-Pro, the single-point LiDAR we expect to fly, adds range error and drops the readings a real sensor would lose.",
       },
       {
         type: "p",
-        text: "A helper downloads the tiles for any area straight from the [Environment Agency portal](https://environment.data.gov.uk/dataset/2e8d0733-4f43-48b4-9e51-631c25d1b0a9) and a crop loader cuts a square of map around any point, even one on the corner where four tiles meet. One finding changed the flight plan: at a fixed 30 m above take-off the sensor gets an echo on only 48.3% of steps over hilly ground, so the real flights will follow the terrain.",
+        text: "A helper downloads the tiles for any area straight from the [Environment Agency portal](https://environment.data.gov.uk/dataset/2e8d0733-4f43-48b4-9e51-631c25d1b0a9) and a crop loader cuts a square of map around any point, even one on the corner where four tiles meet. One finding changed the flight plan: at a fixed 30 m above take-off the sensor gets an echo on only 48.3% of steps over hilly ground. The real flights will follow the terrain.",
       },
       { type: "h2", text: "The number to beat" },
       {
         type: "p",
-        text: "Without a map, a drone only has odometry, its own estimate of how it has moved. I measured how far that drifts before anything else was built, so every later result has something honest to be compared with. Over 160 simulated flights of 2 km on four real tiles, odometry alone is a median 37.9 m from the truth at the end. Across the whole flight the median error is 17.9 m and the worst 5% is 51.9 m.",
+        text: "Without a map, a drone only has odometry, its own estimate of how it has moved. I measured how far that drifts before anything else was built. Every later result has something honest to be compared with. Over 160 simulated flights of 2 km on four real tiles, odometry alone is a median 37.9 m from the truth at the end. Across the whole flight the median error is 17.9 m and the worst 5% is 51.9 m.",
       },
       {
         type: "image",
@@ -222,7 +231,7 @@ const _lidarsat: Project = {
       },
       {
         type: "p",
-        text: "The perfect-matcher row is the ceiling, not a result for our method. The useful finding was that the filter needs more noise than the odometry model has. Odometry's scale error stays the same for a whole flight, which fresh noise at every step cannot follow, so with the odometry's own noise alone the filter still lost the drone. A small extra position noise fixed it.",
+        text: "The perfect-matcher row is the ceiling, not a result for our method. The useful finding was that the filter needs more noise than the odometry model has. Odometry's scale error stays the same for a whole flight, which fresh noise at every step cannot follow. With the odometry's own noise alone the filter still lost the drone. A small extra position noise fixed it.",
       },
       { type: "h2", text: "Error measurement" },
       {
@@ -237,7 +246,7 @@ const _lidarsat: Project = {
       {
         type: "ul",
         items: [
-          "Weekly Linear cycles, each issue with a goal, a check anyone can run, what to show in the meeting and what to learn first.",
+          "One-week Linear cycles over about 20 weeks, each issue with a goal, a check anyone can run, what to show in the meeting and what to learn first.",
           "Every Linear issue has a GitHub twin with matching status, cycle and assignee, plus shared labels for area, kind, phase, priority and status.",
           "A GitHub project board with table, board and roadmap views plus milestones for each cycle.",
           "A Discord server with feeds for GitHub and Linear activity, a relay for announcements and slash commands for the team.",

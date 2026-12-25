@@ -23,13 +23,18 @@ const NO_SECTIONS: TocSection[] = []
 
 const LABEL = "Table of contents"
 
+const NEIGHBOUR = 52
+
 function revealCurrent(list: HTMLElement | null) {
   if (!list || list.scrollHeight <= list.clientHeight) return
   const entry = list.querySelector<HTMLElement>('[aria-current="location"]')
-  if (!entry) return
+  if (!entry) {
+    list.scrollTop = 0
+    return
+  }
   const top = entry.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop
   const title = list.querySelector<HTMLElement>("[data-toc-title]")?.offsetHeight ?? 0
-  list.scrollTop = scrollTopToReveal(top - title, entry.offsetHeight + title, list.scrollTop, list.clientHeight)
+  list.scrollTop = scrollTopToReveal(top - title, entry.offsetHeight + title, list.scrollTop, list.clientHeight, NEIGHBOUR)
 }
 
 const SIDE_MIN_HEIGHT = 132
@@ -39,7 +44,7 @@ function fitSideList(list: HTMLElement | null) {
   if (!list || !cell || list.offsetParent === null) return
   const pinTop = parseFloat(getComputedStyle(list).top) || 0
   const room = cell.getBoundingClientRect().bottom - pinTop
-  const cap = window.innerHeight - pinTop - 24
+  const cap = window.innerHeight - pinTop
   const next = room < cap ? `${Math.max(SIDE_MIN_HEIGHT, Math.floor(room))}px` : ""
   if (list.style.maxHeight === next) return
   list.style.maxHeight = next
@@ -180,6 +185,7 @@ export default function TableOfContents({ headings, sections = NO_SECTIONS }: Ta
       >
         <button
           ref={buttonRef}
+          data-contents-button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
@@ -203,7 +209,7 @@ export default function TableOfContents({ headings, sections = NO_SECTIONS }: Ta
       <nav
         ref={sideRef}
         aria-label={LABEL}
-        className="hidden lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:block lg:max-h-[calc(100dvh-7.5rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain"
+        className="hidden lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:block lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:pb-6 lg:overflow-y-auto lg:overscroll-contain"
       >
         <p data-toc-title className="sticky top-0 z-10 bg-background pb-3 text-sm font-semibold text-foreground">Contents</p>
         {entries(false)}

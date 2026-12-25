@@ -120,6 +120,7 @@ import _69 from "./posts/isolation-forest-without-maths"
 import _70 from "./posts/melophos-led-bars-61-76-88-keys"
 import _71 from "./posts/monorepo-read-only-split-repos"
 import _72 from "./posts/millennium-bridge-wobble"
+import _73 from "./posts/ada-lovelace-first-program"
 import _77 from "./posts/sky-animol-screening-invite"
 import _79 from "./posts/thank-you-stanmore"
 import _80 from "./posts/building-zacess-a-reader-that-respects-the-file"
@@ -195,6 +196,7 @@ export const posts: BlogPost[] = [
   _70,
   _71,
   _72,
+  _73,
   _77,
   _79,
   _80,

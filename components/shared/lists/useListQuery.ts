@@ -25,6 +25,10 @@ function subscribe(onChange: () => void) {
 const readSearch = () => window.location.search
 const serverSearch = () => ""
 
+export function usePreview(): boolean {
+  return useSyncExternalStore(subscribe, () => new URLSearchParams(readSearch()).get("preview") === "1", () => false)
+}
+
 export type QueryChanges = Record<string, string | string[] | null | undefined>
 
 function writeUrl(changes: QueryChanges, { replace = false, keepPage = false } = {}) {

@@ -1,12 +1,13 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { BarChart, Composed, LineChart, PieChart, Radar, StatCard, WordCloud } from "@/components/analytics"
 import { seriesTable, tableOf } from "@/components/analytics/chart-table"
 import { Card } from "@/components/stats/StatsCharts"
 import { listSummary, rangeSummary, topSummary, totalSummary, weekdaySummary } from "@/components/stats/chart-data"
 import type { ResearchStats as Stats } from "@/lib/stats/research-stats"
 import { CHANGE_KIND_COLOURS } from "@/lib/ui/chart-palette"
+import { ScrollBox } from "@/components/shared/ScrollBox"
 
 const fmt = new Intl.NumberFormat("en-GB")
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -62,13 +63,13 @@ export function ResearchStats({ s }: { s: Stats }) {
             <WordCloud words={pubs.keywords.map((k) => ({ text: k.name, value: k.value }))} height={240} valueLabel="records" />
           </Card>
           <Card title="Every record" wide alt={`${pubs.rows.length} records, each with its kind, year, views and downloads in the table.`}>
-            <div className="overflow-x-auto">
+            <ScrollBox label="Every record">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-xs text-muted-foreground">
                     <th scope="col" className="py-2 pr-3 font-medium">Record</th>
-                    <th scope="col" className="py-2 pr-3 font-medium">Kind</th>
-                    <th scope="col" className="py-2 pr-3 font-medium">Year</th>
+                    <th scope="col" className="py-2 pr-3 font-medium max-sm:hidden">Kind</th>
+                    <th scope="col" className="py-2 pr-3 font-medium max-sm:hidden">Year</th>
                     <th scope="col" className="py-2 pr-3 text-right font-medium">Views</th>
                     <th scope="col" className="py-2 text-right font-medium">Downloads</th>
                   </tr>
@@ -77,17 +78,18 @@ export function ResearchStats({ s }: { s: Stats }) {
                   {pubs.rows.map((r) => (
                     <tr key={r.id} className="border-b last:border-0">
                       <th scope="row" className="py-2 pr-3 text-left font-medium">
-                        <Link href={`/publications/${r.id}`} className="text-primary hover:underline underline-offset-4">{short(r.name)}</Link>
+                        <Link href={`/publications/${r.id}`} className="tap inline-block text-primary hover:underline underline-offset-4">{short(r.name)}</Link>
+                        <span className="block font-normal text-muted-foreground sm:hidden">{r.kind}, {r.year}</span>
                       </th>
-                      <td className="py-2 pr-3 text-muted-foreground">{r.kind}</td>
-                      <td className="py-2 pr-3 text-muted-foreground">{r.year}</td>
+                      <td className="py-2 pr-3 text-muted-foreground max-sm:hidden">{r.kind}</td>
+                      <td className="py-2 pr-3 text-muted-foreground max-sm:hidden">{r.year}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{r.views === null ? "Not counted" : fmt.format(r.views)}</td>
                       <td className="py-2 text-right tabular-nums">{r.downloads === null ? "Not counted" : fmt.format(r.downloads)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollBox>
           </Card>
         </Grid>
       </section>

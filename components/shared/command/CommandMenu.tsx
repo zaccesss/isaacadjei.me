@@ -22,6 +22,7 @@ import {
 } from "lucide-react"
 import { DialogTitle } from "@/components/ui/dialog"
 import { useModKey } from "@/hooks/useModKey"
+import { SEARCH_ROW, menuFilter } from "./menu-filter"
 
 export default function CommandMenu() {
   const [open, setOpen] = useState(false)
@@ -129,22 +130,13 @@ export default function CommandMenu() {
   if (pathname === "/maintenance") return null
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
+    <CommandDialog open={open} onOpenChange={setOpen} filter={menuFilter}>
       <DialogTitle className="px-4 pt-4 pb-0 text-base font-semibold text-center">
         Quick Navigation
       </DialogTitle>
       <CommandInput placeholder="Type a command or search..." value={typed} onValueChange={setTyped} />
       <CommandList>
-        <CommandEmpty>No pages match. Press Enter to search the site.</CommandEmpty>
-
-        {typed.trim() && (
-          <CommandGroup heading="Search">
-            <CommandItem forceMount value={`search the site ${typed}`} onSelect={() => go(`/search?q=${encodeURIComponent(typed.trim())}`)}>
-              <SearchIcon className="mr-2 h-4 w-4" />
-              Search the site for &ldquo;{typed.trim()}&rdquo;
-            </CommandItem>
-          </CommandGroup>
-        )}
+        <CommandEmpty>No pages match.</CommandEmpty>
 
         <CommandGroup heading="Start here">
           <CommandItem value="all pages directory site map" onSelect={() => go("/all-pages")}>
@@ -162,7 +154,7 @@ export default function CommandMenu() {
             About
             <CommandShortcut>{shortcut("A")}</CommandShortcut>
           </CommandItem>
-          <CommandItem value="bio headshot photo press programme introduction" onSelect={() => go("/bio")}>
+          <CommandItem value="bio and headshot photo press programme introduction" onSelect={() => go("/bio")}>
             <User className="mr-2 h-4 w-4" />
             Bio and headshot
           </CommandItem>
@@ -204,7 +196,7 @@ export default function CommandMenu() {
             Blog
             <CommandShortcut>{shortcut("B")}</CommandShortcut>
           </CommandItem>
-          <CommandItem value="til today i learned notes short snippets discoveries" onSelect={() => go("/til")}>
+          <CommandItem value="til today i learned short snippets discoveries" onSelect={() => go("/til")}>
             <Lightbulb className="mr-2 h-4 w-4" />
             TIL
             <CommandShortcut>{shortcut("Y")}</CommandShortcut>
@@ -318,7 +310,7 @@ export default function CommandMenu() {
             <Tag className="mr-2 h-4 w-4" />
             Recent releases
           </CommandItem>
-          <CommandItem value="project map how projects led to one another timeline" onSelect={() => go("/projects/map")}>
+          <CommandItem value="project map how one project started another timeline" onSelect={() => go("/projects/map")}>
             <LayoutList className="mr-2 h-4 w-4" />
             Project map
           </CommandItem>
@@ -385,6 +377,15 @@ export default function CommandMenu() {
             <CommandShortcut>{shiftShortcut("Z")}</CommandShortcut>
           </CommandItem>
         </CommandGroup>
+
+        {typed.trim() && (
+          <CommandGroup heading="Search">
+            <CommandItem value={SEARCH_ROW} onSelect={() => go(`/search?q=${encodeURIComponent(typed.trim())}`)}>
+              <SearchIcon className="mr-2 h-4 w-4" />
+              Search the site for &ldquo;{typed.trim()}&rdquo;
+            </CommandItem>
+          </CommandGroup>
+        )}
       </CommandList>
     </CommandDialog>
   )

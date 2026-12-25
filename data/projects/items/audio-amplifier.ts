@@ -6,7 +6,7 @@ const _audio_amplifier: Project = {
     description:
       "Analogue two-stage amplifier with a TL071 active band-pass filter and an OPA551 buffer, simulated in Proteus and built on a custom PCB that drives an 8 Ω speaker.",
     longDescription:
-      "I designed and built a two-stage audio amplifier that takes the headphone output of a phone and drives an 8 Ω speaker from a single 9 V supply, with a passband covering the whole audible range. Stage 1 is a TL071 op-amp wired as an inverting summing active band-pass filter: it combines the left and right channels into mono, sets a gain of 10.67 dB and defines a passband from 6.63 Hz to 28.54 kHz. Stage 2 is an OPA551 unity-gain voltage follower that supplies the current the speaker needs without the first stage having to drive a low-impedance load.\n\nI took the design from hand calculations through Proteus simulation, a dual-supply breadboard, a single-supply breadboard with Vcc/2 biasing and finally a 65 mm x 40 mm PCB with a ground plane, mitred track corners and a clean design rule check. Only once both breadboard builds matched simulation did I move to PCB layout.\n\nThe assembled PCB measured 2.980 Vpp at the speaker against a 3 Vpp target, a 0.67% error. The measured gain stayed within 0.14 dB of the calculated value across every build. The full report, the build journal and the Proteus exports are in the repository, which is archived on Zenodo with a permanent DOI.",
+      "I designed and built a two-stage audio amplifier that takes the headphone output of a phone and drives an 8 Ω speaker from a single 9 V supply, with a passband covering the whole audible range. The first stage filters and amplifies the signal. The second supplies the current the speaker needs.\n\nI took it from hand calculations through Proteus simulation and two breadboard builds to a 65 mm x 40 mm PCB. The finished board measured 2.980 Vpp at the speaker against a 3 Vpp target, a 0.67% error. The gain stayed within 0.14 dB of the calculated value across every build.",
     technologies: ["Proteus", "Analogue Design", "PCB Design", "Op-Amp", "Active Filters", "Electronics"],
     category: "hardware",
     featured: false,
@@ -34,12 +34,12 @@ const _audio_amplifier: Project = {
     getInvolved: {},
     date: "2025",
     highlights: [
-      "Two-stage design: TL071 inverting summing band-pass filter (Stage 1) and OPA551 unity-gain buffer (Stage 2)",
-      "Gain 10.67 dB, passband 6.63 Hz to 28.54 kHz, output 2.980 Vpp into 8 Ω at a 141 mW design output power",
+      "Two stages: a TL071 inverting summing band-pass filter, then an OPA551 unity-gain buffer",
+      "Gain of 10.67 dB, a passband from 6.63 Hz to 28.54 kHz and 2.980 Vpp into 8 Ω at a 141 mW design output power",
       "Single 9 V supply with Vcc/2 virtual ground biasing and AC coupling on the input and output",
-      "1N4007 reverse polarity protection, a green LED power indicator and an on/off switch",
+      "Reverse polarity protection, a green LED power indicator and an on/off switch",
       "65 mm x 40 mm PCB laid out in Proteus with a ground plane, mitred corners and zero DRC errors",
-      "Validated across Proteus simulation, dual-supply breadboard, single-supply breadboard and the PCB",
+      "Checked in simulation, on a dual-supply breadboard, on a single-supply breadboard and on the PCB",
     ],
     links: [
       { label: "Zenodo DOI: 10.5281/zenodo.21903757", url: "https://doi.org/10.5281/zenodo.21903757" },
@@ -47,30 +47,46 @@ const _audio_amplifier: Project = {
       { label: "Build journal", url: "https://github.com/zaccesss/two-stage-audio-amplifier/blob/main/report/JOURNAL.md" },
     ],
     sections: [
+      { type: "h2", text: "The board" },
+      {
+        type: "models",
+        models: [
+          {
+            id: "model-amplifier-board",
+            kind: "board",
+            name: "Amplifier board",
+            description:
+              "The 65 mm by 40 mm board with its parts fitted: the audio jack on the left edge, the TL071 and the OPA551 in the middle and the speaker output on the right.",
+            src: "/models/pcb-board.glb",
+            still: "/images/projects/audio-amplifier/3d-model.webp",
+            stillAlt: "The board drawn from above: a green rectangle with a red audio jack on the left edge, the two black op-amps in the middle, a red switch and a green light along the top and the green screw terminals on the right. Arrows give its size as 66.04 mm by 40.64 mm.",
+          },
+        ],
+      },
       { type: "h2", text: "Why two stages" },
       {
         type: "p",
-        text: "No single op-amp in the kit could do both jobs well. The TL071 has a JFET input, low noise and low distortion, which makes it a good filter and gain stage, but it can only source about 10 mA. An 8 Ω speaker at 3 Vpp needs far more than that. The OPA551 can deliver up to 200 mA continuously, so I split the design: the TL071 shapes and amplifies the signal and the OPA551 copies that voltage onto the speaker with the current to back it up.",
+        text: "No single op-amp in the kit could do both jobs well. The TL071 has a JFET input, low noise and low distortion, which makes it a good filter and gain stage. It can only source about 10 mA though and an 8 Ω speaker at 3 Vpp needs far more than that. The OPA551 can deliver up to 200 mA continuously. I split the design: the TL071 shapes and amplifies the signal and the OPA551 copies that voltage onto the speaker with the current to back it up.",
       },
       {
         type: "diagram",
-        code: `flowchart LR
+        code: `flowchart TB
     PHONE["iPhone 14 Pro Max<br/>0.872 Vpp at 440 Hz"] --> J1["3.5 mm stereo jack"]
     J1 -- "left: C2 and R2" --> S1["Stage 1: TL071CP<br/>inverting summing band-pass<br/>10.67 dB, 6.63 Hz to 28.54 kHz"]
     J1 -- "right: C6 and R5" --> S1
-    S1 --> S2["Stage 2: OPA551PA<br/>unity-gain follower"]
-    S2 --> C8["C8 2200 µF<br/>output coupling"]
-    C8 --> SPK["8 Ω speaker"]
     PWR["9 V PP3 or 12 V adapter"] --> PROT["SW1 switch, D3 reverse<br/>polarity diode, D1 LED"]
     PROT --> BIAS["R3 and R4 divider<br/>Vcc/2, about 4.5 V"]
     BIAS --> S1
-    PROT --> S2`,
-        caption: "Signal chain left to right, with power feeding both stages",
+    S1 --> S2["Stage 2: OPA551PA<br/>unity-gain follower"]
+    PROT --> S2
+    S2 --> C8["C8 2200 µF<br/>output coupling"]
+    C8 --> SPK["8 Ω speaker"]`,
+        caption: "Signal chain from top to bottom, with power feeding both stages",
       },
       { type: "h2", text: "Characterising the source" },
       {
         type: "p",
-        text: "Before designing anything I measured the phone. I played a 440 Hz tone (A4, a standard and repeatable test pitch) and recorded the output at all 16 volume steps. The maximum was 1.224 Vpp. I set the design input at 70% of that to leave headroom against clipping, a target of 0.857 Vpp. The volume steps are not linear, so the closest one was step 15 at 0.872 Vpp, a 1.77% error. That became the design input for every calculation that followed.",
+        text: "Before designing anything I measured the phone. I played a 440 Hz tone (A4, a standard and repeatable test pitch) and recorded the output at all 16 volume steps. The maximum was 1.224 Vpp. I set the design input at 70% of that to leave headroom against clipping, a target of 0.857 Vpp. The volume steps are not linear and the closest one was step 15 at 0.872 Vpp, a 1.77% error. That became the design input for every calculation that followed.",
       },
       { type: "h2", text: "Stage 1: the active band-pass filter" },
       {
@@ -89,12 +105,12 @@ const _audio_amplifier: Project = {
       },
       {
         type: "p",
-        text: "My original lower cut-off target was 5 Hz, which needed a 1.326 µF capacitor. Rounding to the nearest real value of 1 µF moved it to 6.63 Hz. That is still far below the 20 Hz limit of human hearing, but it taught me that capacitor tolerance (±20%) matters more to cut-off accuracy than resistor tolerance (±1%).",
+        text: "My original lower cut-off target was 5 Hz, which needed a 1.326 µF capacitor. Rounding to the nearest real value of 1 µF moved it to 6.63 Hz. That is still far below the 20 Hz limit of human hearing. It taught me that capacitor tolerance (±20%) matters more to cut-off accuracy than resistor tolerance (±1%).",
       },
       { type: "h2", text: "Stage 2 and the single supply" },
       {
         type: "p",
-        text: "The OPA551 is wired as a voltage follower, output tied straight to the inverting input, so it adds current gain and no voltage gain. Running everything from one battery meant creating a virtual ground: R3 and R4 (24 kΩ each) bias the TL071's non-inverting input to half the supply, about 4.5 V on 9 V, so the signal can swing symmetrically above and below it. The input capacitors block that bias from the phone and the 2200 µF output capacitor C8 blocks it from the speaker, where it would waste power and could damage the voice coil.",
+        text: "The OPA551 is wired as a voltage follower, output tied straight to the inverting input. It adds current gain and no voltage gain. Running everything from one battery meant creating a virtual ground: R3 and R4 (24 kΩ each) bias the TL071's non-inverting input to half the supply, about 4.5 V on 9 V. The signal can then swing symmetrically above and below it. The input capacitors block that bias from the phone and the 2200 µF output capacitor C8 blocks it from the speaker, where it would waste power and could damage the voice coil.",
       },
       {
         type: "p",
@@ -103,7 +119,7 @@ const _audio_amplifier: Project = {
       { type: "h2", text: "Simulation and breadboards" },
       {
         type: "p",
-        text: "I simulated both the dual-supply and single-supply versions in Proteus, exporting 501 points from each AC sweep to plot smooth curves against my measured data. In simulation an 8.2 Ω resistor stands in for the speaker, since Proteus does not model a real speaker's changing impedance. I then built Stage 1 on a breadboard with a ±9 V bench supply to check gain and bandwidth on their own, before adding the bias network and rebuilding the whole amplifier on a single 9 V supply.",
+        text: "I simulated both the dual-supply and single-supply versions in Proteus, exporting 501 points from each AC sweep to plot smooth curves against my measured data. In simulation an 8.2 Ω resistor stands in for the speaker, since Proteus does not model a real speaker's changing impedance. I then built Stage 1 on a breadboard with a ±9 V bench supply to check gain and bandwidth on their own, before adding the bias network and rebuilding the whole amplifier on a single 9 V supply. Only once both breadboards matched the simulation did I move to PCB layout. The Proteus exports are in the repository beside the full report and the build journal.",
       },
       {
         type: "image",
@@ -114,31 +130,18 @@ const _audio_amplifier: Project = {
       {
         type: "callout",
         tone: "note",
-        text: "The OPA551 SPICE model in Proteus does not simulate the Stage 2 output correctly in time-domain analysis at 440 Hz. The frequency-domain simulation and every measured result are unaffected, but it is why I trusted the bench over the simulator for Stage 2.",
+        text: "The OPA551 SPICE model in Proteus does not simulate the Stage 2 output correctly in time-domain analysis at 440 Hz. The frequency-domain simulation and every measured result are unaffected. It is why I trusted the bench over the simulator for Stage 2.",
       },
       { type: "h2", text: "PCB design and assembly" },
       {
         type: "p",
-        text: "The 65 mm x 40 mm board follows the signal from left to right: the audio jack on the left edge, the two ICs in the middle with the TL071 before the OPA551 and the speaker output on the right. The 100 nF decoupling capacitors sit directly beside the supply pins, because every extra millimetre of track adds inductance that weakens them. Signal tracks are 0.762 mm and power tracks 1.016 mm, junctions use mitred corners instead of 90 degree bends and the bottom layer is a copper pour ground plane. The design rule check returned no errors.",
+        text: "The 65 mm x 40 mm board follows the signal from left to right: the audio jack on the left edge, the two ICs in the middle with the TL071 before the OPA551 and the speaker output on the right. The 100 nF decoupling capacitors sit directly beside the supply pins. Every extra millimetre of track adds inductance that weakens them. Signal tracks are 0.762 mm and power tracks 1.016 mm, junctions use mitred corners instead of 90 degree bends and the bottom layer is a copper pour ground plane. The design rule check returned no errors.",
       },
       {
         type: "image",
         src: "/images/projects/audio-amplifier/pcb-with-speaker.webp",
         alt: "The assembled purple PCB on an acrylic baseplate connected to an 8 ohm speaker",
         caption: "The finished board driving the speaker",
-      },
-      {
-        type: "models",
-        models: [
-          {
-            id: "model-amplifier-board",
-            kind: "board",
-            name: "Amplifier board",
-            description:
-              "The 65 mm by 40 mm board with its parts fitted: the audio jack on the left edge, the TL071 and the OPA551 in the middle and the speaker output on the right.",
-            src: "/models/pcb-board.glb",
-          },
-        ],
       },
       {
         type: "p",

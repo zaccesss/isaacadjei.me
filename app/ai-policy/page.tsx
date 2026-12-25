@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
 import Callout from "@/components/shared/markdown/Callout"
 import {
@@ -50,7 +50,7 @@ export default function AiPolicyPage() {
             href="https://github.com/zaccesss/ai-policy"
             target="_blank"
             rel="noreferrer"
-            className={`inline-flex items-center gap-1.5 ${link}`}
+            className={`tap inline-flex items-center gap-1.5 ${link}`}
           >
             <Github className="h-4 w-4" />
             Also on GitHub: zaccesss/ai-policy
@@ -82,7 +82,7 @@ export default function AiPolicyPage() {
           <ListChecks className="h-6 w-6 text-primary" />
           <h2 className="text-2xl font-bold">What is required</h2>
         </div>
-        <Callout kind="important" className="my-0">
+        <Callout kind="important" className="mt-0">
           <span className="font-semibold text-foreground">
             Every pull request must say how AI was used, even when the answer is None.
           </span>{" "}

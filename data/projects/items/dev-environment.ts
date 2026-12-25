@@ -1,12 +1,14 @@
 import type { Project } from "../index"
 
+const TREE = "https://github.com/zaccesss/dotfiles/tree/main"
+
 const _dev_environment: Project = {
     id: "dev-environment",
     title: "Developer Environment: Dotfiles, Configs and Bootstrap",
     description:
-      "One repository that rebuilds my whole development setup on macOS, Windows 11, Fedora, Ubuntu and WSL2 with one command: shell profiles, terminal, tmux, every editor and IDE, Git configs, safety hooks, desktop settings and the ten Zacess themes, switched everywhere by one command.",
+      "One repository that rebuilds my whole development setup on macOS, Windows, Linux and WSL2 with one command, down to the same short commands and the same high contrast colours everywhere.",
     longDescription:
-      "This started as a single dotfiles repository, grew into a family of repositories and is now one repository again, with every config in its own folder. The shell folder holds the shell profiles for zsh on macOS, bash on Linux and WSL2 and PowerShell 7 on Windows, split into numbered topic files so the same short commands behave the same way on every machine. Around it sit grouped folders for the terminal, tmux, Neovim, Git, SSH, the command line tools, VS Code, JetBrains IDEs, Eclipse, Zed, Arduino IDE, KiCad, MATLAB, Thonny, LTspice, Processing, Vivado, Notepad++, Proteus, Raycast, Rectangle, Obsidian, Zotero and the operating system's own settings, including a KDE Plasma desktop kept entirely as code.\n\nThree bootstraps tie it together. Each one takes a fresh Mac, Windows 11 PC, Fedora or Ubuntu install, signs in to GitHub, clones the repository once, links every config into place and applies the captured system settings. Running it again on a machine that is already set up changes nothing and only acts where something is missing.\n\nAccessibility runs through all of it. One palette file, copied from a pinned release of the Zacess themes, builds the theme for every terminal on every platform, at 7:1 or better in light mode, with bold text that keeps its colour rather than switching to a softer bright shade. One command, zt, switches every terminal, editor and app between the ten themes at once and Zacess Scenes draws calm scenes in the same colours. Accessibility is a practical need for me rather than polish, so these choices are written down in each folder and a shared accessibility statement links them.",
+      "I work across a MacBook, a ThinkPad that runs Windows and Fedora, a Windows gaming PC and Ubuntu inside all of them. This one repository keeps them the same. It holds the shell, the terminal, tmux, every editor, Git, the safety hooks and the desktop settings, each in a folder of its own.\n\nThree bootstraps tie it together. Each one takes a fresh computer, signs in to GitHub, clones the repository once and links every config into place. Running it again only acts where something is missing.\n\nAccessibility runs through all of it, as a practical need for me rather than polish. One high contrast palette colours every terminal and editor. One command, `zt`, switches them all between ten themes at once.",
     technologies: [
       "Zsh",
       "Bash",
@@ -48,8 +50,10 @@ const _dev_environment: Project = {
     category: "software",
     featured: false,
     images: [
+      "/images/projects/dev-environment/setup/whole-setup-dark.webp",
       "/videos/projects/dev-environment/shell-zacess-v2.webp",
       "/videos/projects/dev-environment/tmux-zacess-v2.webp",
+      "/images/projects/dev-environment/setup/build-failing-dark.webp",
       "/images/projects/dev-environment/themes/tmux-light-v2.webp",
       "/images/projects/dev-environment/themes/tmux-yellow-on-black-v2.webp",
       "/images/projects/dev-environment/themes/tmux-cream-v2.webp",
@@ -67,56 +71,36 @@ const _dev_environment: Project = {
       "/images/projects/dev-environment/editors/xcode-deep-contrast-dark.webp",
       "/images/projects/dotfiles/cmds.webp",
       "/images/projects/dotfiles/banner.webp",
-      "/images/projects/zacess/scenes/watch-pass-v2.webp",
+      "/images/projects/zacess/scenes/watch-pass-v3.webp",
       "/images/projects/dev-environment/windows/windows-cmd-dark.webp",
     ],
     github: "https://github.com/zaccesss/dotfiles",
     date: "2025",
     highlights: [
-      "One-command bootstraps for macOS, Windows 11, Fedora and Ubuntu 24.04 and 26.04 (desktop, server, VM and WSL2) that are safe to re-run",
-      "Shell profiles split into numbered topic files with identical alias names in zsh, bash and PowerShell 7",
-      "One high contrast palette file builds every terminal theme, holding light mode at 7:1 or better and failing CI if a colour drops below its floor",
-      "Global Git hooks block likely secrets, large files, .env files and force pushes to main before they leave the machine",
-      "System settings captured from a configured Mac or PC and replayed on the next one, writing only values that differ",
-      "One theme family in every editor and terminal: VS Code, JetBrains IDEs, Eclipse, Zed, Xcode, Neovim and the terminals, switched together by zt, which can also undo a change, change every device through a synced folder and check every tool for drift",
-      "Zacess Scenes on every machine: zs for a calm scene, zw to watch a Rust build and a shared settings file, installed by every bootstrap and following the theme zt last set",
-      "Coding time tracked in every editor and app with file names, branches and project folders kept private",
-      "The same folder layout, commands, wallpapers, larger yellow pointer and screen, lock and sleep order on every machine",
-      "Used daily on a MacBook with OrbStack, a ThinkPad dual booting Windows 11 and Fedora KDE with BitLocker kept on and a Windows gaming PC, with WSL2 on both PCs",
+      "One command sets up macOS, Windows 11, Fedora or Ubuntu and is safe to run again",
+      "The same short commands in zsh, bash and PowerShell 7",
+      "One palette file builds every terminal theme and the checks fail if a colour drops below its contrast floor",
+      "One theme family in every editor, terminal and app, with an undo and a check for drift",
+      "Thirteen project layouts that each open with one word, from an editor beside a test watcher to one pane for every server",
+      "Global Git hooks that stop likely secrets, large files and force pushes to main before they leave the machine",
     ],
-    cover: "/images/projects/dev-environment/cover.webp",
+    cover: "/images/projects/dev-environment/cover-v2.webp",
+    coverDark: "/images/projects/dev-environment/cover-dark-v2.webp",
     order: 13,
     status: "live",
     links: [
-      { label: "setup/mac-bootstrap", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/mac-bootstrap" },
-      { label: "setup/windows-bootstrap", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/windows-bootstrap" },
-      { label: "setup/linux-bootstrap", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/linux-bootstrap" },
-      { label: "terminal/terminal", url: "https://github.com/zaccesss/dotfiles/tree/main/terminal/terminal" },
-      { label: "terminal/tmux", url: "https://github.com/zaccesss/dotfiles/tree/main/terminal/tmux" },
-      { label: "apps/zacess-scenes", url: "https://github.com/zaccesss/dotfiles/tree/main/apps/zacess-scenes" },
-      { label: "editors/neovim", url: "https://github.com/zaccesss/dotfiles/tree/main/editors/neovim" },
-      { label: "git/git-hooks", url: "https://github.com/zaccesss/dotfiles/tree/main/git/git-hooks" },
-      { label: "git/gitconfig", url: "https://github.com/zaccesss/dotfiles/tree/main/git/gitconfig" },
-      { label: "git/ssh", url: "https://github.com/zaccesss/dotfiles/tree/main/git/ssh" },
-      { label: "terminal/cli-tools", url: "https://github.com/zaccesss/dotfiles/tree/main/terminal/cli-tools" },
-      { label: "setup/defaults", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/defaults" },
-      { label: "KDE Plasma defaults", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/defaults/linux/kde" },
-      { label: "editors/vscode", url: "https://github.com/zaccesss/dotfiles/tree/main/editors/vscode" },
-      { label: "editors/jetbrains", url: "https://github.com/zaccesss/dotfiles/tree/main/editors/jetbrains" },
-      { label: "editors/eclipse", url: "https://github.com/zaccesss/dotfiles/tree/main/editors/eclipse" },
-      { label: "editors/zed", url: "https://github.com/zaccesss/dotfiles/tree/main/editors/zed" },
-      { label: "editors/xcode", url: "https://github.com/zaccesss/dotfiles/tree/main/editors/xcode" },
-      { label: "apps/raycast", url: "https://github.com/zaccesss/dotfiles/tree/main/apps/raycast" },
-      { label: "apps/rectangle", url: "https://github.com/zaccesss/dotfiles/tree/main/apps/rectangle" },
-      { label: "email-setup-kit", url: "https://github.com/zaccesss/email-setup-kit" },
+      { label: "Set up a Mac", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/mac-bootstrap" },
+      { label: "Set up Windows", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/windows-bootstrap" },
+      { label: "Set up Linux", url: "https://github.com/zaccesss/dotfiles/tree/main/setup/linux-bootstrap" },
       { label: "Accessibility statement", url: "https://github.com/zaccesss/accessibility" },
+      { label: "Email setup kit", url: "https://github.com/zaccesss/email-setup-kit" },
     ],
     clips: [
       {
         src: "/videos/projects/dev-environment/neovim-zacess-v2.mp4",
         poster: "/videos/projects/dev-environment/neovim-zacess-v2.webp",
         alt: "A Git log, ripgrep search and diff summary in the shell, then a Python file opened in Neovim with bold keywords, italic comments and relative line numbers, the status line at the bottom",
-        caption: "The shell, then Neovim with its terminal palette colour scheme",
+        caption: "The shell, then Neovim in the same Zacess theme",
       },
       {
         src: "/videos/projects/dev-environment/fzf-zacess-v2.mp4",
@@ -126,6 +110,14 @@ const _dev_environment: Project = {
       },
     ],
     sections: [
+      { type: "h2", text: "See it work" },
+      {
+        type: "clip",
+        src: "/videos/projects/dev-environment/shell-zacess-v2.mp4",
+        poster: "/videos/projects/dev-environment/shell-zacess-v2.webp",
+        alt: "A new zsh session prints the welcome banner with a neutral machine name, cmds pages through the colour-coded command reference, then gs shows two modified files in red and glog shows the recent history of a demo project",
+        caption: "The welcome banner, the cmds reference and the short Git aliases in Zacess Deep Contrast Dark",
+      },
       { type: "h2", text: "Why it exists" },
       {
         type: "p",
@@ -138,67 +130,80 @@ const _dev_environment: Project = {
       { type: "h2", text: "How the folders fit together" },
       {
         type: "diagram",
-        code: `flowchart TD
-    Mac["mac-bootstrap"] --> Dot["shell<br/>zsh, bash, PowerShell 7<br/>Starship prompt"]
-    Win["windows-bootstrap"] --> Dot
-    Lin["linux-bootstrap"] --> Dot
-    Mac -- "OrbStack Ubuntu VM" --> Lin
-    Win -- "WSL2 Ubuntu" --> Lin
-    Mac --> Cfg["Config folders<br/>tmux, Neovim, CLI tools,<br/>VS Code, JetBrains, Eclipse,<br/>Zed, Git, SSH"]
-    Win --> Cfg
-    Lin --> Cfg
-    Zt["Zacess Themes release"] -- "sync-palette.py" --> Pal["terminal<br/>one palette file"]
-    Pal -- "build-themes.py" --> Themes["Terminal.app, iTerm2, Windows Terminal,<br/>Ptyxis, GNOME Terminal, Alacritty,<br/>Kitty, Ghostty and Hyper themes<br/>plus tmux theme files"]
-    Mac --> Pal
-    Win --> Pal
+        code: `flowchart TB
+    Mac["mac-bootstrap"] -- "OrbStack Ubuntu VM" --> Lin["linux-bootstrap"]
+    Win["windows-bootstrap"] -- "WSL2 Ubuntu" --> Lin
     Mac --> Sys["defaults<br/>captured OS settings"]
     Win --> Sys
-    Cfg --> Hooks["git-hooks<br/>core.hooksPath on every repo"]
+    Mac --> Dot["shell<br/>zsh, bash, PowerShell 7<br/>Starship prompt"]
+    Win --> Dot
+    Lin --> Dot
     A11y["accessibility<br/>shared statement"] -.-> Dot
-    A11y -.-> Pal`,
-        caption: "Each bootstrap installs the dotfiles and configs. One palette builds every terminal theme and the hooks guard every repository",
+    Mac --> Cfg["Config folders<br/>tmux, Neovim, CLI tools,<br/>VS Code, JetBrains,<br/>Eclipse, Zed, Git, SSH"]
+    Win --> Cfg
+    Lin --> Cfg
+    Cfg --> Hooks["git-hooks<br/>core.hooksPath<br/>on every repo"]`,
+        caption: "Each bootstrap installs the dotfiles and configs. The hooks guard every repository",
+      },
+      {
+        type: "diagram",
+        code: `flowchart TB
+    Zt["Zacess Themes release"] -- "sync-palette.py" --> Pal["terminal<br/>one palette file"]
+    Boot["mac-bootstrap and<br/>windows-bootstrap"] --> Pal
+    A11y["accessibility<br/>shared statement"] -.-> Pal
+    Pal --> Build["build-themes.py"]
+    Build --> Mt["macOS<br/>Terminal.app, iTerm2"]
+    Build --> Wt["Windows<br/>Windows Terminal"]
+    Build --> Lt["Linux<br/>Ptyxis, GNOME Terminal"]
+    Build --> Any["Cross-platform<br/>Alacritty, Kitty, Ghostty,<br/>Hyper and tmux"]`,
+        caption: "One palette builds every terminal theme",
       },
       {
         type: "table",
         headers: ["Layer", "Folders", "What they provide"],
         rows: [
-          ["Bootstrap", "setup/mac-bootstrap, setup/windows-bootstrap, setup/linux-bootstrap", "Package installs from a Brewfile or winget list, toolchains, cloning and linking every config, settings and optional extras"],
-          ["Shell", "shell", "Profiles split into numbered topic files, identical aliases, the Starship prompt and a colour-coded command reference"],
-          ["Terminal", "terminal/terminal, terminal/tmux", "The ten Zacess themes for every terminal and tmux with vi-style copy mode, session restore and a theme file per Zacess theme"],
-          ["Editors", "editors/neovim, editors/vscode, editors/jetbrains, editors/eclipse, editors/zed and more", "Neovim in Lua with LSP through Mason, VS Code settings and extensions, JetBrains plugin lists and keymaps, Eclipse preferences for Java and Zed settings, plus Arduino IDE, KiCad, MATLAB, Thonny, LTspice, Processing, Vivado, Notepad++ and Proteus, all on the same colour themes"],
-          ["Git and SSH", "git/gitconfig, git/git-hooks, git/ssh", "SSH commit signing, global safety hooks and per-host key selection"],
-          ["Desktop", "setup/defaults, apps/raycast, apps/rectangle, apps/obsidian, apps/zotero, apps/translucenttb", "Captured macOS, Windows and KDE settings, launcher hotkeys, window shortcuts, the Obsidian and Zotero themes and the Windows taskbar"],
-          ["Scenes", "apps/zacess-scenes", "Zacess Scenes, its settings file and the zs and zw commands"],
-          ["Tools", "terminal/cli-tools", "ripgrep, fzf, lazygit and zoxide defaults with the same theme"],
-          ["Mail", "email-setup-kit (its own repository)", "Custom domain email with SPF, DKIM, DMARC, filters and accessible signatures"],
+          ["Bootstrap", `[setup/mac-bootstrap](${TREE}/setup/mac-bootstrap), [setup/windows-bootstrap](${TREE}/setup/windows-bootstrap), [setup/linux-bootstrap](${TREE}/setup/linux-bootstrap)`, "Package installs from a Brewfile or winget list, toolchains, cloning and linking every config, settings and optional extras"],
+          ["Shell", `[shell](${TREE}/shell)`, "Profiles split into numbered topic files, identical aliases, the Starship prompt and a colour-coded command reference"],
+          ["Terminal", `[terminal/terminal](${TREE}/terminal/terminal), [terminal/tmux](${TREE}/terminal/tmux)`, "The ten Zacess themes for every terminal and tmux with vi-style copy mode, session restore and a theme file per Zacess theme"],
+          ["Editors", `[editors/neovim](${TREE}/editors/neovim), [editors/vscode](${TREE}/editors/vscode), [editors/jetbrains](${TREE}/editors/jetbrains), [editors/eclipse](${TREE}/editors/eclipse), [editors/zed](${TREE}/editors/zed), [editors/xcode](${TREE}/editors/xcode) and more`, "Neovim in Lua with LSP through Mason, VS Code settings and extensions, JetBrains plugin lists and keymaps, Eclipse preferences for Java and Zed settings, plus nano, Arduino IDE, KiCad, MATLAB, Thonny, LTspice, Processing, Vivado, Notepad++ and Proteus, all on the same colour themes"],
+          ["Git and SSH", `[git/gitconfig](${TREE}/git/gitconfig), [git/git-hooks](${TREE}/git/git-hooks), [git/ssh](${TREE}/git/ssh)`, "SSH commit signing, global safety hooks and per-host key selection"],
+          ["Desktop", `[setup/defaults](${TREE}/setup/defaults), [apps/raycast](${TREE}/apps/raycast), [apps/rectangle](${TREE}/apps/rectangle), [apps/obsidian](${TREE}/apps/obsidian), [apps/zotero](${TREE}/apps/zotero), [apps/translucenttb](${TREE}/apps/translucenttb)`, "Captured macOS, Windows and KDE settings, launcher hotkeys, window shortcuts, the Obsidian and Zotero themes and the Windows taskbar"],
+          ["Scenes", `[apps/zacess-scenes](${TREE}/apps/zacess-scenes)`, "Zacess Scenes, its settings file and the zs and zw commands"],
+          ["Tools", `[terminal/cli-tools](${TREE}/terminal/cli-tools)`, "ripgrep, fzf, lazygit and zoxide defaults with the same theme"],
+          ["Mail", "[email-setup-kit](https://github.com/zaccesss/email-setup-kit), a repository of its own", "Custom domain email with SPF, DKIM, DMARC, filters and accessible signatures"],
         ],
         caption: "The folders and their jobs",
       },
       {
         type: "p",
-        text: "The repository is cloned into one folder and each config is linked into place, so editing a file in it applies straight away. The Git and SSH configs are copied once instead, because they hold a person's own name, keys and hosts. Anyone can fork the repository and point the bootstrap at their own GitHub account.",
+        text: "The repository is cloned into one folder and each config is linked into place. Editing a file in it applies straight away. The Git and SSH configs hold a person's own name, keys and hosts, which is why they are copied once instead. Anyone can fork the repository and point the bootstrap at their own GitHub account.",
       },
       { type: "h2", text: "The shell" },
       {
         type: "p",
-        text: "Each platform's profile is a short loader that sources every numbered topic file in order: PATH, colours, navigation, Git, SSH, networking, Docker, Kubernetes, cloud tools and a file per language toolchain, with the Starship prompt last so it sees everything before it. The order matters. The colour file defines the variables the welcome banner and the cmds reference use. nvm is lazy-loaded through stub functions that replace themselves on first use, so the cost of loading it is paid once per session rather than on every new tab.",
+        text: "Each platform's profile is a short loader that sources every numbered topic file in order: PATH, colours, navigation, Git, SSH, networking, Docker, Kubernetes, cloud tools and a file per language toolchain, with the Starship prompt last so it sees everything before it. The order matters. The colour file defines the variables the welcome banner and the cmds reference use. nvm is lazy-loaded through stub functions that replace themselves on first use. The cost of loading it is paid once per session rather than on every new tab.",
+      },
+      { type: "h3", text: "Command-line tools" },
+      {
+        type: "p",
+        text: "lazygit, fzf and ripgrep are set up to use the terminal's own colour names rather than fixed themes. They follow light and dark mode with nothing to keep in step. lazygit's selected line is reversed and its diffs use plain red and green with bold reversed highlights for the changed words.",
       },
       {
         type: "clip",
-        src: "/videos/projects/dev-environment/shell-zacess-v2.mp4",
-        poster: "/videos/projects/dev-environment/shell-zacess-v2.webp",
-        alt: "A new zsh session prints the welcome banner with a neutral machine name, cmds pages through the colour-coded command reference, then gs shows two modified files in red and glog shows the recent history of a demo project",
-        caption: "The welcome banner, the cmds reference and the short Git aliases in Zacess Deep Contrast Dark",
+        src: "/videos/projects/dev-environment/lazygit-zacess-v2.mp4",
+        poster: "/videos/projects/dev-environment/lazygit-zacess-v2.webp",
+        alt: "lazygit with two modified files in the files panel, the README diff on the right with the added lines in green and the commit list below",
+        caption: "lazygit following the terminal palette",
       },
       { type: "h2", text: "One palette for every terminal" },
       {
         type: "p",
-        text: "All the colours live in one JSON file. A Python script writes the theme for every terminal from it and also regenerates the colour table in the guide, so the documentation can never drift from the real values. CI fails when a generated file is out of date or a colour drops below its contrast floor. That file now comes from the Zacess themes I publish: a second script copies the palette from a pinned release and moves the editor pins to the same release, so the terminals, tmux and the editors always change together.",
+        text: "All the colours live in one JSON file. A Python script writes the theme for every terminal from it and also regenerates the colour table in the guide, which keeps the documentation in step with the real values. CI fails when a generated file is out of date or a colour drops below its contrast floor. That file now comes from the Zacess themes I publish: a second script copies the palette from a pinned release and moves the editor pins to the same release. The terminals, tmux and the editors always change together.",
       },
       {
         type: "ul",
         items: [
-          "Dark mode uses vivid, saturated colours on pure black, because saturated colours are easier to tell apart at a glance",
+          "Dark mode uses vivid, saturated colours on pure black, which are easier to tell apart at a glance",
           "Light mode keeps the same hues and darkens each one only as far as it needs to reach 7:1 on white",
           "Bold text keeps its colour instead of switching to the bright row, which is the softer row in dark mode",
           "Text is near-white rather than pure white in dark mode to cut glare over long sessions",
@@ -217,28 +222,113 @@ const _dev_environment: Project = {
       },
       {
         type: "p",
-        text: "The clips that follow show the same palette carried across every tool: the shell, tmux, Neovim, lazygit, fzf, the hooks and Linux, in Zacess Deep Contrast Dark, then the same tmux layout in three more of the themes. tmux tabs take a colour from their window name and the current tab is a solid reversed block, so the active tab never depends on colour alone.",
+        text: "The clips on this page show the same palette carried across every tool: the shell, tmux, Neovim, lazygit, fzf, the hooks and Linux, all in Zacess Deep Contrast Dark. The gallery has the same tmux layout in three more of the themes. tmux tabs take a colour from their window name and the current tab is a solid reversed block. The active tab never depends on colour alone.",
       },
       {
         type: "p",
-        text: "Neovim uses a colour scheme written for this set that draws only with the terminal's own 16 colours, so it shows exactly the palette the terminal shows and switches with it. Meaning never rests on colour alone: selection, search matches and the mode block are reversed, keywords and errors are bold and diagnostics are underlined.",
+        text: "Neovim takes its colours from [zacess.nvim](https://github.com/zacesshq/zacess.nvim), the plugin that carries the same ten themes. It reads the theme zt last set and looks again whenever its window regains focus, which keeps it in step with the terminal. Meaning never rests on colour alone: selection, search matches and the mode block are reversed, keywords and errors are bold and diagnostics are underlined.",
       },
-      { type: "h2", text: "Command-line tools" },
+      { type: "h2", text: "One command for every theme" },
       {
         type: "p",
-        text: "lazygit, fzf and ripgrep are set up to use the terminal's own colour names rather than fixed themes, so they follow light and dark mode with nothing to keep in step. lazygit's selected line is reversed and its diffs use plain red and green with bold reversed highlights for the changed words.",
+        text: "zt is a small shell command on the Mac, Linux and Windows. Given a theme, it runs the apply script of every terminal, editor and app on the machine and links the matching tmux theme file. A running tmux changes at once. MATLAB and Microchip Studio take the change on their next start. It also sets the system text highlight from the theme's selection colour, which makes selected text in every other app match too.",
       },
       {
-        type: "clip",
-        src: "/videos/projects/dev-environment/lazygit-zacess-v2.mp4",
-        poster: "/videos/projects/dev-environment/lazygit-zacess-v2.webp",
-        alt: "lazygit with two modified files in the files panel, the README diff on the right with the added lines in green and the commit list below",
-        caption: "lazygit following the terminal palette",
+        type: "table",
+        headers: ["Command", "What it does"],
+        rows: [
+          ["zt <theme>", "Switches every terminal, editor and app to one of the ten Zacess themes"],
+          ["zt undo", "Goes back to the theme before the last change"],
+          ["zt <theme> --all", "Changes every device through a synced folder. Each one applies it once when a terminal next opens there"],
+          ["zt doctor", "Checks every installed theme file and every tool's own setting against the active theme with one line per tool. It fails on any drift"],
+          ["zt highlight default", "Puts the system's own text highlight back"],
+        ],
+        caption: "The zt commands added in version 2.1.0",
+      },
+      { type: "h2", text: "Every editor, one set of themes" },
+      {
+        type: "p",
+        text: "The editors get the same treatment as the terminals. VS Code, the JetBrains IDEs, Eclipse, Zed, Xcode and Neovim each have a folder with their settings, extensions or plugin lists. Every one of them runs the Zacess colour themes I publish for others too. One command, zt, switches every editor and terminal on a machine between the ten themes at once. I never end up reading code in two different palettes. Each editor also reports to WakaTime with file names, branch names and project folders hidden. My coding stats cover all of them without exposing what I work on. Arduino IDE, KiCad, MATLAB, Thonny, LTspice, Processing, Vivado, Notepad++ and Proteus have folders of their own on the same themes, as do the Obsidian and Zotero apps.",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dev-environment/editors/vscode-deep-contrast-dark.webp",
+        alt: "VS Code in Zacess Deep Contrast Dark: a TypeScript file on pure black with bold keywords, italic comments, cyan frames and a yellow outline on the selected file",
+        caption: "VS Code in Deep Contrast Dark",
+      },
+      { type: "h2", text: "A workspace for every project" },
+      {
+        type: "p",
+        text: "ide opens a project in its own tmux session: Neovim on top, a shell below, a scene that follows every command and a second window running lazygit. Version 2.5.0 added seven more layouts built from the same helpers, each named after the folder so two layouts of one project can be open at once. Version 2.12.0 added five more. On Windows the same tmux config runs in psmux, a native tmux. Every layout and short command works in PowerShell and Command Prompt as well as on macOS, Linux and WSL2.",
+      },
+      {
+        type: "table",
+        headers: ["Command", "What it opens"],
+        rows: [
+          ["ide", "Neovim, a shell, a scene and lazygit"],
+          ["idev", "Neovim with a shell, the dev server's logs and a scene along the bottom"],
+          ["itest", "Neovim with a test watcher for Vitest, npm, Laravel, pytest or Cargo"],
+          ["imon", "btop with docker ps and a scene"],
+          ["ilab", "Neovim with build and serial monitor shells for lab work"],
+          ["ilog", "Two log panes and a scene"],
+          ["ireview", "Neovim with the open pull requests and lazygit"],
+          ["iplay", "Zacess Games beside a scene, for a break"],
+          ["ifull", "The whole setup: Neovim over a shell, btop and a scene, with lazygit in a second window"],
+          ["inodes", "One pane for each server on a list, all connected over SSH"],
+          ["iwrite", "Neovim beside a live preview of the page being written"],
+          ["idata", "Neovim over a Python console and a shell"],
+          ["idb", "Neovim over a database console and a shell"],
+        ],
+        caption: "The same layouts in zsh, bash and PowerShell. Ctrl+B then f lists the projects to open",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dev-environment/setup/whole-setup-dark.webp",
+        alt: "One tmux window in Zacess Deep Contrast Dark. Neovim runs across the top with its file tree listing eight Lua scenes and build-passed.lua open beside it. Along the bottom are a shell with a short Git log and a build that passed, btop with processor load and network traffic and a pixel art harbour at night with a lighthouse and sailing boats",
+        caption: "What ifull opens: the editor, a shell, btop and a scene in one window",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dev-environment/setup/build-failing-dark.webp",
+        alt: "The same tmux window after a build fails. The shell shows a syntax error in report.py and the last pane has changed to a storm at night under a large FAILED banner with a cross, the words Something broke. The storm will pass. and the two lines of the error",
+        caption: "The same window when a build fails: the scene turns to a storm and says what broke in words",
+      },
+      {
+        type: "p",
+        text: "btop joined the palette in version 2.5.0 and now has all ten Zacess themes, every text colour at 4.5:1 or more on its background. zt also reaches programs that are already open: every tmux or psmux session, every running Neovim and btop on macOS and Linux change theme at once. Neovim also gained a debugger, a diff view, a key that shows a line's full error and a key that runs the current file in the pane below.",
+      },
+      { type: "h2", text: "Calm scenes in the terminal" },
+      {
+        type: "p",
+        text: "Version 2.2.0 brought [Zacess Scenes](/projects/zacess) to every machine. Each bootstrap installs the newest release binary checked against its checksum. It also installs bacon for watch mode and links a settings file into place. The settings pick calm pass scenes and slow fail scenes on shuffle every five minutes, calm motion, the bells sound set at volume 40 and quiet hours from 22:00 to 07:00. There is no theme in that file on purpose: Scenes reads the theme zt last set. A scene always matches the terminal.",
+      },
+      {
+        type: "p",
+        text: "Version 2.11.0 added eight scenes of my own, written in Lua. One greets me by the time of day, one is a departure board of my projects and one flies a drone that maps hills with lidar as it goes. In another a football team scores when the build passes and misses when it fails.",
+      },
+      {
+        type: "table",
+        headers: ["Command", "What it does"],
+        rows: [
+          ["zs", "A random calm scene"],
+          ["zs <scene>", "One scene by name, such as zs koi-pond"],
+          ["zs list, zs sounds, zs themes", "Every scene and sound set, a sound set played aloud and the themes with the active one marked"],
+          ["zs config, zs new, zs snap", "Opens the settings, writes a starter Lua scene and saves an SVG still of a scene"],
+          ["zw", "Watches the current project in any language and checks it again on every save"],
+          ["zwc, zwt, zwa", "The same in a Rust project with Clippy, with the tests and with check-all"],
+        ],
+        caption: "The same commands in zsh, bash and PowerShell",
+      },
+      {
+        type: "image",
+        src: "/images/projects/zacess/scenes/watch-pass-v3.webp",
+        alt: "Watch mode while a build passes: a pixel art sea in bands of deep blue and purple with teal ripples, white gulls and a yellow sun, a large green ALL GOOD banner with a check mark on a black panel and a status bar reading my-project, check, passing, 0 warnings, 12s ago",
+        caption: "What zw shows while a build passes, in Deep Contrast Dark",
       },
       { type: "h2", text: "Hooks that guard every repository" },
       {
         type: "p",
-        text: "The Git hooks are set globally through core.hooksPath, so they run whatever makes the commit: a terminal, an IDE or a script. pre-commit blocks known secret patterns such as cloud keys and access tokens, files of 50 MB or more not tracked by Git LFS and .env files. pre-push blocks a force push that would rewrite the history of main. Every block has a deliberate escape hatch for a confirmed false positive.",
+        text: "The Git hooks are set globally through core.hooksPath. They run whatever makes the commit: a terminal, an IDE or a script. pre-commit blocks known secret patterns such as cloud keys and access tokens, files of 50 MB or more not tracked by Git LFS and .env files. pre-push blocks a force push that would rewrite the history of main. Every block has a deliberate escape hatch for a confirmed false positive.",
       },
       {
         type: "clip",
@@ -264,86 +354,10 @@ const _dev_environment: Project = {
         alt: "Ubuntu 26.04 in OrbStack on the Mac running the Linux profile in bash: the same welcome banner, the numbered topic files and a Git log of a demo project",
         caption: "The same dotfiles on Ubuntu in OrbStack, running bash",
       },
-      { type: "h2", text: "Every editor, one set of themes" },
+      { type: "h3", text: "The same desktop on every machine" },
       {
         type: "p",
-        text: "The editors get the same treatment as the terminals. VS Code, the JetBrains IDEs, Eclipse, Zed, Xcode and Neovim each have a folder with their settings, extensions or plugin lists. Every one of them runs the Zacess colour themes I publish for others too. One command, zt, switches every editor and terminal on a machine between the ten themes at once, so I never end up reading code in two different palettes. Each editor also reports to WakaTime, with file names, branch names and project folders hidden, so my coding stats cover all of them without exposing what I work on. Arduino IDE, KiCad, MATLAB, Thonny, LTspice, Processing, Vivado, Notepad++ and Proteus have folders of their own on the same themes, as do the Obsidian and Zotero apps.",
-      },
-      {
-        type: "image",
-        src: "/images/projects/dev-environment/editors/vscode-deep-contrast-dark.webp",
-        alt: "VS Code in Zacess Deep Contrast Dark: a TypeScript file on pure black with bold keywords, italic comments, cyan frames and a yellow outline on the selected file",
-        caption: "VS Code in Deep Contrast Dark",
-      },
-      { type: "h2", text: "One command for every theme" },
-      {
-        type: "p",
-        text: "zt is a small shell command on the Mac, Linux and Windows. Given a theme, it runs the apply script of every terminal, editor and app on the machine and links the matching tmux theme file, so a running tmux changes at once. MATLAB and Microchip Studio take the change on their next start. It also sets the system text highlight from the theme's selection colour, so selected text in every other app matches too.",
-      },
-      {
-        type: "table",
-        headers: ["Command", "What it does"],
-        rows: [
-          ["zt <theme>", "Switches every terminal, editor and app to one of the ten Zacess themes"],
-          ["zt undo", "Goes back to the theme before the last change"],
-          ["zt <theme> --all", "Changes every device through a synced folder. Each one applies it once when a terminal next opens there"],
-          ["zt doctor", "Checks every installed theme file and every tool's own setting against the active theme with one line per tool. It fails on any drift"],
-          ["zt highlight default", "Puts the system's own text highlight back"],
-        ],
-        caption: "The zt commands added in version 2.1.0",
-      },
-      { type: "h2", text: "Calm scenes in the terminal" },
-      {
-        type: "p",
-        text: "Version 2.2.0 brought [Zacess Scenes](/projects/zacess) to every machine. Each bootstrap installs the newest release binary checked against its checksum. It also installs bacon for watch mode and links a settings file into place. The settings pick a few calm pass scenes and slow fail scenes on shuffle every ten minutes, calm motion, the bells sound set at volume 40 and quiet hours from 22:00 to 07:00. There is no theme in that file on purpose: Scenes reads the theme zt last set, so a scene always matches the terminal.",
-      },
-      {
-        type: "table",
-        headers: ["Command", "What it does"],
-        rows: [
-          ["zs", "A random calm scene"],
-          ["zs <scene>", "One scene by name, such as zs koi-pond"],
-          ["zs list, zs sounds, zs themes", "Every scene and sound set, a sound set played aloud and the themes with the active one marked"],
-          ["zs config, zs new, zs snap", "Opens the settings, writes a starter Lua scene and saves an SVG still of a scene"],
-          ["zw", "Watches the build in the current Rust project"],
-          ["zwc, zwt, zwa", "The same with Clippy, with the tests and with check-all"],
-        ],
-        caption: "The same commands in zsh, bash and PowerShell",
-      },
-      {
-        type: "image",
-        src: "/images/projects/zacess/scenes/watch-pass-v2.webp",
-        alt: "Watch mode while a build passes: a pixel art sea in bands of deep blue and purple with teal ripples, white gulls and a yellow sun, a large green ALL GOOD banner with a check mark on a black panel and a status bar reading my-project, check, passing, 0 warnings, 12s ago",
-        caption: "What zw shows while a Rust build passes, in Deep Contrast Dark",
-      },
-      { type: "h2", text: "A workspace for every project" },
-      {
-        type: "p",
-        text: "ide opens a project in its own tmux session: Neovim on top, a shell below, a scene that follows every command and a second window running lazygit. Version 2.5.0 added seven more layouts built from the same helpers, each named after the folder so two layouts of one project can be open at once. On Windows the same tmux config runs in psmux, a native tmux, so every layout and short command works in PowerShell and Command Prompt as well as on macOS, Linux and WSL2.",
-      },
-      {
-        type: "table",
-        headers: ["Command", "What it opens"],
-        rows: [
-          ["ide", "Neovim, a shell, a scene and lazygit"],
-          ["idev", "Neovim with a shell, the dev server's logs and a scene along the bottom"],
-          ["itest", "Neovim with a test watcher for Vitest, npm, Laravel, pytest or Cargo"],
-          ["imon", "btop with docker ps and a scene"],
-          ["ilab", "Neovim with build and serial monitor shells for lab work"],
-          ["ilog", "Two log panes and a scene"],
-          ["ireview", "Neovim with the open pull requests and lazygit"],
-          ["iplay", "Zacess Games beside a scene, for a break"],
-        ],
-        caption: "The same layouts in zsh, bash and PowerShell. Ctrl+B then f lists the projects to open",
-      },
-      {
-        type: "p",
-        text: "btop joined the palette in the same release with eight generated Zacess themes, every text colour at 4.5:1 or more on its background. zt now reaches programs that are already open: every tmux or psmux session, every running Neovim and btop on macOS and Linux change theme at once. Neovim also gained a debugger, a diff view, a key that shows a line's full error and a key that runs the current file in the pane below.",
-      },
-      { type: "h2", text: "The same desktop on every machine" },
-      {
-        type: "p",
-        text: "The settings folder captures how each operating system is set up and replays it: macOS defaults, the Windows registry and the KDE Plasma desktop on Fedora, which runs a Windows 11 style taskbar, the high contrast colour schemes and the same window snapping keys as the Mac. On Fedora the light and dark global themes switch by time of day, the see-through taskbar is a 15 percent tint over the blur with a centred start menu and the desktop, lock screen and login screen each have a wallpaper slideshow. On Windows TranslucentTB tints the taskbar over the desktop and turns it solid when a window is maximised. Some choices follow me everywhere because I rely on them. The pointer is larger and yellow with a black outline on all three systems, wallpapers sorted into categories shuffle every five minutes and the screen saver and lock always come before the display turns off, so a long build or download never stops while the machine is plugged in.",
+        text: "The settings folder captures how each operating system is set up and replays it on the next one, writing only the values that differ: macOS defaults, the Windows registry and the KDE Plasma desktop on Fedora, which runs a Windows 11 style taskbar, the high contrast colour schemes and the same window snapping keys as the Mac. On Fedora the light and dark global themes switch by time of day, the see-through taskbar is a 15 percent tint over the blur with a centred start menu and the desktop, lock screen and login screen each have a wallpaper slideshow. On Windows TranslucentTB tints the taskbar over the desktop and turns it solid when a window is maximised. Some choices follow me everywhere because I rely on them. The pointer is larger and yellow with a black outline on all three systems, wallpapers sorted into categories shuffle every five minutes and the screen saver and lock always come before the display turns off. A long build or download never stops while the machine is plugged in.",
       },
       {
         type: "p",
@@ -359,13 +373,18 @@ const _dev_environment: Project = {
           ["29 October 2026", "2.1.0 to 2.3.0", "The KDE Plasma desktop on Fedora kept as code, then Zacess Scenes and Zacess Games on every machine"],
           ["30 October 2026", "2.4.0", "The ide workspace, a Neovim catch-up, scenes that follow each command and zt pin"],
           ["1 November 2026", "2.5.0", "psmux on Windows, seven more layouts, btop in the Zacess themes and zt reloading open programs"],
+          ["3 November 2026", "2.6.0", "nano set up the same on every machine, psmux in the Windows bootstrap and the Obsidian vault in a plain folder outside any cloud sync"],
+          ["4 November 2026", "2.7.0 to 2.10.0", "Obsidian on the four Zacess community themes and nano showing the theme's own colours on every machine"],
+          ["8 November 2026", "2.11.0", "The gentler Warm pair, which makes ten themes everywhere, eight scenes of my own and the pictures and clips recorded again"],
+          ["11 November 2026", "2.12.0", "Five more layouts and a settings file for each machine that never leaves it"],
+          ["19 and 20 November 2026", "2.13.0 and 2.14.0", "The scene pane works with the newest Zacess Scenes again and an older JetBrains theme plugin on Linux moves up to the pinned release"],
         ],
         caption: "Each release is in the changelog of the public repository",
       },
       { type: "h2", text: "What is next" },
       {
         type: "p",
-        text: "The btop themes move into the Zacess themes repository with the other targets, then go to btop itself as a pull request so they ship with it. Zacess Scenes and Zacess Games read the theme when they start, so the next step there is following a zt switch while they run. psmux does not reflow text that scrolled away while a pane was small, which leaves the welcome banner cut off after a resize until the pane is refreshed. That is noted for now and worth fixing in psmux itself.",
+        text: "btop has taken the eight contrast themes into its own repository and they ship with its next release. The Warm pair is waiting there as a second pull request. The next version here brings transcribe, a command that writes what is said in a recording to a text file and subtitles without sending it anywhere. Zacess Scenes and Zacess Games read the theme when they start. The step after that is following a zt switch while they run. psmux does not reflow text that scrolled away while a pane was small, which leaves the welcome banner cut off after a resize until the pane is refreshed. That is noted for now and worth fixing in psmux itself.",
       },
       { type: "h2", text: "Keeping it consistent" },
       {

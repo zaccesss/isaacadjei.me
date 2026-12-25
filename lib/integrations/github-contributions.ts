@@ -1,3 +1,4 @@
+import { mustRead } from "@/lib/core/must-read"
 import { supabase } from "@/lib/core/supabase"
 import { GH_OWNER } from "@/lib/site-config"
 
@@ -112,10 +113,13 @@ export async function getStoredGithubContributions(scope: ContributionScope): Pr
   const sinceIso = since.toISOString().slice(0, 10)
   const todayIso = new Date().toISOString().slice(0, 10)
 
-  const [{ data: days }, { data: years }] = await Promise.all([
+  const [daysResult, yearsResult] = await Promise.all([
     supabase.from(TABLES[scope].days).select("date, count").gte("date", sinceIso).lte("date", todayIso).order("date"),
     supabase.from(TABLES[scope].years).select("year, commits, pull_requests, reviews, issues, total"),
   ])
+  if (scope === "full") mustRead("GitHub contributions", daysResult, yearsResult)
+  const { data: days } = daysResult
+  const { data: years } = yearsResult
 
   const currentYearRow = years?.find((y) => y.year === new Date().getFullYear())
   const allTimeTotal = (years ?? []).reduce((sum, y) => sum + y.total, 0)

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { useSearchParams } from "next/navigation"
 import { ExternalLink, Search } from "lucide-react"
 import type { BlogPost } from "@/data/blog"
@@ -398,27 +398,33 @@ export default function SearchClient({ posts, tils, projects, publications, rese
           )}
 
           {versions && versions.count > 0 && (
-            <ResultSection heading={`Changelog (${versions.count})`}>
+            <ResultSection
+              heading={`Changelog (${versions.count})`}
+              more={
+                <Link href={"/changelog?q=" + encodeURIComponent(debounced.trim())} className="body-link inline-flex min-h-11 items-center text-sm">
+                  View {versions.count === 1 ? "this match" : "all " + versions.count + " matches"} in the changelog
+                </Link>
+              }
+            >
               {versions.items.map(item => (
                 <ResultCard key={item.version} href={"/changelog/" + item.version} badge="Site release"
                   title={item.title} body={item.summary} date={item.date} query={debounced} />
               ))}
-              <Link href={"/changelog?q=" + encodeURIComponent(debounced.trim())} className="body-link inline-flex min-h-11 items-center text-sm">
-                View {versions.count === 1 ? "this match" : "all " + versions.count + " matches"} in the changelog
-              </Link>
             </ResultSection>
           )}
 
           {matchedReleases.length > 0 && (
-            <ResultSection heading={`Project releases (${matchedReleases.length})`}>
-              {matchedReleases.slice(0, 10).map((r) => (
-                <ResultCard key={r.href} href={r.href} badge={r.project} title={r.title} body={r.summary} date={fmtMonth(r.month)} query={debounced} />
-              ))}
-              {matchedReleases.length > 10 && (
+            <ResultSection
+              heading={`Project releases (${matchedReleases.length})`}
+              more={matchedReleases.length > 10 && (
                 <Link href={`/releases?q=${encodeURIComponent(debounced)}`} className="body-link inline-flex min-h-11 items-center text-sm">
                   See all {matchedReleases.length} matching releases
                 </Link>
               )}
+            >
+              {matchedReleases.slice(0, 10).map((r) => (
+                <ResultCard key={r.href} href={r.href} badge={r.project} title={r.title} body={r.summary} date={fmtMonth(r.month)} query={debounced} />
+              ))}
             </ResultSection>
           )}
 
@@ -472,14 +478,14 @@ export default function SearchClient({ posts, tils, projects, publications, rese
                         href={issue.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+                        className="group flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
                       >
-                        <div className="space-y-1 min-w-0">
-                          <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                        <div className="space-y-1 min-w-0 max-w-full">
+                          <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors sm:line-clamp-2">
                             <Highlight text={issue.title} query={debounced} />
                           </p>
                           {issue.subtitle && (
-                            <p className="text-xs text-muted-foreground line-clamp-1">
+                            <p className="text-xs text-muted-foreground line-clamp-1 max-sm:line-clamp-2">
                               <Highlight text={issue.subtitle} query={debounced} />
                             </p>
                           )}
@@ -516,15 +522,18 @@ export default function SearchClient({ posts, tils, projects, publications, rese
 
 function ResultSection({
   heading,
+  more,
   children,
 }: {
   heading: string
+  more?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
     <section className="space-y-4">
       <h2 className="text-base font-semibold">{heading}</h2>
       <ul className="space-y-3">{children}</ul>
+      {more}
     </section>
   )
 }
@@ -548,13 +557,13 @@ function ResultCard({
     <li>
       <Link
         href={href}
-        className="group flex items-start justify-between gap-4 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
+        className="group flex items-start justify-between gap-4 max-sm:flex-col max-sm:gap-1.5 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted/60 hover:border-primary/40 p-4 transition-colors"
       >
-        <div className="space-y-1.5 min-w-0">
+        <div className="space-y-1.5 min-w-0 max-w-full">
           <span className="text-xs font-medium text-muted-foreground border border-border/60 rounded px-1.5 py-0.5">
             {badge}
           </span>
-          <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors line-clamp-2">
+          <p className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors sm:line-clamp-2">
             <Highlight text={title} query={query} />
           </p>
           <p className="text-xs text-muted-foreground line-clamp-2">

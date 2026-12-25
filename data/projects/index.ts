@@ -1,6 +1,5 @@
 import type { ContentBlock } from "@/data/blog"
 
-export type ProductCardBlock = { type: "product"; heading: string; text: string; href: string }
 export type StudioBlock = { type: "studio" }
 export type HardwareModel = {
   id: string
@@ -12,7 +11,9 @@ export type HardwareModel = {
   stillAlt?: string
 }
 export type ModelsBlock = { type: "models"; models: HardwareModel[] }
-export type ProjectBlock = ContentBlock | ProductCardBlock | StudioBlock | ModelsBlock
+export type SwatchesBlock = { type: "swatches"; items: { name: string; text: string; background: string }[]; caption?: string }
+export type SimulationBlock = { type: "simulation"; machine: "lift" | "mill"; caption?: string }
+export type ProjectBlock = ContentBlock | StudioBlock | ModelsBlock | SwatchesBlock | SimulationBlock
 
 export interface Project {
   id: string
@@ -30,12 +31,14 @@ export interface Project {
   clips?: { src: string; poster: string; alt: string; caption?: string; captions?: string }[]
   github?: string
   demo?: string
+  demoLabel?: string
   date: string
   highlights: string[]
   releaseRepos?: { name: string; repo: string }[]
   ongoing?: boolean
   cover?: string
   coverDark?: string
+  coverFromTop?: boolean
   order?: number
   status?: "live" | "in-progress" | "completed" | "archived" | "research"
   links?: { label: string; url: string }[]
@@ -44,6 +47,11 @@ export interface Project {
   references?: { title: string; url: string; note?: string }[]
   getInvolved?: { discussions?: boolean; roadmap?: string }
 }
+
+export type ProjectSummary = Pick<
+  Project,
+  "id" | "title" | "description" | "technologies" | "category" | "date" | "status" | "ongoing" | "cover" | "coverDark" | "coverFromTop" | "images"
+>
 
 import _0 from "./items/audio-amplifier"
 import _1 from "./items/led-cube"
@@ -86,14 +94,3 @@ const all: Project[] = [
 ]
 
 export const projects: Project[] = [...all].sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-
-export const CATEGORY_LABELS: Record<string, string> = {
-  academic: "Academic",
-  embedded: "Embedded",
-  hardware: "Hardware",
-  iot: "IoT",
-  other: "Other",
-  software: "Software",
-  web: "Web",
-  cybersecurity: "Cybersecurity",
-}

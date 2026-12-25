@@ -1,8 +1,9 @@
 import { unstable_cache } from "next/cache"
 import { supabase } from "@/lib/core/supabase"
-import { readAll, readPaged } from "@/lib/core/supabase-read-all"
+import { readPaged } from "@/lib/core/supabase-read-all"
 import { isPublicEditor, publicCodingDay, languageName, publicEditorName, publicProjectName, withoutSiteProject } from "@/lib/integrations/wakatime-editors"
-import { longestRun, isCode, utcHoursToLondon } from "@/lib/stats/stats-helpers"
+import { currentRun, longestRun, isCode, utcHoursToLondon } from "@/lib/stats/stats-helpers"
+import { getMusicSummary, hoursOf, weekdaysOf } from "@/lib/stats/music"
 import { summarise, sessionMinutes, type GameSessionRow, type PlaytimeRow, type GenreRow, type GamingSummary } from "@/lib/stats/gaming"
 
 export type Named = { name: string; value: number }
@@ -151,9 +152,9 @@ async function compute(scope: "public" | "full"): Promise<PublicStats> {
   const weekIndex = new Map(twelveWeeks.map((w, i) => [w, i]))
   const weeks: Week[] = twelveWeeks.map((name) => ({ name, coding: 0, gaming: 0, plays: 0, github: 0 }))
 
-  const [waka, plays, sessionsRes, playtimeRes, genresRes, ghDays, apps, geocodes] = await Promise.all([
+  const [waka, music, sessionsRes, playtimeRes, genresRes, ghDays, apps, geocodes] = await Promise.all([
     supabase.from("wakatime_daily").select("date, total_seconds, languages, editors, hours, projects, operating_systems").gte("date", date(365)).order("date"),
-    readAll<{ played_at: string }>("listening_history", "played_at", { column: "played_at", value: iso(365) }),
+    getMusicSummary(365, 1).catch((e: unknown) => { console.error("[public-stats]", e instanceof Error ? e.message : "error"); return null }),
     supabase.from("game_sessions").select("id, device, game, started_at, last_seen, ended_at, samples, cpu_sum, gpu_sum, peak_cpu, peak_gpu").gte("started_at", iso(90)).limit(2000),
     supabase.from("game_playtime").select("platform, game, minutes, last_played").order("minutes", { ascending: false }).limit(50),
     supabase.from("game_genres").select("game, genres"),
@@ -200,8 +201,7 @@ async function compute(scope: "public" | "full"): Promise<PublicStats> {
     const w = weekIndex.get(weekKey(d))
     if (w != null) weeks[w].coding += r.total_seconds / 3600
   }
-  let streak = 0
-  for (let cur = new Date(now); activeDates.has(cur.toISOString().slice(0, 10)); cur = new Date(cur.getTime() - DAY)) streak++
+  const streak = currentRun(activeDates, date(0))
   const top = (m: Map<string, number>, n = 8, div = 3600): Named[] => [...m.entries()].map(([name, v]) => ({ name, value: round(v / div) })).sort((a, b) => b.value - a.value).slice(0, n)
 
   const sum = (values: Iterable<number>) => [...values].reduce((a, v) => a + v, 0)
@@ -213,34 +213,19 @@ async function compute(scope: "public" | "full"): Promise<PublicStats> {
     return new Map([...m].map(([k, v]) => [k, (v / (totals.get(k.split("|")[0]) || 1)) * 100 * 3600]))
   }
 
-  const fmtHour = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hour12: false })
-  const fmtDay = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short" })
-  const dayIndex: Record<string, number> = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }
-  const grid = new Map<string, number>()
   const playMonth = new Map<string, number>()
-  const playWeekday = [0, 0, 0, 0, 0, 0, 0]
-  const playHour = Array(24).fill(0) as number[]
   const weekdayMonth = new Map<string, number>()
-  const playDays = new Set<string>()
-  const fmtDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" })
-  const playsPerDay = new Map<string, number>()
-  let plays30 = 0
-  for (const p of plays) {
-    const at = new Date(p.played_at)
-    if (p.played_at >= iso(30)) plays30++
-    const d = dayIndex[fmtDay.format(at)] ?? 0
-    const h = Number(fmtHour.format(at)) % 24
-    grid.set(`${d}|${h}`, (grid.get(`${d}|${h}`) ?? 0) + 1)
-    playWeekday[d]++
-    playHour[h]++
-    weekdayMonth.set(`${p.played_at.slice(0, 7)}|${d}`, (weekdayMonth.get(`${p.played_at.slice(0, 7)}|${d}`) ?? 0) + 1)
-    playDays.add(p.played_at.slice(0, 10))
-    const londonDate = fmtDate.format(at)
-    playsPerDay.set(londonDate, (playsPerDay.get(londonDate) ?? 0) + 1)
-    playMonth.set(p.played_at.slice(0, 7), (playMonth.get(p.played_at.slice(0, 7)) ?? 0) + 1)
-    const w = weekIndex.get(weekKey(at))
-    if (w != null) weeks[w].plays++
+  const playsPerDay = new Map<string, number>((music?.daily ?? []).map((d) => [d.date, d.count]))
+  for (const [day, count] of playsPerDay) {
+    const at = new Date(`${day}T12:00:00Z`)
+    const month = day.slice(0, 7)
+    const slot = `${month}|${(at.getUTCDay() + 6) % 7}`
+    playMonth.set(month, (playMonth.get(month) ?? 0) + count)
+    weekdayMonth.set(slot, (weekdayMonth.get(slot) ?? 0) + count)
+    const w = day >= date(84) ? weekIndex.get(weekKey(at)) : undefined
+    if (w != null) weeks[w].plays += count
   }
+  const playGrid = music?.grid ?? []
 
   const gaming = summarise((sessionsRes.data ?? []) as GameSessionRow[], (playtimeRes.data ?? []) as PlaytimeRow[], (genresRes.data ?? []) as GenreRow[])
   const deviceGame = new Map<string, number>()
@@ -325,17 +310,17 @@ async function compute(scope: "public" | "full"): Promise<PublicStats> {
       languageGroups: languageGroups(shares ? asShares(lang) : lang),
     },
     music: {
-      plays30,
-      totalPlays: plays.length,
+      plays30: music?.totals.last30 ?? 0,
+      totalPlays: music?.totals.plays ?? 0,
       months: sortedMonths(playMonth),
-      grid: [...grid.entries()].map(([k, value]) => { const [day, hour] = k.split("|").map(Number); return { day, hour, value } }),
-      weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((name, i) => ({ name, value: playWeekday[i] })),
-      hours: playHour,
+      grid: playGrid.flatMap((value, i) => (value > 0 ? [{ day: Math.floor(i / 24), hour: i % 24, value }] : [])),
+      weekdays: weekdaysOf(playGrid).map((value, i) => ({ name: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i], value })),
+      hours: hoursOf(playGrid),
       weekdayMonths: [...weekdayMonth.entries()].map(([k, value]) => { const [month, day] = k.split("|"); return { month, day: Number(day), value } }).sort((a, b) => a.month.localeCompare(b.month)),
       perDay: [...playsPerDay.values()],
     },
     gamingMore: { deviceTree: tree(deviceGame, (d) => (d === "ps5" ? "PS5" : d === "pc" ? "Gaming PC" : d), (m) => round(m / 60)), lengths: sessionLengths, deviceLengths: [...deviceLengths.entries()].map(([name, values]) => ({ name, values })) },
-    activeDays: activeDayScores([new Set(daily.map((d) => d.date)), playDays, gameDays, ghActive]),
+    activeDays: activeDayScores([new Set(daily.map((d) => d.date)), new Set(playsPerDay.keys()), gameDays, ghActive]),
     gaming,
     github: {
       total30: g30,
@@ -369,5 +354,5 @@ async function compute(scope: "public" | "full"): Promise<PublicStats> {
   }
 }
 
-export const getPublicStats = unstable_cache(() => compute("public"), ["public-stats-v8"], { revalidate: 3600 })
-export const getFullStats = unstable_cache(() => compute("full"), ["full-stats-v1"], { revalidate: 3600 })
+export const getPublicStats = unstable_cache(() => compute("public"), ["public-stats-v9"], { revalidate: 3600 })
+export const getFullStats = unstable_cache(() => compute("full"), ["full-stats-v2"], { revalidate: 3600 })

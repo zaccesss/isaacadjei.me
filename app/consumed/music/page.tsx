@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import { Suspense } from "react"
 import MusicContent from "./MusicContent"
 
 export const metadata: Metadata = sharePage({
@@ -12,8 +11,6 @@ export const metadata: Metadata = sharePage({
 
 export default function MusicPage() {
   return (
-    <Suspense>
-      <MusicContent />
-    </Suspense>
+    <MusicContent />
   )
 }

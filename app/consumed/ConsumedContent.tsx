@@ -4,7 +4,7 @@ import { useState } from "react"
 import ListControls, { type FilterGroup } from "@/components/shared/lists/ListControls"
 import { yearOptions } from "@/components/shared/lists/useListQuery"
 import { useDatedQuery } from "@/components/shared/lists/useDatedQuery"
-import { useSearchParams } from "next/navigation"
+import { usePreview } from "@/components/shared/lists/useListQuery"
 import {
   BookOpen, Headphones, Tv2,
   Newspaper, BookMarked, Globe,
@@ -65,8 +65,7 @@ export type ConsumedHubData = {
 }
 
 export default function ConsumedContent({ videos, podcasts, books, resources, articles, others, overview }: ConsumedHubData) {
-  const searchParams = useSearchParams()
-  const preview = searchParams.get("preview") === "1"
+  const preview = usePreview()
 
   const [activeVideos, setActiveVideos] = useState<Set<string>>(new Set())
 

@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import { sharePage } from "@/lib/content/share-image"
 import { pageCard } from "@/lib/content/page-cards"
-import Link from "next/link"
+import Link from "@/components/shared/IntentLink"
 import { Separator } from "@/components/ui/separator"
+import AnalyticsChoice from "@/components/shared/AnalyticsChoice"
 import PageHeader from "@/components/layout/PageHeader"
 
 export const metadata: Metadata = sharePage({
@@ -37,7 +38,7 @@ export default function PrivacyPage() {
   return (
     <div className="container max-w-3xl py-24 space-y-12">
       <PageHeader title="Privacy Policy">
-        <p className="text-sm text-muted-foreground tabular-nums">Last updated: November 2026</p>
+        <p className="text-sm text-muted-foreground tabular-nums">Last updated: December 2026</p>
         <p className="text-lg text-muted-foreground leading-relaxed">
           This page covers how Isaac Adjei handles your data, who owns the content on this site
           and the terms under which you access it. By using this site you agree to the terms
@@ -129,9 +130,9 @@ export default function PrivacyPage() {
             >
               Vercel Web Analytics
             </a>
-            , which is cookieless and anonymous. None of these run on the private parts of the site. You
-            can block any of them with your browser settings or an extension without affecting the
-            site.
+            , which is cookieless and anonymous. None of these run on the private parts of the site. The{" "}
+            <a href="#analytics-choice" className="body-link">switch at the end of this page</a> turns Google Analytics
+            off in this browser and removes its cookies. The site works the same without it.
           </p>
           <p className="mt-3">
             Blog posts, Today I Learned entries, notes and newsletter issues also record anonymous
@@ -310,7 +311,26 @@ export default function PrivacyPage() {
         </div>
 
         <div>
-          <h2>Maps, embeds and rate limiting</h2>
+          <h2>Hosting and error reports</h2>
+          <p>
+            The site is hosted by <Ext href="https://vercel.com/legal/privacy-policy">Vercel</Ext> behind Cloudflare. Both
+            receive your IP address and browser details with each page you open, as any web host does. Guestbook
+            entries, friend requests and scroll-depth events are stored in a database run by{" "}
+            <Ext href="https://supabase.com/privacy">Supabase</Ext>. Counts and rate limits are kept by{" "}
+            <Ext href="https://upstash.com/trust/privacy.pdf">Upstash</Ext>. When you
+            react to a piece of writing, only the page, the emoji and the time are kept. Cloudflare turns away crawlers that copy the site in bulk, by the name they give. That does not affect
+            anyone reading it.
+          </p>
+          <p className="mt-3">
+            If a page breaks in your browser, a report of the error goes to{" "}
+            <Ext href="https://sentry.io/privacy/">Sentry</Ext>, which stores it in the EU. It holds the error, the address of the page,
+            the kind of browser and device and the last few steps before it, such as a button pressed. It never holds what
+            you type.
+          </p>
+        </div>
+
+        <div>
+          <h2>Maps, embeds, live status and rate limiting</h2>
           <p>
             The public stats pages include a map of where my job search has reached. Loading it
             fetches map styles, tiles and satellite imagery from{" "}
@@ -324,13 +344,23 @@ export default function PrivacyPage() {
             services when they load and may set their own cookies under their own policies.
           </p>
           <p className="mt-3">
+            The cards that show what I am doing now connect your browser to{" "}
+            <Ext href="https://github.com/Phineas/lanyard">Lanyard</Ext>, a service that shares my Discord status. Their
+            pictures come from Discord and Spotify. Those services receive your IP address in the normal way. The cards show
+            my status and send nothing about you.
+          </p>
+          <p className="mt-3">
+            The simulations on the goods lift and CNC pages run inside your browser. What you press stays on your device.
+          </p>
+          <p className="mt-3">
             The photos, covers and demo clips on this site load from media.isaacadjei.me, which is
             stored and served by <Ext href="https://developers.cloudflare.com/r2/">Cloudflare R2</Ext>.
             Cloudflare receives your IP address and browser details for each request in the normal way
             any web server does. Its bot protection may set a short-lived security cookie to tell
             people from automated traffic (see{" "}
             <Ext href="https://www.cloudflare.com/privacypolicy/">Cloudflare&apos;s Privacy Policy</Ext>).
-            I do not receive any record of who loaded which image.
+            I do not receive any record of who loaded which image. The scenes and recordings on the Zacess page load
+            from media.zacess.com, which Cloudflare serves in the same way.
           </p>
           <p className="mt-3">
             The Consumed pages show book covers from{" "}
@@ -371,7 +401,7 @@ export default function PrivacyPage() {
             link counts described above, the site sets a cookie named no_count in my browser. It
             holds only that choice and it is never set in a visitor&apos;s browser.
             Google Analytics sets its own analytics cookies as
-            described above. Cloudflare, which sits in front of this site and its images, may set a
+            described above, unless you turn it off at the end of this page. Cloudflare, which sits in front of this site and its images, may set a
             short-lived security cookie (__cf_bm) to tell people from automated traffic; it holds no
             personal details. No advertising cookies are used. If
             you sign in with GitHub to leave a comment via the embedded{" "}
@@ -459,6 +489,12 @@ export default function PrivacyPage() {
             </Link>
             .
           </p>
+        </div>
+
+        <div>
+          <h2>Turn off Google Analytics</h2>
+          <p>Tick this if you do not want to be counted. The choice stays in this browser.</p>
+          <AnalyticsChoice />
         </div>
       </section>
     </div>

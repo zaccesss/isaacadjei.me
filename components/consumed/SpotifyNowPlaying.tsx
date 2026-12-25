@@ -69,7 +69,7 @@ export function SpotifyNowPlaying() {
           <span className={cn("text-xs font-semibold", data.playing ? "text-green-700 dark:text-green-500" : "text-muted-foreground")}>
             {label}
           </span>
-          <a href={SPOTIFY_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open Spotify profile" className="relative ml-auto text-muted-foreground hover:text-foreground transition-colors after:absolute after:-inset-1.5 after:content-['']">
+          <a href={SPOTIFY_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="Open Spotify profile" className="tap ml-auto text-muted-foreground hover:text-foreground transition-colors">
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>
@@ -81,8 +81,8 @@ export function SpotifyNowPlaying() {
               <div className="w-12 h-12 rounded-lg bg-muted shrink-0 flex items-center justify-center text-lg">♫</div>
             )}
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground truncate">{displayTrack.track}</p>
-              <p className="text-xs text-muted-foreground truncate">{displayTrack.artist}</p>
+              <p className="text-sm font-semibold text-foreground truncate max-sm:line-clamp-3 max-sm:whitespace-normal">{displayTrack.track}</p>
+              <p className="text-xs text-muted-foreground truncate max-sm:line-clamp-2 max-sm:whitespace-normal">{displayTrack.artist}</p>
             </div>
           </div>
         ) : (
