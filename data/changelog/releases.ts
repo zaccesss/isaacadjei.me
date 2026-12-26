@@ -11,6 +11,12 @@ export type ChangeEntry = {
 
 export const releases: ChangeEntry[] = [
   {
+    version: "v2.143.2",
+    date: "2026-12-26",
+    feed: false,
+    fixed: ["The search box in the menu has a name that screen readers read out"],
+  },
+  {
     version: "v2.143.1",
     date: "2026-12-25",
     feed: false,

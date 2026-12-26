@@ -134,7 +134,7 @@ export default function CommandMenu() {
       <DialogTitle className="px-4 pt-4 pb-0 text-base font-semibold text-center">
         Quick Navigation
       </DialogTitle>
-      <CommandInput placeholder="Type a command or search..." value={typed} onValueChange={setTyped} />
+      <CommandInput aria-label="Search pages and commands" placeholder="Type a command or search..." value={typed} onValueChange={setTyped} />
       <CommandList>
         <CommandEmpty>No pages match.</CommandEmpty>
 
